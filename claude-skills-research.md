@@ -65,6 +65,7 @@ Watched frame by frame on 2 December 2026.
 | DgUX7TMze9R (code.xr) | "Dashboard V60", a frosted-glass CRM dashboard demo | Nothing to install: no repo or link shown, source sent only on comment. |
 | DebnVfryx_O (3d_reps) | Apple's App Store asset best-practices guide | New skill app-store-assets, written from Apple's page at developer.apple.com/app-store/asset-best-practices/ |
 | callosum.com/blog/tailored-inference | Company post about splitting AI workloads across models and chips | Nothing to install: no product sign-up, API or code, and no mention of Claude. Its headline "77x cheaper" figure cannot be reproduced from the numbers on the page. |
+| DgNSdTHvKuQ (nick_saraev) | Claude Code "advisor": run Sonnet as the main model with Opus as an adviser, Haiku for sub-agents | Real, and built into Claude Code: `/advisor opus`, or `"advisorModel": "opus"` in settings; sub-agents via `CLAUDE_CODE_SUBAGENT_MODEL=haiku`. Not switched on: it only saves usage if the main model is changed to Sonnet, which is the owner's choice. Experimental; Claude decides when to consult the adviser; the reel's "50%" figure is not in Anthropic's post, which reports 11.9% lower cost per task for the API tool. Docs: code.claude.com/docs/en/advisor |
 
 Gradientool prompts, as typed in the video:
 
