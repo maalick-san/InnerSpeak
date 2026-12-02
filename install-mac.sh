@@ -1,0 +1,101 @@
+#!/bin/bash
+# macOS installer for the AI stack. Safe to re-run: finished steps are skipped.
+# Usage: bash install-mac.sh
+# Optional keys, exported before running, add the matching search/data servers:
+#   EXA_API_KEY  BRAVE_API_KEY  TAVILY_API_KEY  ALPHAVANTAGE_API_KEY
+set -u
+
+STACK="${STACK_DIR:-$HOME/ai-stack}"
+LOG="$STACK/install.log"
+REPO_ROOT="$(cd "$(dirname "$0")" && git rev-parse --show-toplevel 2>/dev/null || true)"
+OK=() FAILED=() SKIPPED=()
+
+mkdir -p "$STACK"
+: > "$LOG"
+
+step() {
+  local name="$1"; shift
+  printf '  %-44s ' "$name"
+  if "$@" >>"$LOG" 2>&1; then echo ok; OK+=("$name"); else echo FAILED; FAILED+=("$name"); fi
+}
+skip() { printf '  %-44s skipped (%s)\n' "$1" "$2"; SKIPPED+=("$1: $2"); }
+
+if [ "$(uname)" != "Darwin" ]; then echo "This script is for macOS."; exit 1; fi
+if ! command -v brew >/dev/null; then
+  echo "Homebrew is required. Install it from https://brew.sh, then run this script again."
+  exit 1
+fi
+
+echo "System packages"
+for pkg in git node python@3.12 uv ffmpeg cairo pango pkg-config; do
+  step "brew $pkg" bash -c "brew list $pkg >/dev/null 2>&1 || brew install $pkg"
+done
+PY="$(brew --prefix python@3.12)/bin/python3.12"
+
+echo "Claude Code servers"
+mcp() {
+  local name="$1"; shift
+  if claude mcp get "$name" >/dev/null 2>&1; then skip "mcp $name" "already added"; return; fi
+  step "mcp $name" claude mcp add -s user "$name" "$@"
+}
+if command -v claude >/dev/null; then
+  mcp memory -- npx -y @modelcontextprotocol/server-memory
+  mcp fetch -- uvx mcp-server-fetch
+  mcp sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking
+  mcp time -- uvx mcp-server-time
+  mcp playwright -- npx -y @playwright/mcp@latest
+  mcp context7 -- npx -y @upstash/context7-mcp
+  mcp filesystem -- npx -y @modelcontextprotocol/server-filesystem "$STACK"
+  if [ -n "$REPO_ROOT" ]; then mcp git -- uvx mcp-server-git --repository "$REPO_ROOT"
+  else skip "mcp git" "run this script from inside the cloned repo"; fi
+  mcp robinhood-trading --transport http https://agent.robinhood.com/mcp/trading
+  keyed() {
+    local name="$1" var="$2" pkg="$3"
+    if [ -z "${!var:-}" ]; then skip "mcp $name" "$var not set"; return; fi
+    mcp "$name" -e "$var=${!var}" -- npx -y "$pkg"
+  }
+  keyed exa EXA_API_KEY exa-mcp-server
+  keyed brave BRAVE_API_KEY @modelcontextprotocol/server-brave-search
+  keyed tavily TAVILY_API_KEY tavily-mcp
+  keyed alpha-vantage ALPHAVANTAGE_API_KEY alpha-vantage-mcp
+else
+  skip "Claude Code servers" "the claude command is not on PATH"
+fi
+
+echo "Repositories -> $STACK"
+clone() {
+  local dir="$STACK/$(basename "$1")"
+  if [ -d "$dir/.git" ]; then skip "clone $1" "already cloned"; return; fi
+  step "clone $1" git clone --depth 1 "https://github.com/$1" "$dir"
+}
+for repo in \
+  tauricresearch/TradingAgents kingabzpro/BetterTradingAgents renee-jia/trading-bot \
+  heygen-com/hyperframes OpenMontageInc/OpenMontage lemomo-ai/lemo-opuscar HBAI-Ltd/Toonflow-app \
+  GongRzhe/Office-PowerPoint-MCP-Server icip-cas/PPTAgent nexu-io/codex-slides \
+  ahujasid/mcp-for-blender flamexnreal/davinci-resolve-ai-bridge-mcp awslabs/mcp; do
+  clone "$repo"
+done
+
+echo "Trading tools"
+[ -d "$STACK/TradingAgents" ] && step "build TradingAgents" bash -c "cd '$STACK/TradingAgents' && npm install && npm run build"
+[ -d "$STACK/BetterTradingAgents" ] && step "BetterTradingAgents deps" bash -c "cd '$STACK/BetterTradingAgents' && uv sync"
+VENV="$STACK/trading-venv"
+step "trading python env" bash -c "[ -x '$VENV/bin/python' ] || '$PY' -m venv '$VENV'"
+step "trading python packages" "$VENV/bin/pip" install --quiet \
+  alpaca-py openai anthropic newsapi-python yfinance pandas numpy scipy ta beautifulsoup4 pytest
+step "freqtrade (best effort)" "$VENV/bin/pip" install --quiet freqtrade
+if [ -n "$REPO_ROOT" ] && [ -d "$REPO_ROOT/nq-pb-bot" ]; then
+  step "NQ bot tests" bash -c "cd '$REPO_ROOT/nq-pb-bot' && '$VENV/bin/python' -m pytest -q tests"
+fi
+
+echo "Automation, video and slides"
+step "n8n" bash -c "command -v n8n >/dev/null || npm install -g n8n"
+MEDIA="$STACK/media-venv"
+step "media python env" bash -c "[ -x '$MEDIA/bin/python' ] || '$PY' -m venv '$MEDIA'"
+step "manim + python-pptx" "$MEDIA/bin/pip" install --quiet manim python-pptx
+
+echo
+echo "Done: ${#OK[@]} ok, ${#FAILED[@]} failed, ${#SKIPPED[@]} skipped. Full log: $LOG"
+if [ ${#FAILED[@]} -gt 0 ]; then printf '  failed: %s\n' "${FAILED[@]}"; fi
+if [ ${#SKIPPED[@]} -gt 0 ]; then printf '  skipped: %s\n' "${SKIPPED[@]}"; fi
+[ ${#FAILED[@]} -eq 0 ]
