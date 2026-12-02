@@ -48,6 +48,9 @@ Do not consult it for file searches, small edits, formatting, running tests, rou
 | `install-mac.sh` | One script that installs the whole setup on a Mac into `~/ai-stack` | Syntax-checked, never yet run on a Mac |
 | `nq-pb-bot/` | NQ futures bot for the PB Trading (Patrick and Blake) sweep, inverted fair value gap, retest model; prop-evaluation simulator; backtester | Backtest only, no live execution. 11 trades in 60 days, 27% winners, -2.1R |
 | `skills-test/` | Test builds for a made-up brand, Kestrel, one folder per skill, with screenshots | Reference only |
+| `skill-zips/`, `tools/build-skill-zips.py` | One upload zip per skill for claude.ai (Customize, Skills), rebuilt by the script | Uploading is done by the owner; rebuild after changing a skill |
+| `global/cloud-setup.sh` | Short standing instructions written to `~/.claude/CLAUDE.md` by the cloud environment's setup script | Saved on the "Claude tradovate" environment and confirmed in a fresh session; not on "Default" |
+| `.mcp.json` | Shared MCP servers for sessions on this repo | Each session asks before enabling them |
 | `trading-bot/` | A third-party stock bot, recorded as a bare git link with no `.gitmodules` | Its contents are not in a fresh clone. Re-clone `renee-jia/trading-bot` if needed |
 
 The published dashboard for all of this is a private artifact, "Estithmar AI Stack". Update it in place when the setup changes; do not create a second one.
@@ -92,6 +95,7 @@ When given Instagram or video links: fetch captions and transcripts, download th
 ## Known limits of this environment
 
 - Cloud sessions are disposable. Anything worth keeping must be committed and pushed.
-- Their Mac's folders could not be attached to a cloud session, so nothing has been installed on it from here.
+- Their Mac's folders cannot be attached to a cloud session. Work on the Mac is done by starting a session there (`create_session` on one of its bridge environments). `~/ai-stack` exists on the Mac, so the install script has been run at least in part; which steps succeeded is unconfirmed.
+- Reaching every surface goes through the claude.ai account: skills uploaded there reach chat, Cowork, cloud sessions and the Mac. Memory does not sync between surfaces, and the adviser setting and local MCP servers are per repo in the cloud.
 - Robinhood needs sign-in from connector settings. 21st needs a login. LTX, Exa, Brave, Tavily and Alpha Vantage need keys.
 - Yahoo provides only 60 days of 5-minute futures data. A real NQ backtest needs data they supply.
