@@ -1,11 +1,5 @@
 {
   "palette.config.json": "b06cef99f168bcb50444b1d76fc077e423395a359ba0851b370341cdc9bfddd0",
-  "preview.png": "a4a65561c95bfc3e000322813faa22fc69de43e8c23bca65ce6098b22aa75abd",
-  "preview-dark.png": "c5ddfc2f24b197b10def133fde5b4baacfccfd2341b54baab850226490179aa0",
-  "sheet-overlays.png": "21a7d1dfd7be5571379f614f77b22cc0cb36e1227fe03588504ba0ca5dd78ff4",
-  "sheet-overlays-dark.png": "efa50af68ca98ca88ee6f06e0589b0d257a885ad57da0b56126c0f21b27b3b99",
-  "sheet-feedback.png": "1efd257165764bc94fb24dc5276f3efa715d2ccea7b6781fed88ece1855a9b97",
-  "sheet-feedback-dark.png": "4ae0badf95b92268550b53a0413e5a43d8d51730ed7a361fd56568cabe37f826",
   "sheet-containers.png": "5f3209bf08a37f578f9f43ed40d6194ffc8fdadd0100def9dc7083167dba9ed2",
   "sheet-containers-1.png": "61813477fc66b37f4b2feedce0290dfb657bfc9eb1f89c533fd0811fb56c3342",
   "sheet-containers-2.png": "a0692811a1a0103461f7e107ad5190ee4c889878b5a086287deb294b45377bfb",

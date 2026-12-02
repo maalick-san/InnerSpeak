@@ -22,13 +22,6 @@
       "mode": "light"
     },
     {
-      "thing": "background-color",
-      "value": "#fbf6f2",
-      "source": "property",
-      "on": "layout-content",
-      "mode": "light"
-    },
-    {
       "thing": "--color-text-primary",
       "value": "#1c1512",
       "source": "token",

@@ -162,7 +162,7 @@ export default function TradesPage() {
   const [removalTitle, setRemovalTitle] = useState('');
   const showToast = useToast();
   // Responsive contract: below 720px the table drops Side, Entry, Stop and
-  // Outcome as columns and folds them into the first and the Result cell, so
+  // Outcome as columns and folds them into the first cell, so
   // Result, To do and the row menu stay on screen without sideways scrolling.
   const isNarrow = useMediaQuery('(max-width: 720px)');
 
@@ -372,9 +372,15 @@ export default function TradesPage() {
       sortable: true,
       renderCell: trade => (
         <VStack gap={0.5}>
-          <Text type="body" textWrap="nowrap">
-            {`${trade.date} · ${trade.side}`}
-          </Text>
+          <HStack gap={2} vAlign="center">
+            <StatusDot
+              variant={OUTCOME_DOT_VARIANT[trade.outcome]}
+              label={OUTCOME_LABEL[trade.outcome]}
+            />
+            <Text type="body" textWrap="nowrap">
+              {`${trade.date} · ${trade.side}`}
+            </Text>
+          </HStack>
           <Text type="supporting" color="secondary" hasTabularNumbers>
             {`${priceFormat.format(trade.entry)}, stop ${priceFormat.format(trade.stop)}`}
           </Text>
@@ -388,15 +394,9 @@ export default function TradesPage() {
       align: 'end',
       sortable: true,
       renderCell: trade => (
-        <HStack gap={1.5} vAlign="center" hAlign="end">
-          <StatusDot
-            variant={OUTCOME_DOT_VARIANT[trade.outcome]}
-            label={OUTCOME_LABEL[trade.outcome]}
-          />
-          <Text type="body" weight="semibold" hasTabularNumbers>
-            {formatR(trade.resultR)}
-          </Text>
-        </HStack>
+        <Text type="body" weight="semibold" textWrap="nowrap" hasTabularNumbers>
+          {formatR(trade.resultR)}
+        </Text>
       ),
     },
     {...todoColumn, width: proportional(1)},

@@ -479,6 +479,15 @@ export const kestrelTheme = {
         "padding": "var(--spacing-3)"
       }
     },
+    "layout-content": {
+      "base": {
+        "@light": {
+          ":where(.astryx-app-shell [role=\"main\"])": {
+            "backgroundColor": "transparent"
+          }
+        }
+      }
+    },
     "app-shell": {
       "base": {},
       "variant:wash": {
@@ -543,13 +552,6 @@ export const kestrelTheme = {
         }
       },
       "variant:elevated": {
-        "@light": {
-          "backgroundColor": "#fbf6f2"
-        }
-      }
-    },
-    "layout-content": {
-      "base": {
         "@light": {
           "backgroundColor": "#fbf6f2"
         }
