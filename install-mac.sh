@@ -88,6 +88,16 @@ if [ -n "$REPO_ROOT" ] && [ -d "$REPO_ROOT/nq-pb-bot" ]; then
   step "NQ bot tests" bash -c "cd '$REPO_ROOT/nq-pb-bot' && '$VENV/bin/python' -m pytest -q tests"
 fi
 
+echo "Design skills"
+step "astryx cli" bash -c "command -v astryx >/dev/null || npm install -g @astryxdesign/cli"
+if command -v claude >/dev/null && [ -n "$REPO_ROOT" ]; then
+  for p in hallmark@hallmark unslop@heydamir motionsites-web-builder@motionsites; do
+    step "plugin $p" bash -c "cd '$REPO_ROOT' && claude plugin install --scope project '$p'"
+  done
+else
+  skip "design plugins" "needs the claude command and the cloned repo"
+fi
+
 echo "Automation, video and slides"
 step "n8n" bash -c "command -v n8n >/dev/null || npm install -g n8n"
 MEDIA="$STACK/media-venv"

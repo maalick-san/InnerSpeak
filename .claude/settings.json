@@ -1,0 +1,27 @@
+{
+  "enabledPlugins": {
+    "hallmark@hallmark": true,
+    "unslop@heydamir": true,
+    "motionsites-web-builder@motionsites": true
+  },
+  "extraKnownMarketplaces": {
+    "hallmark": {
+      "source": {
+        "source": "github",
+        "repo": "Nutlope/hallmark"
+      }
+    },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    },
+    "motionsites": {
+      "source": {
+        "source": "github",
+        "repo": "Motionsites-AI/claude-skill"
+      }
+    }
+  }
+}
