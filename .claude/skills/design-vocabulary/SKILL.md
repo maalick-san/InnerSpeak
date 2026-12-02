@@ -38,6 +38,9 @@ A vague brief gets the average result. Translate what the user describes into it
 2. Check the licence, upkeep and framework against the project. Say what the site is built with: some of these need React, one is plain JS, one works from a hosted demo.
 3. Get the specifics before writing code: exactly where it goes (hero background, nav bar, logo), brand colours in hex, and how loud or subtle. "Slow, soft, cream to warm orange" beats "make it cool".
 4. Work on a throwaway branch and adapt the smallest piece needed. Install, wire it into that one section, run the site, then adjust in words: slower, less grain, only behind the hero.
+5. Keep a plain fallback in place (a normal link or a CSS background) and swap the effect in only if it starts without error. Give anything clickable a role, a tab stop and Enter/Space handling if the library does not.
+
+Tested so far: only dashersw/liquid-glass-js, as one button. It loaded and ran, but over a flat or softly patterned background it reads as a plain tinted pill. Liquid Glass needs a busy background (a photo, video or strong pattern) behind it to show any refraction, so place it there or do not use it. The other libraries in the table are untested here.
 
 ## Reference sites
 

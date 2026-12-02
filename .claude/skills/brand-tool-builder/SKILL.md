@@ -15,9 +15,15 @@ Get, or ask once for: the logo as SVG (its individual shapes matter), the palett
 
 1. **Lock the brand.** Colour is a dropdown of approved pairings (highlight on background), never a free colour picker. Shapes come only from the logo. Type comes only from the brand faces.
 2. **One self-contained file.** A single `index.html` with inline CSS and JS and pinned CDN libraries (three.js for 3D), so it opens anywhere and can be hosted as-is.
-3. **Sensible ranges.** Every slider has a min, max and default chosen so no setting produces an ugly result. Include "Reset to preset".
-4. **Export is the product.** PNG with transparency, GIF and MP4, with size and quality settings and a preview before download.
-5. **Name it for the client**, e.g. "Bloom Object Studio", and style the tool's own interface in the brand.
+3. **Sensible ranges.** Every slider has a min, max and default chosen so no setting produces an ugly result. Include "Reset to preset", which keeps the chosen object. Sliders that depend on each other stay consistent: moving one threshold past its neighbour pushes the neighbour.
+4. **Tune the defaults by looking.** The default must show the brand's full range on every bundled object. In the first test build the defaults turned most objects into solid blocks, and the largest object clipped at the frame edge; neither showed until each object was screenshotted. Count how many cells fall in each level and check nothing touches the edge.
+5. **Export is the product.** PNG with transparency, GIF and video, with size settings and a preview before download.
+   - Render again at the export size. Do not scale up the preview canvas.
+   - Video: ask the browser what it can record (`MediaRecorder.isTypeSupported`). Use MP4 where supported, fall back to WebM, and label the file with the real format.
+   - GIF needs an encoder library and is slow and large. Cap its size (512 px is reasonable), limit the palette, and show progress.
+6. **Imported models.** Scale to fit, centre, replace their materials with the tool's own, render double-sided and compute normals if missing. Otherwise some files render as nothing.
+7. **Narrow screens.** Stack the controls under the canvas.
+8. **Name it for the client**, e.g. "Bloom Object Studio", and style the tool's own interface in the brand.
 
 ## Reference build: logo-shape 3D generator
 
@@ -40,5 +46,7 @@ A 3D model rendered as a grid of cells, each drawn with one of the logo's own sh
 ## Finish
 
 Open the tool in a browser, try the extreme ends of each slider, run every export, and fix what breaks. Say plainly if an export could not be tested. Then hand over the file and one line on how to host or share it.
+
+Tested: the reference build was made as `skills-test/brand-tool.html` in this repository and checked in a browser: six objects, four views, slider extremes, keyboard, undo, a dropped-in model, and PNG, GIF and MP4 export all producing valid files.
 
 Approach adapted from public work by @jackwatsondesigns.

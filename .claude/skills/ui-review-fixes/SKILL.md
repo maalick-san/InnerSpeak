@@ -19,7 +19,9 @@ The test: can someone find the row that needs them without reading every cell?
 6. **Collapse row buttons.** Replace View / Edit / Delete on every row with one overflow menu at the far right. A destructive action should never sit permanently visible on every row.
 7. **Order columns so actions sit together:** identity, context, last activity, to do, menu.
 8. **Add search and one useful filter above the table**, with counts: "All 8 | Needs you 5".
-9. **Mobile: one card per row.** Avatar, name, email and menu on the first line; context on the second; action chips on the third. Drop secondary columns. Separate cards with thin dividers, not boxes or shadows. Default the filter to the rows that need attention.
+9. **Mobile: one card per row.** Avatar, name, email and menu on the first line; context on the second; action chips on the third. Drop secondary columns, but keep the inline exception line. Separate cards with thin dividers, not boxes or shadows. Default the filter to the rows that need attention.
+
+10. **Finish the states.** Keep the table in a container that scrolls sideways instead of breaking the page. Give search and filters an empty state that says how to clear them. The overflow menu closes on Escape and on a click elsewhere.
 
 ## Onboarding and sign-up
 
@@ -49,5 +51,7 @@ The test: can someone find the row that needs them without reading every cell?
 8. **Browse sections get filter chips and a two-column grid,** then a "Search all" button.
 9. **Floating tab bar:** a rounded pill with a shadow, outline icons, the active item in a tinted capsule, a badge on the tab with something to claim. Rename tabs to what people look for ("Offers", "Me").
 10. **Long lists become a discovery page:** pinned search, featured carousel, a "For you" row with a reason line on each card, browse by category with counts, compact one-line rows with the value pulled into a chip, then "Popular".
+
+Tested: the table rules and the header, progress and locked-reward rules were applied to a real 11-row trade log in `skills-test/index.html` in this repository and checked in a browser at desktop and phone widths. The onboarding rules have not been built yet.
 
 Rules adapted from public breakdowns by @gadirlabs (tables, onboarding) and @amanbirdi (app redesign).

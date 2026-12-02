@@ -10,7 +10,11 @@ Pick one pattern that suits the brand, say which and why in one line, then build
 - The trigger changes into the close control in the same place (burger to X, "Menu" to "Close").
 - Content fades or staggers in after the container has finished moving, never with it.
 - Hover gives one clear signal: the hovered link stays strong while the others fade, or a small marker appears beside it.
-- Respect `prefers-reduced-motion` with a plain fade, close on Escape, and trap focus while open.
+- Respect `prefers-reduced-motion` with a plain fade, and close on Escape.
+- While open, lock page scroll and set `inert` on the page so focus and clicks stay in the menu. A click on the page closes it. On close, return focus to the trigger.
+- A fixed trigger floats over content once the page scrolls and will cover things like row menus on a phone. Hide it on scroll down and bring it back on scroll up, or keep it inside the header bar.
+- Hover markers must take no space when hidden, or every link sits out of line with its heading.
+- On narrow screens use fewer columns, let the drawer's height come from its content (not a share of the viewport), and pad the top so the first heading clears the trigger.
 
 ## The ten
 
@@ -33,5 +37,7 @@ Pick one pattern that suits the brand, say which and why in one line, then build
 9. **Page drop** (Realevate). The page scales down and drops to the bottom centre as a thumbnail of itself. Above it, tall portrait cards drop into a row, one per section, each a solid colour with a vertical title and a photo in its lower third. Hover shifts the cards in a staggered wave. Clicking the thumbnail scales the page back up.
 
 10. **Push-down drawer** (cominvi.com.mx). The whole site, as a rounded card, slides down by about 45% and reveals a dark strip above it with three columns of plain links. The hovered link gets a small square marker and nudges right.
+
+Tested: pattern 10 was built and checked in a browser at desktop and phone widths (open, close, Escape, focus, reduced motion). The other nine have not been built yet.
 
 Patterns from a public breakdown by @kopp. Sites were identified from logos and link addresses visible in the video; 5 and 8 could not be identified.

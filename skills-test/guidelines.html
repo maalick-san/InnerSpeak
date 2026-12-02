@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Brand Guidelines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#1C1512;--paper:#FBF6F2;--rust-700:#5E2417;--rust-500:#9A3D2A;--rust-400:#B84A33;--rust:#D2603F;--rust-100:#F8E4DC;--slate:#3F5873;--ochre:#D9A441;--line:#E7DCD4;--muted:#7A6A61;--unit:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,var(--unit))}
+h1,h2,.hl{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,9vw,120px)}h2{font-size:clamp(30px,4.4vw,52px)}
+h1 em,h2 em,.hl em{font-style:normal;color:var(--rust)}
+h3{font:600 15px/1.3 Inter;margin:0 0 6px}
+p{margin:0 0 12px;max-width:65ch}
+.serif{font-family:Fraunces,Georgia,serif;font-size:clamp(18px,2vw,24px);line-height:1.3}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.num{font:500 12px/1 Inter;letter-spacing:.14em;color:var(--rust-500);text-transform:uppercase;margin:0 0 12px}
+section{padding-block:clamp(40px,7vw,88px);border-top:1px solid var(--line)}
+header{padding-block:var(--unit)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(40px,8vw,96px);font-size:14px}
+.top a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px;min-width:0}
+/* logo */
+.logo-stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:40px 20px;display:grid;place-items:center}
+.notes{display:grid;gap:14px}
+.notes div{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14.5px}
+.notes b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 12px Inter}
+.explore{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.explore svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+/* colour */
+.ramp{display:grid;grid-template-columns:repeat(5,1fr);border-radius:14px;overflow:hidden;margin-top:20px}
+.ramp div{padding:54px 10px 10px;font-size:12px;min-width:0}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.sw div{border-radius:14px;padding:44px 12px 12px;font-size:12px;border:1px solid var(--line)}
+.sw b,.ramp b{display:block;font-weight:600}
+/* type */
+.roles{width:100%;border-collapse:collapse;margin-top:16px}
+.roles td{padding:14px 0;border-top:1px solid var(--line);vertical-align:baseline}
+.roles td:first-child{width:120px;color:var(--muted);font-size:13px}
+/* layout formats */
+.formats{display:grid;grid-template-columns:1.78fr 1fr .8fr;gap:20px;align-items:start;margin-top:28px}
+.fmt{container-type:size;position:relative;background:var(--rust);color:var(--paper);overflow:hidden;--m:calc(100cqmin/16)}
+.fmt.land{aspect-ratio:16/9}.fmt.sq{aspect-ratio:1}.fmt.tall{aspect-ratio:4/5;--m:calc(100cqmin/12)}
+.fmt .guide{position:absolute;inset:var(--m);border:1px dashed rgba(251,246,242,.55);pointer-events:none}
+.fmt .in{position:absolute;inset:var(--m)}
+.fmt .hl{font-size:calc(var(--m)*3);line-height:.9;text-box:trim-both cap alphabetic}
+.fmt.sq .hl{font-size:calc(var(--m)*2.6)}.fmt.tall .hl{font-size:calc(var(--m)*2.2)}
+.fmt .hl em{color:var(--ink)}
+.fmt .sh{font-family:Fraunces,serif;font-size:calc(var(--m)*.9);line-height:1.2;margin:calc(var(--m)*.7) 0 calc(var(--m)*.35);max-width:22ch}
+.fmt .bd{font-size:calc(var(--m)*.45);line-height:1.4;max-width:34ch;margin:0}
+.fmt .lg{position:absolute;right:0;bottom:0;width:calc(var(--m)*2);display:block}
+.fmt .tag{position:absolute;left:0;bottom:0;font:500 calc(var(--m)*.32)/1 "JetBrains Mono",monospace;letter-spacing:.06em}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.rules{columns:2 300px;column-gap:40px;margin-top:24px;padding:0;list-style:none}
+.rules li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rules code{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--rust-100);padding:1px 6px;border-radius:5px}
+/* treatment */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.layer{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);overflow:hidden;position:relative;background:#fff}
+.layer span{position:absolute;left:10px;top:10px;font:500 11px Inter;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 8px;border-radius:6px}
+.layer img{width:100%;height:100%;object-fit:cover;display:block}
+.check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.check li{display:grid;grid-template-columns:24px 1fr;gap:10px}
+footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:760px){.formats{grid-template-columns:1fr}.layers{grid-template-columns:1fr 1fr}.explore{grid-template-columns:repeat(3,1fr)}.ramp{grid-template-columns:1fr}.ramp div{padding-top:22px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mark" viewBox="0 0 60 48"><path d="M4 16l26 18 26-18v11L30 45 4 27z" fill="currentColor"/><circle cx="30" cy="9" r="6.5" fill="var(--dot,#1C1512)"/></symbol>
+  <symbol id="lockup" viewBox="0 0 200 48"><use href="#mark" width="60" height="48"/><text x="70" y="38" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="600" font-size="40" fill="var(--dot,#1C1512)">KESTREL</text></symbol>
+</defs></svg>
+
+<div class="wrap">
+<header>
+  <div class="top"><svg width="150" height="36" style="color:var(--rust)" aria-label="Kestrel"><use href="#lockup"/></svg><span>Brand guidelines · v1 · <a href="index.html">Site</a> · <a href="brand-tool.html">Object studio</a></span></div>
+  <p class="num">The inner world</p>
+  <h1>Hold still. <em>Then strike.</em></h1>
+  <p class="serif" style="margin-top:24px;max-width:36ch">Kestrel is the trading journal that tells you what each trade asks of you next.</p>
+</header>
+
+<section>
+  <p class="num">1 · Strategy</p>
+  <h2>A kestrel hovers before it <em>dives.</em></h2>
+  <div class="grid">
+    <div><h3>Positioning</h3><p>For futures traders on evaluation accounts who lose to their own habits more than to the market. Kestrel turns a trade log into a short list of things to do.</p></div>
+    <div><h3>North Star</h3><p class="serif">“Review before you risk.”</p><p>Every design choice is checked against this phrase. If an element does not help someone review, it goes.</p></div>
+    <div><h3>Where we differ</h3><p>Trading products are dark, green-and-red and dense. Kestrel is warm paper, one rust colour and a lot of space. Profit and loss are stated in words and numbers, never by a wall of colour.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="num">2 · Logo</p>
+  <h2>The mark is a bird <em>and</em> a chart.</h2>
+  <div class="grid" style="align-items:center">
+    <div class="logo-stage"><svg viewBox="0 0 60 48" width="min(260px,70%)" style="color:var(--rust)" aria-label="Kestrel mark"><use href="#mark"/></svg></div>
+    <div class="notes">
+      <div><b>1</b><span>The chevron is a kestrel's wings in a hover, the still moment before a dive.</span></div>
+      <div><b>2</b><span>The same chevron reads as a price pulling back and recovering, the setup the journal is built around.</span></div>
+      <div><b>3</b><span>The dot is the head, held level. It is also the single point of attention: one trade, one decision.</span></div>
+      <div><b>4</b><span>Square-cut wing ends keep it firm. Nothing is rounded except the dot.</span></div>
+    </div>
+  </div>
+  <p class="cap">Exploration: twelve of the marks considered.</p>
+  <div class="explore" id="explore"></div>
+</section>
+
+<section>
+  <p class="num">3 · Colour</p>
+  <h2>One colour does <em>the talking.</em></h2>
+  <p>Rust leads and carries a five-step ramp. Ink and paper are tinted toward rust, never pure black or white. Slate and ochre are accents for data only and never fill a background.</p>
+  <div class="ramp">
+    <div style="background:#5E2417;color:#FBF6F2"><b>Rust 700</b><span class="mono">#5E2417</span></div>
+    <div style="background:#9A3D2A;color:#FBF6F2"><b>Rust 500</b><span class="mono">#9A3D2A</span></div>
+    <div style="background:#B84A33;color:#FBF6F2"><b>Rust 400</b><span class="mono">#B84A33</span></div>
+    <div style="background:#D2603F;color:#1C1512"><b>Kestrel Rust</b><span class="mono">#D2603F</span></div>
+    <div style="background:#F8E4DC;color:#1C1512"><b>Rust 100</b><span class="mono">#F8E4DC</span></div>
+  </div>
+  <div class="sw">
+    <div style="background:#1C1512;color:#FBF6F2"><b>Kestrel Ink</b><span class="mono">#1C1512</span><br>Text, dark surfaces</div>
+    <div style="background:#FBF6F2"><b>Kestrel Paper</b><span class="mono">#FBF6F2</span><br>Backgrounds</div>
+    <div style="background:#3F5873;color:#FBF6F2"><b>Slate</b><span class="mono">#3F5873</span><br>Accent: longs, rules</div>
+    <div style="background:#D9A441"><b>Ochre</b><span class="mono">#D9A441</span><br>Accent: today, sizing</div>
+  </div>
+</section>
+
+<section>
+  <p class="num">4 · Type</p>
+  <h2>Four faces, <em>four jobs.</em></h2>
+  <table class="roles">
+    <tr><td>Headline</td><td><span class="hl" style="font-size:44px">Barlow Condensed Semibold</span><br><span class="cap">Uppercase. Line height 0.9 to 0.95.</span></td></tr>
+    <tr><td>Subhead</td><td><span class="serif">Fraunces Regular, set in sentence case</span><br><span class="cap">30% of the headline size.</span></td></tr>
+    <tr><td>Body, buttons</td><td>Inter Regular and Semibold<br><span class="cap">Body is 50% of the subhead size. Line length up to 65 characters.</span></td></tr>
+    <tr><td>Numbers</td><td><span class="mono" style="font-size:16px">JetBrains Mono 30,669.50 −1.00R</span><br><span class="cap">Every price, R value and hex code.</span></td></tr>
+    <tr><td>Emphasis</td><td>One word of a headline in Kestrel Rust (or Ink on a rust background). No italics, no underline, never two words.</td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="num">5 · Layout</p>
+  <h2>Everything scales from <em>the margin.</em></h2>
+  <p>The margin, <b>M</b>, is the only unit. Set it from the format's short side, then size and place everything else as a multiple of it. The dashed line below is the margin box.</p>
+  <div class="formats">
+    <div><div class="fmt land" data-div="16"><div class="guide"></div><div class="in">
+      <div class="hl">Review before <em>you risk.</em></div><p class="sh">Eleven trades. Eight need you.</p><p class="bd">Kestrel turns your trade log into a short list of things to do before the next session opens.</p>
+      <span class="tag">kestrel.example</span><svg class="lg" viewBox="0 0 60 48" style="color:var(--paper)"><use href="#mark"/></svg></div></div><p class="cap">Landscape 16:9 · M = short side ÷ 16</p></div>
+    <div><div class="fmt sq" data-div="16"><div class="guide"></div><div class="in">
+      <div class="hl">Hold still. <em>Then strike.</em></div><p class="sh">A journal for evaluation traders.</p><p class="bd">What each trade asks of you next.</p>
+      <svg class="lg" viewBox="0 0 60 48" style="color:var(--paper)"><use href="#mark"/></svg></div></div><p class="cap">Square 1:1 · M = side ÷ 16</p></div>
+    <div><div class="fmt tall" data-div="12"><div class="guide"></div><div class="in">
+      <div class="hl">Every trade, <em>reviewed.</em></div><p class="sh">Review before you risk.</p><p class="bd">Free while you are on evaluation.</p>
+      <svg class="lg" viewBox="0 0 60 48" style="color:var(--paper)"><use href="#mark"/></svg></div></div><p class="cap">Tall 4:5 · M = short side ÷ 12</p></div>
+  </div>
+  <ul class="rules">
+    <li><b>Margin.</b> <code>M = short side ÷ 16</code> for landscape and square, <code>÷ 12</code> for tall formats.</li>
+    <li><b>Headline.</b> Cap height touches the top margin. Size <code>3 M</code> landscape, <code>2.6 M</code> square, <code>2.2 M</code> tall.</li>
+    <li><b>Subhead.</b> <code>0.9 M</code>, starting <code>0.7 M</code> below the headline.</li>
+    <li><b>Body.</b> <code>0.45 M</code>, which is 50% of the subhead.</li>
+    <li><b>Logo.</b> Bottom right, sitting on the margin. Width <code>2 M</code>. On billboards it may grow to <code>3 M</code>.</li>
+    <li><b>Colour.</b> One background per piece: Rust, Ink or Paper. The emphasised word takes the contrasting colour.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="num">6 · Signature treatment</p>
+  <h2>Objects drawn in <em>our own shapes.</em></h2>
+  <p>Any object can be redrawn as a grid of the four Kestrel shapes, chosen by how much light falls on each cell. Build it in this order, or use the Object Studio, which does it for you.</p>
+  <div class="layers">
+    <div class="layer" style="background:radial-gradient(circle at 60% 35%,#fff,#9b9b9b 55%,#3a3a3a)"><span>1 · Lit object</span></div>
+    <div class="layer" style="background:conic-gradient(#eee 25%,#bbb 0 50%,#eee 0 75%,#bbb 0) 0 0/12.5% 12.5%"><span>2 · Grid of cells</span></div>
+    <div class="layer"><span>3 · Shape by light</span><svg viewBox="0 0 100 100" style="color:var(--rust);width:100%;height:100%"><g fill="currentColor"><circle cx="20" cy="62" r="4"/><path d="M40 53l9 9-9 9-9-9z"/><path d="M52 55l10 7 10-7v6l-10 8-10-8z"/><rect x="76" y="52" width="18" height="18" rx="5"/></g><text x="50" y="88" text-anchor="middle" font-size="6" font-family="Inter" fill="#7A6A61">dark → light</text></svg></div>
+    <div class="layer"><span>4 · Result</span><img src="assets/treatment-knot.png" alt="A knot drawn in Kestrel shapes"></div>
+  </div>
+  <p class="cap">Colour pairings allowed: Rust on Paper, Paper on Ink, Ochre on Ink, Ink on Rust.</p>
+</section>
+
+<section>
+  <p class="num">Review</p>
+  <h2>Before it ships, <em>measure it.</em></h2>
+  <ul class="check">
+    <li>☐<span>Is the margin the short side ÷ 16 (or ÷ 12 on a tall format)?</span></li>
+    <li>☐<span>Do the headline's capitals touch the top margin?</span></li>
+    <li>☐<span>Is the body text half the subhead size?</span></li>
+    <li>☐<span>Is the logo bottom right, on the margin, and exactly two margins wide?</span></li>
+    <li>☐<span>Is exactly one word emphasised, and only by colour?</span></li>
+    <li>☐<span>Is every colour on the page one of the nine named above?</span></li>
+  </ul>
+</section>
+<footer>Kestrel is a made-up brand, created to test the brand-guidelines-system skill.</footer>
+</div>
+<script>
+const V=['M4 16l26 18 26-18v11L30 45 4 27z','M4 30l26-18 26 18v-11L30 1 4 19z','M6 14l24 20 24-20-6 0-18 14-18-14z','M4 16l26 18 26-18v6L30 40 4 22z','M10 12h40l-20 30z','M4 20c14 0 22 6 26 20 4-14 12-20 26-20-12 4-20 12-26 26C24 32 16 24 4 20z','M4 16l26 18 26-18v11L30 45 4 27zM24 4h12v8H24z','M8 10l22 26 22-26v10L30 44 8 20z','M2 22l28 10 28-10-28 22z','M4 16l26 18v11L4 27zM56 16L34 31v11l22-15z','M12 8l18 30 18-30-18 12z','M4 34l26-18 26 18-26-8z'];
+document.getElementById('explore').innerHTML=V.map((d,i)=>`<svg viewBox="-6 -6 72 60" aria-hidden="true"><path d="${d}" fill="${i===0?'#D2603F':'#1C1512'}"/>${i===0?'<circle cx="30" cy="9" r="6.5" fill="#1C1512"/>':''}</svg>`).join('');
+</script>
+</body>
+</html>

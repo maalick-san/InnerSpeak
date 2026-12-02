@@ -28,7 +28,7 @@ Guidelines exist so that someone else can produce on-brand work. Every rule shou
 
 - Name a face for each role: headline, subhead, button, body, wordmark.
 - Give one emphasis device and use only that one, for example a single word of a headline in italic or in the lead colour.
-- State sizes as ratios, such as "body is 50% of the subhead size".
+- State sizes as ratios, such as "body is 50% of the subhead size", and give each ratio a floor. On a small format a pure ratio makes body text unreadable: say "never below 12 px on screen or 7 pt in print".
 
 ## 5. Layout from one unit
 
@@ -39,6 +39,7 @@ The margin is the base unit and everything scales from it:
 - Body copy is placed and sized relative to the headline.
 - The logo has a fixed position, usually bottom right, and a width tied to the margin, such as twice the margin. State any exception, such as larger on billboards.
 - Show each rule as a diagram with dashed margin and column guides, then one worked example with real content.
+- On the web, build the examples as live layouts driven by one variable for the margin, so every rule can be measured in the browser. `text-box: trim-both cap alphabetic` makes a headline's capitals sit exactly on the margin.
 
 ## 6. Signature treatment
 
@@ -47,8 +48,10 @@ Give the brand one repeatable image or graphic treatment and document it as laye
 ## Review checklist
 
 - Can each rule be verified by measuring?
-- Does every colour and typeface have a named role?
+- Does every colour and typeface have a named role, and is every colour actually used on the page one of the named ones?
 - Is there a worked example for each format the client will actually use?
 - Would a non-designer following only this document stay on brand?
+
+Tested: a one-page guideline was built as `skills-test/guidelines.html` in this repository. Margin, headline position, logo size and position, and the body-to-subhead ratio were measured in a browser on three formats and matched the stated rules; a colour audit found nothing outside the palette.
 
 Method adapted from a public case study by @jackwatsondesigns.

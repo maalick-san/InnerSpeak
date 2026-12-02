@@ -54,4 +54,6 @@ curl -sS https://api.ltx.io/v2/video-upscale/$ID -H "Authorization: Bearer $LTX_
 - On `failed`, report `error.message`. `content_filtered_error` means the content policy blocked it; `insufficient_funds_error` means the account needs credit.
 - To avoid paying twice on a retry, send an `Idempotency-Key` header with a unique value per job.
 
+Tested: both endpoints were reached and returned the documented authentication error without a key. No paid job has been run, so the full submit, poll and download loop is unverified.
+
 Full reference: docs.ltx.io (append `.md` to any page for plain text).
