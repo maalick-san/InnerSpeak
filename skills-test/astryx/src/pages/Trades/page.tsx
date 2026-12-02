@@ -384,7 +384,7 @@ export default function TradesPage() {
     {
       key: 'resultR',
       header: 'Result',
-      width: pixel(88),
+      width: pixel(84),
       align: 'end',
       sortable: true,
       renderCell: trade => (
