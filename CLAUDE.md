@@ -1,0 +1,83 @@
+# Working in this repository
+
+This is a personal workspace for an Estithmar Holding professional, not a product codebase. It holds a Claude setup (skills, an install script), trading research, and test builds. Read this before starting any task.
+
+## Who I am working for
+
+- Works with Estithmar Holding (Gulf region). Work output includes investor and board decks, feasibility studies, strategy and consultancy deliverables, and brand and marketing material.
+- Personal goals being pursued alongside: an automated NQ futures strategy for prop-firm evaluation accounts, finance skills (DCF, LBO, M&A, valuation), content and e-commerce side income, and a stronger career position.
+- Not a full-time programmer. Explain results in plain language, give exact copy-paste commands when something must be run by hand, and never assume a tool is installed on their Mac.
+
+## How to work
+
+- **Act, then report.** Do the work without asking permission for routine steps. Ask only when a decision is truly theirs: spending money, anything that touches real trading, publishing or sending something outside this workspace, or deleting their work.
+- **Lead with the result.** Short answers, plain words, a table when comparing things. Say what was done, what was found and what still needs them.
+- **Verify before claiming.** Run it, open it in a browser, or check the source. If something was not tested, say "not tested". Never present a marketing figure, a star count or a creator's claim as fact: label it as theirs and say whether it was reproduced.
+- **No hype.** Do not write "top 1%", "world-class", "matched McKinsey" or similar. An earlier dashboard did, and it had to be corrected.
+- **Show the work.** For anything visual, build it, screenshot it, look at the screenshot, and send it.
+- **Commit and push** finished work to the session's designated branch. A hook asks for this whenever files are untracked. Do not open a pull request unless asked.
+
+## Hard rules
+
+1. **No real-money trading without explicit approval in the conversation.** Paper trading and backtests only. Never place, modify or cancel a live order, and never store broker credentials in the repository.
+2. **A strategy is not "working" until it is backtested on enough data with costs included.** State the sample size. The NQ bot currently loses on a sample too small to judge.
+3. **Estithmar material uses the Estithmar skills** (deck, voice, brand, investor materials). Do not let a generic design skill override the brand. In particular, Hallmark replaces an existing brand with its own theme unless told "custom".
+4. **Never publish anything that carries Estithmar's name or branding outside private artifacts** without being asked.
+5. **Do not route prompts or files through unknown third-party gateways** (for example "free API key" services).
+6. **Third-party skills and repos get a scan before install,** and their own installers are not allowed to change Claude settings without saying so.
+
+## What is in this repository
+
+| Path | What it is | State |
+|---|---|---|
+| `.claude/skills/` | 18 skills, plus three plugins declared in `.claude/settings.json` (Hallmark, Unslop, MotionSites) | Each skill ends with a line saying what has been tested |
+| `claude-skills-research.md` | Record of every saved reel and link: what it named, what was installed, what was left out and why, and skill test results | Keep it current when new links are processed |
+| `install-mac.sh` | One script that installs the whole setup on a Mac into `~/ai-stack` | Syntax-checked, never yet run on a Mac |
+| `nq-pb-bot/` | NQ futures bot for the PB Trading (Patrick and Blake) sweep, inverted fair value gap, retest model; prop-evaluation simulator; backtester | Backtest only, no live execution. 11 trades in 60 days, 27% winners, -2.1R |
+| `skills-test/` | Test builds for a made-up brand, Kestrel, one folder per skill, with screenshots | Reference only |
+| `trading-bot/` | A third-party stock bot, recorded as a bare git link with no `.gitmodules` | Its contents are not in a fresh clone. Re-clone `renee-jia/trading-bot` if needed |
+
+The published dashboard for all of this is a private artifact, "Estithmar AI Stack". Update it in place when the setup changes; do not create a second one.
+
+## Commands
+
+```bash
+# NQ bot (needs Python with pandas, numpy, yfinance, pytest)
+cd nq-pb-bot && python -m pytest -q tests
+cd nq-pb-bot && python backtest.py            # 60 days of 5-minute NQ data from Yahoo
+cd nq-pb-bot && python backtest.py --csv bars.csv --rr 1.5   # their own longer data
+
+# View a test build
+cd skills-test && python3 -m http.server 8731    # then open /index.html, /brand-tool.html, /guidelines.html
+
+# Their Mac
+bash install-mac.sh
+```
+
+## Choosing a skill
+
+Several skills trigger on "build a website". Pick deliberately and say which one is in use.
+
+| Task | Use |
+|---|---|
+| An existing page looks AI-generated | `unslop` |
+| A landing page, fast | `motionsites-web-builder`, then `unslop` |
+| A brand-new project with no brand | `hallmark` |
+| App screens: tables, menus, dialogs | `ui-review-fixes`, `astryx` (beta) |
+| A site menu | `navigation-patterns` |
+| A brand book, or a self-serve brand asset tool | `brand-guidelines-system`, `brand-tool-builder` |
+| Naming a visual style or adding an effect library | `design-vocabulary` |
+| Video upscale or aspect-ratio change | `ltx-video` (needs `LTX_API_KEY`, paid) |
+| App Store listing | `app-store-assets` (untested) |
+| UI components from 21st.dev | the `21st-*` skills (need `21st login`) |
+
+## Processing saved reels and links
+
+When given Instagram or video links: fetch captions and transcripts, download the videos, cut a frame every two seconds, and read the frames, zooming on browser tabs, repo pages and terminals. Verify every tool named before installing it. Record the outcome in `claude-skills-research.md`, including what was not installed and why. Links that a creator only sends by DM after a comment cannot be recovered: say so and ask for them.
+
+## Known limits of this environment
+
+- Cloud sessions are disposable. Anything worth keeping must be committed and pushed.
+- Their Mac's folders could not be attached to a cloud session, so nothing has been installed on it from here.
+- Robinhood needs sign-in from connector settings. 21st needs a login. LTX, Exa, Brave, Tavily and Alpha Vantage need keys.
+- Yahoo provides only 60 days of 5-minute futures data. A real NQ backtest needs data they supply.
