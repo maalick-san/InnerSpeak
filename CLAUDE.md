@@ -17,6 +17,19 @@ This is a personal workspace for an Estithmar Holding professional, not a produc
 - **Show the work.** For anything visual, build it, screenshot it, look at the screenshot, and send it.
 - **Commit and push** finished work to the session's designated branch. A hook asks for this whenever files are untracked. Do not open a pull request unless asked.
 
+## Model setup
+
+This repository defaults to Sonnet as the main model with Fable as the adviser (`.claude/settings.json`). Sonnet does the work; the adviser is for judgement. A Fable adviser may be billed to usage credits, so use it where it changes the outcome and not for routine steps.
+
+Consult the adviser:
+- before committing to a plan for a multi-step or unfamiliar task;
+- before anything hard to undo, anything that spends money, and anything touching trading logic;
+- on Estithmar-branded deliverables, before the direction is fixed and again before delivery;
+- when the same error has come back twice;
+- before saying a piece of work is finished, if it was more than a small change.
+
+Do not consult it for file searches, small edits, formatting, running tests, routine commits, or questions with an obvious answer.
+
 ## Hard rules
 
 1. **No real-money trading without explicit approval in the conversation.** Paper trading and backtests only. Never place, modify or cancel a live order, and never store broker credentials in the repository.

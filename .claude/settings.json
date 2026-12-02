@@ -1,6 +1,6 @@
 {
   "model": "sonnet",
-  "advisorModel": "opus",
+  "advisorModel": "fable",
   "enabledPlugins": {
     "hallmark@hallmark": true,
     "unslop@heydamir": true,
