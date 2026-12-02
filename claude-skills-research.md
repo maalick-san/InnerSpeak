@@ -1,76 +1,82 @@
 # Claude skills research: 22 Instagram posts
 
-Researched 2 December 2026 from each post's caption and spoken or on-screen text. Most posts hide their links behind "comment for the link", so tools were identified by name and confirmed on GitHub or npm. Star counts and licences are as of that date.
+Researched 2 December 2026 in two passes. First from each post's caption and transcript. Then by watching: every reel was cut into a frame every two seconds, with full-resolution zooms on browser tabs, repo pages, terminals and settings screens. Star counts, licences and prices are as of that date.
 
 ## Installed in this repo
 
-| Skill | Source | From post | How it is installed |
+| Skill | Source | From post | How |
 |---|---|---|---|
-| hallmark | Nutlope/hallmark (MIT, ~65K stars) | nick_saraev "5 plugins" | project plugin, `.claude/settings.json` |
-| unslop | heydamir/unslop (CC-BY-4.0, ~25K stars) | nick_saraev "5 plugins" | project plugin |
-| motionsites-web-builder | Motionsites-AI/claude-skill (~2.8K stars) | drcintas "700 designs" (closest match, not confirmed) and mariah's MotionSites | project plugin |
-| hairline-create, hairline-adopt | lucasmarkes/hairline (MIT, ~4.3K stars) | nick_saraev "5 plugins" | copied to `.claude/skills/` |
-| astryx | meta/astryx (MIT, ~34K stars) | nick_saraev "5 plugins" | copied to `.claude/skills/`; needs `npm i -g @astryxdesign/cli` |
-| ui-review-fixes | written here | gadirlabs tables and onboarding, amanbirdi app redesign | `.claude/skills/` |
-| design-vocabulary | written here | anthonyalxnder, kopp, cindie.zhu, mariah, jackwatson, textura, nomadatoast | `.claude/skills/` |
+| hallmark | Nutlope/hallmark (MIT) | nick_saraev "5 plugins", confirmed on screen | project plugin |
+| unslop | heydamir/unslop (CC-BY-4.0) | nick_saraev "5 plugins", confirmed on screen | project plugin |
+| motionsites-web-builder | Motionsites-AI/claude-skill | drcintas "700 designs" (the video shows the MotionSites repo panel) | project plugin |
+| hairline-create, hairline-adopt | lucasmarkes/hairline (MIT) | nick_saraev "5 plugins", confirmed on screen | `.claude/skills/` |
+| astryx | meta/astryx (MIT) | nick_saraev "5 plugins"; the video shows astryx.atmeta.com only | `.claude/skills/`; needs `npm i -g @astryxdesign/cli` |
+| 21st-cli-use, 21st-ai, 21st-ui-build, 21st-ui-explore, 21st-ui-review, 21st-design-sync, 21st-registry, 21st-video | @21st-dev/cli (MIT), setup page 21st.dev/mcp | nick_saraev "5 plugins" | `.claude/skills/`; needs the `21st` CLI and a 21st.dev sign-in |
+| ltx-video | written here from docs.ltx.io | nick_saraev LTX Upscale and LTX Reframe | `.claude/skills/`; needs an LTX API key, paid per second |
+| navigation-patterns | written here from the frames | kopp, ten navigations | `.claude/skills/` |
+| brand-tool-builder | written here from the frames | jackwatsondesigns, branded tools | `.claude/skills/` |
+| brand-guidelines-system | written here from the frames | jackwatsondesigns, Riverflow case study | `.claude/skills/` |
+| ui-review-fixes | written here, expanded from the frames | gadirlabs tables and onboarding, amanbirdi app redesign | `.claude/skills/` |
+| design-vocabulary | written here, expanded from the frames | anthonyalxnder, cindie.zhu, mariah, jackwatson, textura, nomadatoast, marina_uiux | `.claude/skills/` |
 
-Notes on the installed third-party skills:
+Notes:
 
-- hallmark, motionsites-web-builder and the existing design skills all trigger on "build a website". Name the one you want.
-- motionsites-web-builder adds one credit line with a link to motionsites.ai in its first reply. Its example designs and media may be used to build sites but not redistributed, which is why it is installed from its source and not copied here.
+- hallmark, motionsites-web-builder, 21st-ui-build and the existing design skills all trigger on "build a website". Name the one you want.
+- motionsites-web-builder adds one credit line with a link to motionsites.ai in its first reply. Its example designs may not be redistributed, so it is installed from its source and not copied here.
 - hallmark ships an optional script that adds a lint hook to Claude settings, and optional image generation that needs a Together API key. Neither was run.
-- Each was scanned for scripts, network calls, key handling and hidden instructions before install. That is a scan, not a line-by-line audit.
+- Third-party skills were scanned for scripts, network calls, key handling and hidden instructions. That is a scan, not a line-by-line audit.
+- The skills written here paraphrase what the creators showed. They have not been tested on a real build yet.
 
 ## Needs your account or key
 
-| Tool | What it is | Next step |
-|---|---|---|
-| 21st.dev Magic MCP | 10K+ UI components for Claude | get a key at 21st.dev, then `claude mcp add magic -e API_KEY=YOUR_KEY -- npx -y @21st-dev/magic@latest` |
-| Designer HQ | client portal with a "brand tool" skill | sign up at designerhq.app, then Settings > Connections > Add to Claude |
-| LTX Upscale, LTX Reframe | video upscaling to 4K/8K; aspect-ratio expansion | LTX account and API key; no Claude skill found |
-| Figma | design-to-build workflow | already connected in this session |
+| Tool | Next step |
+|---|---|
+| 21st.dev | `npm i -g @21st-dev/cli`, then `21st login` (opens the browser). The eight skills then work. |
+| LTX | Create a key in the LTX Developer Console and set `LTX_API_KEY`. Upscale costs $0.08 to $1.20 per second of video, reframe $0.10 to $0.20. |
+| Designer HQ | Sign up at designerhq.app (free for one client; paid plans are Core and Studio), then Connections > Add to Claude. The video shows the creator's own agency address, `client.nonstopbrandingagency.com/api/mcp`; yours may differ. Its "brand tool skill" comes through that connection. |
+| Figma | Already connected in this session. |
 
 ## Reference only
 
 | Item | Where |
 |---|---|
-| Stanford CS 329Z Engineering AI Agents | cs329z.stanford.edu (no recordings or Terminal-Bench guest lecture confirmed) |
-| Website prompts | getlayers.ai (prompts sent on request by textura.us) |
-| Component and reference sites | React Bits, Tweakit AI, Prompt Motion, Eyecandy, Savee, Motionographer |
-| Effect repositories | listed in the design-vocabulary skill |
+| Stanford CS 329Z Engineering AI Agents, Fall 2026 | cs329z.stanford.edu, with slides and video per lecture. YouTube playlist "Stanford CS329Z Engineering AI Agents, Autumn 2026" on Stanford Online, 12 videos, including the Terminal-Bench guest lecture (Alex Shaw and Ryan Marten). |
+| Terminal-Bench | tbench.ai |
+| Full-site prompts | getlayers.ai/layer/dantora, /forma, /lumea, /stackside, /stride (574 to 1,227 lines each; copy from the page) |
+| Effect repositories with install names | in the design-vocabulary skill |
+| Reference sites | Prompt Motion, Eyecandy, React Bits, MotionSites, Savee, Motionographer, Tweakit AI. Their addresses are never shown in the videos. |
 
 ## Not installed, and why
 
 | Item | Reason |
 |---|---|
-| Google Harness2 (google-research/harness2) | Real, Apache-2.0, ~26K stars. It is a research benchmark framework that runs OpenCode and Codex, not Claude Code as the post says. |
-| "Experiential Labs" free API keys | Routes prompts and code through an unknown third party. Not safe for company or trading work. |
-| laeshaai trading repo ("$200 to $4,000 in 48 hours") | Repo not named in the post and not found. The return claim is unverified. |
-| kopp's 10 navigation links | Links sent only on comment. The ten patterns are described in design-vocabulary. |
+| Google Harness2 (google-research/harness2) | Real, Apache-2.0. Its own README, visible in the video, lists OpenCode and Codex as executors and three research benchmarks. Claude Code is not supported, contrary to the narration. |
+| Experiential Labs (experientiallabs.ai) | It works by pointing Claude Code's base URL at their gateway, so every prompt and file passes through a third party. On screen, the free tier needs card verification, and the free daily tokens cover three models only; Claude Haiku is a promotion. Not suitable for company or trading work. |
+| laeshaai trading system | No repo, link or setup step is ever shown. The dashboard is named OPUSNET and is labelled "48H SESSION REPLAY", so the "$200 to $4,000" run is a replay view. The creator's own result card reads $50 to $54.20 in 4h 12m. A repo named neonpilot/opusnet-paper exists and describes itself as paper trading with simulated money and no broker connected; whether it is the one in the video is not confirmed. |
 
 ## Post by post
 
 | Post | Account | Content | Outcome |
 |---|---|---|---|
-| Deua8tgMcol | jackwatsondesigns | Agency site rebuilt from a full Figma file | workflow in design-vocabulary |
-| DfhkZ1ihlMj | jackwatsondesigns | Brand tool built with Designer HQ skill | needs account |
-| DeRQvTjMPUL | jackwatsondesigns | Riverflow brand identity case study | nothing to install |
-| DcxV37-CJOC | cindie.zhu | Four design repos | in design-vocabulary |
-| DgXwbgDIaEp | tohidgolkar | Designer portfolio reel | nothing to install |
-| DgIzvLpkVAE | textura.us | Full-site prompts on getlayers.ai | reference |
-| Dgaq3iwtqjN | amanbirdi | Vitality app redesign | in ui-review-fixes |
+| Deua8tgMcol | jackwatsondesigns | Agency site rebuilt from a full Figma file; Blender for the 3D logo | workflow in design-vocabulary; no prompt or tool beyond Figma and Blender is shown |
+| DfhkZ1ihlMj | jackwatsondesigns | Brand tool built through Designer HQ | brand-tool-builder; connection needs account |
+| DeRQvTjMPUL | jackwatsondesigns | Riverflow brand identity case study | brand-guidelines-system |
+| DcxV37-CJOC | cindie.zhu | Four design repos and how to point Claude at them | design-vocabulary |
+| DgXwbgDIaEp | tohidgolkar | Designer showreel | nothing to install |
+| DgIzvLpkVAE | textura.us | Five full-site prompts on getlayers.ai | links saved above |
+| Dgaq3iwtqjN | amanbirdi | Vitality app redesign | ui-review-fixes |
 | DgWA7D3uQ9E | laeshaai | Automated trading system | not installed |
-| De4EwvahdMl | itsmariahbrunner | Six reference sites | in design-vocabulary |
-| DgX9B82udcj | gadirlabs | Fixing generated tables | in ui-review-fixes |
-| DgX7LReu6JN | gadirlabs | Fixing onboarding screens | in ui-review-fixes |
-| DgbTe9aIbU8 | kopp | Ten navigation patterns | in design-vocabulary |
-| Df76BMXMkQX | anthonyalxnder | Real names of design trends | in design-vocabulary |
-| Ddj4YmwsnQn | marina_uiux | Portfolio recap | nothing to install |
+| De4EwvahdMl | itsmariahbrunner | Six reference sites | design-vocabulary |
+| DgX9B82udcj | gadirlabs | Fixing generated tables | ui-review-fixes |
+| DgX7LReu6JN | gadirlabs | Fixing onboarding screens | ui-review-fixes |
+| DgbTe9aIbU8 | kopp | Ten navigation patterns | navigation-patterns |
+| Df76BMXMkQX | anthonyalxnder | Real names of design trends | design-vocabulary |
+| Ddj4YmwsnQn | marina_uiux | Portfolio recap | two techniques noted in design-vocabulary |
 | DgXun4MvJmQ | nick_saraev | Google Harness2 | not installed |
 | DgIMkpDpcg9 | nomadatoast | Tweakit AI components | reference |
-| DgXu7ypyADn | drcintas | 700 website designs as a skill | closest match installed |
-| Dgc2pEQAIr2 | nick_saraev | Five design plugins | four installed, one needs a key |
+| DgXu7ypyADn | drcintas | 700 website designs as a skill | motionsites-web-builder |
+| Dgc2pEQAIr2 | nick_saraev | Five design plugins | all five installed |
 | Dgb8TzBvQtt | nick_saraev | Free API keys site | not installed |
-| DgZZmoWBEUT | nick_saraev | LTX Reframe | needs account |
-| DgWycI5PJTO | nick_saraev | LTX Upscale | needs account |
+| DgZZmoWBEUT | nick_saraev | LTX Reframe | ltx-video |
+| DgWycI5PJTO | nick_saraev | LTX Upscale | ltx-video |
 | DgVLHffPwPU | nick_saraev | Stanford agents course | reference |

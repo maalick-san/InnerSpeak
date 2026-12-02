@@ -90,6 +90,7 @@ fi
 
 echo "Design skills"
 step "astryx cli" bash -c "command -v astryx >/dev/null || npm install -g @astryxdesign/cli"
+step "21st cli" bash -c "command -v 21st >/dev/null || npm install -g @21st-dev/cli"
 if command -v claude >/dev/null && [ -n "$REPO_ROOT" ]; then
   for p in hallmark@hallmark unslop@heydamir motionsites-web-builder@motionsites; do
     step "plugin $p" bash -c "cd '$REPO_ROOT' && claude plugin install --scope project '$p'"
