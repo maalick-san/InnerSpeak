@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Morphing card</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.bar{padding-right:76px}   /* keeps the page's own tag clear of the fixed trigger */
+:root{--grow:cubic-bezier(.6,.05,.15,1)}
+/* round trigger, top-right; it stays put and its label swaps Menu / Close */
+#trigger{position:fixed;top:24px;right:24px;z-index:30;width:68px;height:68px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;cursor:pointer;font-weight:500;font-size:14px;transition:translate .35s var(--ease),scale .3s var(--ease)}
+#trigger:hover{scale:1.06}
+.away:not(.open) #trigger{translate:0 -110px}
+
+/* #menu is only a frame for the two cards; it lets clicks through to the page everywhere else */
+#menu{position:fixed;inset:12px;z-index:20;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:12px;pointer-events:none}
+#menu::before{content:"";position:fixed;inset:0;background:rgba(28,21,18,.55);opacity:0;transition:opacity .35s linear .1s}
+.open #menu::before{opacity:1;transition:opacity .5s linear}
+
+.card,.sub{position:relative;min-width:0;min-height:0;background:#fff;border-radius:28px;pointer-events:auto;overscroll-behavior:contain;
+  transform:scale(.1);opacity:0;visibility:hidden}
+/* the card grows out of the trigger: its origin is the trigger's centre (58px from the viewport corner, 46px from the card's) */
+.card{grid-column:2;transform-origin:calc(100% - 46px) 46px;display:flex;flex-direction:column;padding:32px;overflow:auto;
+  transition:transform .42s var(--ease) .12s,opacity .18s linear .3s,visibility 0s .55s}
+.open .card{transform:none;opacity:1;visibility:visible;transition:transform .65s var(--grow),opacity .12s linear,visibility 0s}
+
+/* content: hidden while the card moves, then fades in block by block */
+.fx{opacity:0;transform:translateY(10px);transition:opacity .12s linear,transform 0s .2s}
+.open .card .fx,.sub-open .sub .fx{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease);transition-delay:calc(.58s + var(--i)*55ms)}
+
+.head{display:none}
+.bigs,.smalls{list-style:none;margin:0;padding:0}
+.bigs li+li{margin-top:6px}
+.big{display:inline-flex;align-items:center;gap:16px;padding:0;border:0;background:none;cursor:pointer;text-decoration:none;color:var(--ink);
+  font:600 clamp(40px,min(4.9vw,8vh),72px)/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;transition:opacity .25s}
+.big .more{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none;transition:background .25s,color .25s,transform .4s var(--ease)}
+.big[aria-expanded="true"] .more{background:var(--ink);color:var(--paper);transform:rotate(-135deg)}
+/* one hover signal: the hovered link stays strong, its neighbours fade */
+.bigs:has(.big:hover) .big:not(:hover),.smalls:has(a:hover) a:not(:hover){opacity:.28}
+
+.mid{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+.smalls{display:flex;flex-wrap:wrap;gap:6px 26px}
+.smalls a{text-decoration:none;font-weight:500;font-size:15px;transition:opacity .25s}
+.soc{display:flex;gap:8px}
+.soc span{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+
+.tile{position:relative;flex:1 1 220px;min-height:130px;margin-top:28px;border-radius:20px;overflow:hidden;display:flex;align-items:flex-end;padding:22px 86px 22px 22px;color:var(--paper);text-decoration:none}
+.tile small,.st small{display:block;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.tile strong{display:block;font:600 clamp(26px,2.6vw,38px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.go{position:absolute;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.tile:hover .go,.st:hover .go{transform:rotate(45deg)}
+
+/* second card: grows on the left half, out of the edge next to the link that opened it */
+.sub{grid-column:1;grid-row:1;transform-origin:100% 66px;padding:12px;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px;overflow:auto;
+  transition:transform .35s var(--ease) .08s,opacity .15s linear .22s,visibility 0s .45s}
+.open.sub-open .sub{transform:none;opacity:1;visibility:visible;transition:transform .6s var(--grow),opacity .12s linear,visibility 0s}
+.back{display:none}
+.st{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:24px 86px 24px 24px;min-height:120px;color:var(--paper);text-decoration:none}
+.st strong{display:block;font:600 clamp(34px,3.6vw,54px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.st em{display:block;font:400 17px/1.3 Fraunces,Georgia,serif;font-style:normal;margin-top:8px;max-width:30ch}
+.st.solid{background:var(--rust-100);color:var(--ink)}
+.st.solid .go{background:var(--ink);color:var(--paper)}
+
+@media (max-width:720px){
+  #trigger{top:18px;right:18px;width:60px;height:60px;font-size:13px}
+  #menu{inset:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:fit-content(100%);align-content:start;gap:0}
+  .card,.sub{grid-area:1/1;border-radius:24px}
+  .card{transform-origin:calc(100% - 40px) 40px;padding:84px 20px 20px}
+  .head{display:flex;align-items:center;gap:8px;position:absolute;top:28px;left:20px;font:600 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+  .big{font-size:46px}
+  .mid{margin-top:22px;padding-top:18px;flex-wrap:wrap}
+  .tile{flex:0 0 auto;min-height:150px;margin-top:20px}
+  .sub{z-index:1;transform-origin:22% 110px;padding:84px 10px 10px;gap:10px}
+  .back{display:inline-flex;align-items:center;gap:8px;position:absolute;top:18px;left:14px;height:44px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;font-weight:500;font-size:14px}
+  .st{padding:18px 80px 18px 18px}
+  .st em{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.sub,.fx,#trigger,#menu::before,.go,.big .more{transition:opacity .15s linear!important;transition-delay:0s!important}
+  .card,.sub,.fx,.go,.big .more{transform:none!important}
+  #trigger{scale:1!important}
+}
+</style>
+</head>
+<body>
+<button id="trigger" aria-expanded="false" aria-controls="menu"><span data-label>Menu</span></button>
+<nav id="menu" aria-label="Main" inert>
+  <div class="sub" id="sub" role="group" aria-label="Product" inert></div>
+  <div class="card" id="card">
+    <div class="head fx" style="--i:0" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 30 30"><path d="M3 9l12 9 12-9v6l-12 9-12-9z" fill="#D2603F"/><circle cx="15" cy="6" r="3.2" fill="#1C1512"/></svg>Kestrel</div>
+    <ul class="bigs">
+      <li class="fx" style="--i:0"><button class="big" id="subBtn" type="button" aria-expanded="false" aria-controls="sub">Product<span class="more" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></li>
+      <li class="fx" style="--i:1"><a class="big" href="#pricing">Pricing</a></li>
+      <li class="fx" style="--i:2"><a class="big" href="#contact">Contact</a></li>
+      <li class="fx" style="--i:3"><a class="big" href="index.html">All patterns</a></li>
+    </ul>
+    <div class="mid fx" style="--i:4">
+      <ul class="smalls">
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#evaluation">Evaluation</a></li>
+        <li><a href="#playbook">Playbook</a></li>
+      </ul>
+      <div class="soc" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span>
+        <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+        <span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 7.5v9l8-4.5z"/></svg></span>
+      </div>
+    </div>
+    <a class="tile ph d fx" style="--i:5" href="#journal"><span><small>Start here</small><strong>Eleven trades. Eight need you.</strong></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+  <!-- The second card's tiles live in a template and are added when it opens, so no link ever sits in the page while hidden. -->
+  <template id="subTpl">
+    <button class="back fx" style="--i:0" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+    <a class="st ph b fx" style="--i:0" href="#journal"><span><small>01</small><strong>Journal</strong><em>The trades that need a decision, and what it is.</em></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="st solid fx" style="--i:1" href="#evaluation"><span><small>02</small><strong>Evaluation</strong><em>How far to the target, and what is left to risk.</em></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="st ph fx" style="--i:2" href="#playbook"><span><small>03</small><strong>Playbook</strong><em>One setup, written down before the session.</em></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </template>
+</nav>
+<div class="site" id="site"></div>
+<script src="base.js"></script>
+<script>
+(() => {
+  const root = document.documentElement, sub = document.getElementById('sub'), card = document.getElementById('card'),
+    btn = document.getElementById('subBtn'), tpl = document.getElementById('subTpl'), phone = matchMedia('(max-width:720px)');
+  let timer;
+  function setSub(on, moveFocus) {
+    clearTimeout(timer);
+    btn.setAttribute('aria-expanded', String(on));
+    sub.inert = !on;
+    card.inert = on && phone.matches;            // on a phone the second card covers the first
+    if (on) {
+      if (!sub.firstElementChild) sub.append(tpl.content.cloneNode(true));
+      sub.offsetWidth;                            // let the new tiles take their hidden style before they fade in
+      root.classList.add('sub-open');
+      if (moveFocus) timer = setTimeout(() => { const a = sub.querySelector('a'); a && a.focus({ preventScroll: true }); }, 700);
+    } else {
+      root.classList.remove('sub-open');
+      if (moveFocus) btn.focus({ preventScroll: true });
+      timer = setTimeout(() => sub.replaceChildren(), 500);
+    }
+  }
+  btn.addEventListener('click', () => setSub(btn.getAttribute('aria-expanded') !== 'true', true));
+  sub.addEventListener('click', e => { if (e.target.closest('.back')) setSub(false, true); });
+  phone.addEventListener('change', () => { card.inert = btn.getAttribute('aria-expanded') === 'true' && phone.matches; });
+  Nav.init({ name: '01 · Morphing card', focusDelay: 700, onClose: () => setSub(false, false) });
+})();
+</script>
+</body>
+</html>

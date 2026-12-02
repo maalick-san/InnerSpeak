@@ -58,6 +58,8 @@ const fs = require('fs'), path = require('path');
     if ((await state(p)).open) { await p.keyboard.press('Escape'); await p.waitForTimeout(1200); }
     await p.click('#trigger'); await p.waitForTimeout(1500); await p.click('#menu a[href^="#"] >> nth=0'); await p.waitForTimeout(1200);
     fail(!(await state(p)).open, 'clicking a link did not close the menu');
+    const land = await p.evaluate(() => { const a = document.querySelector('#menu a[href^="#"]'), t = document.getElementById(a.getAttribute('href').slice(1)); return { top: Math.round(t.getBoundingClientRect().top), atEnd: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 }; });
+    fail(Math.abs(land.top) <= 8 || land.atEnd, `link landed ${land.top}px from the top of its section`);
     fail(errs.length === 0, 'console errors: ' + errs.join(' | '));
     await p.close();
     // reduced motion: must be settled quickly

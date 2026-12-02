@@ -48,7 +48,8 @@ cd nq-pb-bot && python backtest.py            # 60 days of 5-minute NQ data from
 cd nq-pb-bot && python backtest.py --csv bars.csv --rr 1.5   # their own longer data
 
 # View a test build
-cd skills-test && python3 -m http.server 8731    # then open /index.html, /brand-tool.html, /guidelines.html
+cd skills-test && python3 -m http.server 8731    # then open /index.html, /brand-tool.html, /guidelines.html, /nav/index.html
+cd skills-test && NODE_PATH=$(npm root -g) node tests/nav-all.js http://localhost:8731/nav/ /tmp/navshots   # all ten menus
 
 # Their Mac
 bash install-mac.sh

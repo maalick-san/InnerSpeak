@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Minimal top pill</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* The pill and the panel share one box: same top, same width, same corner radius.
+   The panel is the pill's own shape growing straight down; the pill stays on top as its header. */
+:root{--pw:min(252px,calc(100vw - 32px));--ph:44px;--top:20px;--grow:.6s}
+#trigger{position:fixed;top:var(--top);left:50%;width:var(--pw);margin-left:calc(var(--pw)/-2);z-index:20;height:var(--ph);padding:0 16px 0 14px;
+  border:0;border-radius:22px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;font-size:14px;
+  transition:translate .35s var(--ease)}
+#trigger i{width:10px;height:10px;border-radius:50%;background:var(--rust);flex:none;transition:transform .4s var(--ease),border-radius .4s var(--ease)}
+#trigger .pct{margin-left:auto;font-size:12px;color:#CDBDB2;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.away:not(.open) #trigger{translate:0 -90px}
+.open #trigger i{border-radius:2px;transform:rotate(45deg)}
+
+#menu{position:fixed;top:var(--top);left:50%;width:var(--pw);margin-left:calc(var(--pw)/-2);z-index:15;
+  background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 28px 60px -24px rgba(28,21,18,.35);
+  padding-top:var(--ph);display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .45s var(--ease),visibility 0s .45s}
+.open #menu{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--grow) var(--ease),visibility 0s}
+.clip{min-height:0;overflow:hidden}
+.body{min-height:calc(70vh - var(--ph));max-height:calc(100vh - var(--top)*2 - var(--ph));overflow:auto;padding:22px 18px 16px;display:flex;flex-direction:column}
+.k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+#menu ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+#menu li{flex:1;max-height:96px;display:flex}
+#menu li a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 0 10px;border-top:1px solid var(--line);text-decoration:none;white-space:nowrap;overflow:hidden;
+  font:600 38px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+#menu li a .n{opacity:1;font:400 11px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);width:18px;flex:none}
+#menu a{color:var(--ink)}
+#menu a:hover,#menu a:focus-visible{color:var(--rust-500)}
+#menu a:focus-visible{outline-offset:-2px}
+.end{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--muted)}
+.end a{text-decoration:none;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap}
+/* content waits for the panel to finish growing */
+#menu .rv{opacity:0;transform:translateY(8px);transition:opacity .15s linear,transform .15s linear}
+html.open #menu .rv{opacity:1;transform:none;transition:opacity .35s linear,transform .45s var(--ease),color .2s;transition-delay:calc(var(--grow) - .1s + var(--i)*45ms),calc(var(--grow) - .1s + var(--i)*45ms),0s}
+
+@media (max-width:640px){
+  /* the pill is as wide as the gap between logo and label is not, so the demo header moves down one row */
+  .site .wrap{padding-top:calc(var(--top) + var(--ph))}
+  .body{min-height:0;padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  #menu,.open #menu{grid-template-rows:1fr;opacity:0;transition:opacity .15s linear,visibility 0s .15s}
+  .open #menu{opacity:1;transition:opacity .15s linear,visibility 0s}
+  #menu .rv,html.open #menu .rv{opacity:1;transform:none;transition:color .15s}
+  #trigger,#trigger i{transition:none}
+}
+</style>
+</head>
+<body>
+<button id="trigger" aria-expanded="false" aria-controls="menu"><i></i><span data-label>Menu</span><span class="pct mono" id="pct" aria-hidden="true">0%</span></button>
+<nav id="menu" aria-label="Main" inert>
+  <div class="clip"><div class="body">
+    <p class="k mono rv" style="--i:0">Sections</p>
+    <ul>
+      <li><a class="rv" style="--i:1" href="#journal" aria-label="Journal"><span class="n">01</span><span data-t>Journal</span></a></li>
+      <li><a class="rv" style="--i:2" href="#evaluation" aria-label="Evaluation"><span class="n">02</span><span data-t>Evaluation</span></a></li>
+      <li><a class="rv" style="--i:3" href="#playbook" aria-label="Playbook"><span class="n">03</span><span data-t>Playbook</span></a></li>
+      <li><a class="rv" style="--i:4" href="#pricing" aria-label="Pricing"><span class="n">04</span><span data-t>Pricing</span></a></li>
+      <li><a class="rv" style="--i:5" href="#contact" aria-label="Contact"><span class="n">05</span><span data-t>Contact</span></a></li>
+    </ul>
+    <div class="end"><a class="rv mono" style="--i:6" href="index.html" aria-label="All patterns"><span data-t>All patterns</span></a><span class="rv" style="--i:6">Kestrel</span></div>
+  </div></div>
+</nav>
+<div class="site" id="site"></div>
+<script src="base.js"></script>
+<script>
+(() => {
+  const menu = document.getElementById('menu'), pct = document.getElementById('pct');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const GLYPHS = 'ABCDEFGHJKLMNOPRSTUVXYZ';
+
+  // letters cycle at random and lock in from the left until the real word is back
+  function scramble(el) {
+    const word = el.dataset.t;
+    cancelAnimationFrame(el._raf);
+    if (still.matches) { el.textContent = word; return; }
+    const start = performance.now(), dur = 260 + word.length * 28;
+    let lastSwap = 0, noise = [];
+    (function frame(now) {
+      const p = Math.min(1, (now - start) / dur), locked = Math.floor(p * (word.length + 1));
+      if (now - lastSwap > 42) { lastSwap = now; noise = [...word].map(() => GLYPHS[Math.random() * GLYPHS.length | 0]); }
+      el.textContent = [...word].map((c, i) => (i < locked || c === ' ') ? c : noise[i]).join('');
+      if (p < 1) el._raf = requestAnimationFrame(frame); else el.textContent = word;
+    })(start);
+  }
+  menu.querySelectorAll('a').forEach(a => {
+    const t = a.querySelector('[data-t]'); t.dataset.t = t.textContent;
+    a.addEventListener('pointerenter', () => scramble(t));
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) scramble(t); });
+  });
+
+  // live scroll readout in the pill
+  let queued = false;
+  function read() {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    pct.textContent = (max > 0 ? Math.round(Math.min(1, Math.max(0, scrollY / max)) * 100) : 0) + '%';
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(read); } }
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+
+  Nav.init({ name: '08 · Minimal top pill', focusDelay: 620 });
+  read();
+})();
+</script>
+</body>
+</html>

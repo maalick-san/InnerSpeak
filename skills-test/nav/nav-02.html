@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Top morphing bar</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--w0:252px;--w1:clamp(580px,50vw,780px);--h0:56px;--top:14px;--bounce:cubic-bezier(.3,1.3,.55,1)}
+
+/* the strip is the header row: logo and wordmark left, burger right. It widens with the card, on the same curve. */
+.strip{position:fixed;top:var(--top);left:50%;translate:-50% 0;z-index:30;width:var(--w0);height:var(--h0);padding:0 8px 0 20px;
+  display:flex;align-items:center;justify-content:space-between;transition:width .45s var(--ease) .1s,translate .35s var(--ease)}
+.open .strip{width:var(--w1);transition:width .7s var(--bounce),translate .35s var(--ease)}
+.mark{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+#trigger{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;transition:background .25s}
+#trigger:hover{background:var(--chip)}
+#trigger i{position:absolute;left:11px;width:18px;height:2px;border-radius:1px;background:var(--ink);transition:transform .45s var(--ease),top .45s var(--ease)}
+#trigger i:nth-child(1){top:15px}
+#trigger i:nth-child(2){top:23px}
+.open #trigger i{top:19px}
+.open #trigger i:nth-child(1){transform:rotate(45deg)}
+.open #trigger i:nth-child(2){transform:rotate(-45deg)}
+
+/* #menu has the card's final box; .shell is the white surface that grows from the strip's size to fill it */
+#menu{position:fixed;top:var(--top);left:0;right:0;margin-inline:auto;z-index:20;width:var(--w1);pointer-events:none;transition:translate .35s var(--ease)}
+.open #menu{pointer-events:auto}
+.away:not(.open) .strip{translate:-50% -90px}
+.away:not(.open) #menu{translate:0 -90px}
+#menu::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(74,68,64,.5);opacity:0;pointer-events:none;transition:opacity .3s linear .1s}
+.open #menu::before{opacity:1;transition:opacity .5s linear}
+.shell{position:absolute;top:0;left:50%;translate:-50% 0;width:var(--w0);height:var(--h0);border-radius:28px;background:#fff;
+  box-shadow:0 0 0 1px var(--line),0 10px 30px -12px rgba(28,21,18,.25);transition:width .45s var(--ease) .1s,height .45s var(--ease) .1s}
+.open .shell{width:100%;height:100%;transition:width .7s var(--bounce),height .7s var(--bounce)}
+
+.body{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:calc(var(--h0) + 22px) 22px 22px;visibility:hidden;transition:visibility 0s .15s}
+.open .body{visibility:visible;transition-delay:0s}
+.links{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0}
+.links ul{list-style:none;margin:0;padding:0}
+.links li,.all,.thumbs{opacity:0;transform:translateY(10px);transition:opacity .12s linear,transform 0s .15s}
+.open .links li,.open .all,.open .thumbs{opacity:1;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease);transition-delay:calc(.56s + var(--i)*45ms)}
+.links a{text-decoration:none;transition:opacity .25s}
+.links ul a{display:inline-block;font:600 clamp(38px,3.5vw,52px)/1.06 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+.all{padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+/* one hover signal on the links: the hovered one stays strong, the rest fade (the thumbnail swap is the pattern's own response) */
+.links:has(a:hover) a:not(:hover){opacity:.28}
+
+.thumbs{position:relative;min-height:320px;border-radius:18px;overflow:hidden;background:var(--chip)}
+.thumbs div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:20px;color:var(--paper);opacity:0;transition:opacity .35s linear}
+.thumbs div.on{opacity:1}
+.thumbs div.c{color:var(--ink)}
+.thumbs small{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em}
+.thumbs strong{font:400 22px/1.2 Fraunces,Georgia,serif;max-width:16ch}
+
+@media (max-width:640px){
+  :root{--w0:216px;--w1:calc(100vw - 16px);--top:10px}
+  .body{grid-template-columns:1fr;padding:calc(var(--h0) + 20px) 20px 22px}
+  .thumbs{display:none}                     /* no hover on a phone, so nothing would ever swap it */
+  .links ul a{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  /* the strip keeps its size and place; the full card simply fades in behind it */
+  .strip,.open .strip{width:var(--w0);background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);transition:none}
+  .shell,.open .shell{width:100%;height:100%;box-shadow:0 0 0 1px var(--line)}
+  .shell{opacity:0}
+  .open .shell{opacity:1}
+  .shell,.links li,.all,.thumbs,.thumbs div,#menu::before,#trigger i,.body,#menu{transition:opacity .15s linear!important;transition-delay:0s!important}
+  .links li,.all,.thumbs{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="strip">
+  <a class="mark" href="#top"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 9l12 9 12-9v6l-12 9-12-9z" fill="#D2603F"/><circle cx="15" cy="6" r="3.2" fill="#1C1512"/></svg>Kestrel</a>
+  <button id="trigger" aria-expanded="false" aria-controls="menu"><i></i><i></i><span class="sr" data-label>Menu</span></button>
+</div>
+<nav id="menu" aria-label="Main" inert>
+  <div class="shell"></div>
+  <div class="body">
+    <div class="links">
+      <ul>
+        <li style="--i:0"><a href="#journal" data-t="0">Journal</a></li>
+        <li style="--i:1"><a href="#evaluation" data-t="1">Evaluation</a></li>
+        <li style="--i:2"><a href="#playbook" data-t="2">Playbook</a></li>
+        <li style="--i:3"><a href="#pricing" data-t="3">Pricing</a></li>
+        <li style="--i:4"><a href="#contact" data-t="4">Contact</a></li>
+      </ul>
+      <div class="all" style="--i:5"><a href="index.html" data-t="5">All patterns</a></div>
+    </div>
+    <div class="thumbs" style="--i:2" aria-hidden="true">
+      <div class="ph on"><small>01 / Journal</small><strong>Eleven trades. Eight need you.</strong></div>
+      <div class="ph b"><small>02 / Evaluation</small><strong>$2,777 to go.</strong></div>
+      <div class="ph c"><small>03 / Playbook</small><strong>One setup. Written down.</strong></div>
+      <div class="ph e"><small>04 / Pricing</small><strong>Free while you are on evaluation.</strong></div>
+      <div class="ph d"><small>05 / Contact</small><strong>Questions, answered.</strong></div>
+      <div class="ph f"><small>Gallery</small><strong>Ten ways to open a menu.</strong></div>
+    </div>
+  </div>
+</nav>
+<div class="site" id="site"></div>
+<script src="base.js"></script>
+<script>
+(() => {
+  const tiles = [...document.querySelectorAll('.thumbs div')];
+  const show = i => tiles.forEach((t, n) => t.classList.toggle('on', n === i));
+  document.querySelectorAll('#menu a[data-t]').forEach(a => {
+    const i = +a.dataset.t;
+    a.addEventListener('mouseenter', () => show(i));
+    a.addEventListener('focus', () => show(i));
+  });
+  Nav.init({ name: '02 · Top morphing bar', focusDelay: 700 });
+})();
+</script>
+</body>
+</html>

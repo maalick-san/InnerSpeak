@@ -48,7 +48,17 @@ const Nav = (() => {
     site.innerHTML = page(options.name || document.title);
     trig.addEventListener('click', () => setOpen(!isOpen));
     addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) setOpen(false); });
-    menu.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setOpen(false); });
+    // A transformed page makes the browser's own anchor jump land in the wrong place, so scroll to the layout position instead.
+    menu.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!e.defaultPrevented && target) {
+        e.preventDefault();
+        let y = 0; for (let n = target; n && n !== document.body; n = n.offsetParent) y += n.offsetTop;
+        setOpen(false);
+        scrollTo(0, y); history.replaceState(null, '', a.getAttribute('href'));
+      } else setOpen(false);
+    });
     // a click on the page behind the menu closes it (the page is inert, so listen on the document)
     document.addEventListener('pointerdown', e => { if (isOpen && !e.target.closest('#menu') && !e.target.closest('#trigger')) setOpen(false); });
     let last = 0;

@@ -82,7 +82,7 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | motionsites-web-builder | Works | Landing pages | Good, not award-level; layout comes from its reference |
 | hallmark | Works | Brand-new projects only | Ignores an existing brand unless told "custom" or given a design.md |
 | astryx | Works | App screens | Beta; heavy install; writes a skill and cache to the home folder |
-| navigation-patterns | Works (1 of 10 built) | Site menus | Nine patterns unbuilt |
+| navigation-patterns | Works (all 10 built) | Site menus | Chromium only; Safari, Firefox and touch untested |
 | ui-review-fixes | Works for tables and home screens | Tables, dashboards | Onboarding rules unbuilt |
 | brand-tool-builder | Works | Client asset generators | First defaults needed tuning |
 | brand-guidelines-system | Works | Brand books | Ratio rules need a minimum size |

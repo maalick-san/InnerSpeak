@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Page drop</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* The page itself becomes the thumbnail: it is clipped to the part on screen, then scaled about the
+   bottom centre of the viewport. Cards drop into the space it leaves. --s is the thumbnail scale. */
+:root{--s:.2;--gap:24px;--pad:max(16px,var(--unit));--top:100px;--io:cubic-bezier(.66,0,.2,1);--shrink:.7s;
+  --ch:calc(100vh - var(--top) - 100vh*var(--s) - var(--gap) - 30px)}
+html,body{background:var(--ink)}
+.site{transition:transform var(--shrink) var(--io) .12s,clip-path var(--shrink) var(--io) .12s}
+.drop .site{transition-delay:0s;transform:translateY(calc(var(--gap)*-1)) scale(var(--s))}
+.drop.peek .site{transform:translateY(calc(var(--gap)*-1 - 5px)) scale(calc(var(--s)*1.07));transition-duration:.3s;transition-timing-function:var(--ease)}
+.peek body{cursor:pointer}
+
+#menu{position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--paper);visibility:hidden;transition:visibility 0s .55s}
+.open #menu{visibility:visible;transition:visibility 0s}
+.cards{position:absolute;left:var(--pad);right:var(--pad);top:var(--top);height:var(--ch);display:flex;justify-content:center;gap:14px}
+.card{pointer-events:auto;flex:1 1 0;min-width:0;max-width:calc(var(--ch)*.56);border-radius:18px;padding:14px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--fg);text-decoration:none;
+  transform:translateY(calc(-100vh - 40px));
+  transition:transform .32s cubic-bezier(.6,0,.9,.4) calc(var(--i)*20ms)}
+.open .card{transform:translateY(var(--lift,0px));
+  transition:transform var(--dur,.6s) var(--ease) var(--d,calc(var(--shrink) - .15s + var(--i)*55ms))}
+.card .no{font-size:12px;opacity:.75}
+.card .ttl{flex:1;min-height:0;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;
+  font-size:clamp(30px,min(4.6vw,8vh),68px);margin-bottom:16px}
+.card .pic{flex:none;height:33.3%;border-radius:10px}
+.card:focus-visible{outline-color:var(--paper)}
+
+.aux{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--gap);height:calc(100vh*var(--s));display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.aux a{pointer-events:auto;color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(251,246,242,.35);padding-bottom:2px;
+  opacity:0;transition:opacity .15s linear,border-color .2s}
+.aux a:hover,.aux a:focus-visible{border-bottom-color:var(--rust)}
+.aux span{color:#B9A79C;opacity:0;transition:opacity .15s linear;text-align:right}
+.open .aux a{opacity:1;transition:opacity .35s linear calc(var(--shrink) + .25s),border-color .2s}
+.open .aux span{opacity:1;transition:opacity .35s linear calc(var(--shrink) + .25s)}
+
+#trigger{position:fixed;top:20px;right:var(--pad);z-index:20;height:44px;padding:0 16px 0 14px;border:0;border-radius:22px;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;font-size:14px;transition:translate .35s var(--ease),background .3s,color .3s}
+#trigger i{width:12px;height:12px;border-radius:50%;background:var(--rust);transition:transform .4s var(--ease),border-radius .4s var(--ease)}
+.away:not(.open) #trigger{translate:0 -90px}
+.open #trigger{background:var(--paper);color:var(--ink)}
+.open #trigger i{border-radius:2px;transform:rotate(45deg)}
+.open #trigger:focus-visible{outline-color:var(--paper)}
+
+@media (min-width:721px){.bar{padding-right:112px}}  /* keep the demo label clear of the fixed trigger */
+@media (max-width:720px){
+  /* phone: the row is kept, as five narrow columns. The titles already run vertically, so they still read. */
+  :root{--s:.22;--top:84px;--gap:20px}
+  .tag{display:none}
+  .cards{gap:6px}
+  .card{border-radius:12px;padding:8px}
+  .card .no{font-size:11px}
+  .card .ttl{font-size:clamp(26px,8.4vw,36px);margin-bottom:12px}
+  .card .pic{border-radius:6px}
+  .aux{font-size:12px}
+  .aux span{max-width:13ch}
+}
+@media (prefers-reduced-motion:reduce){
+  .site{transition:none}
+  .drop .site{animation:thumb-in .18s linear}
+  .drop.peek .site{transform:translateY(calc(var(--gap)*-1)) scale(var(--s))}
+  .card,.open .card{transform:none;opacity:0;transition:opacity .15s linear}
+  .open .card{opacity:1}
+  .card:hover{filter:brightness(1.12)}
+  .aux a,.open .aux a,.aux span,.open .aux span{transition:opacity .15s linear}
+  #trigger,#trigger i{transition:none}
+}
+@keyframes thumb-in{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<button id="trigger" aria-expanded="false" aria-controls="menu"><i></i><span data-label>Menu</span></button>
+<nav id="menu" aria-label="Main" inert>
+  <div class="cards">
+    <a class="card" href="#journal" style="--i:0;--bg:var(--rust);--fg:var(--ink)"><span class="no mono">01</span><span class="ttl cond">Journal</span><span class="pic ph d"></span></a>
+    <a class="card" href="#evaluation" style="--i:1;--bg:var(--slate);--fg:var(--paper)"><span class="no mono">02</span><span class="ttl cond">Evaluation</span><span class="pic ph c"></span></a>
+    <a class="card" href="#playbook" style="--i:2;--bg:var(--ochre);--fg:var(--ink)"><span class="no mono">03</span><span class="ttl cond">Playbook</span><span class="pic ph"></span></a>
+    <a class="card" href="#pricing" style="--i:3;--bg:var(--rust-700);--fg:var(--paper)"><span class="no mono">04</span><span class="ttl cond">Pricing</span><span class="pic ph e"></span></a>
+    <a class="card" href="#contact" style="--i:4;--bg:var(--paper);--fg:var(--ink)"><span class="no mono">05</span><span class="ttl cond">Contact</span><span class="pic ph b"></span></a>
+  </div>
+  <div class="aux"><a href="index.html">All patterns</a><span id="hint">Click the page to return</span></div>
+</nav>
+<div class="site" id="site"></div>
+<script src="base.js"></script>
+<script>
+(() => {
+  const root = document.documentElement, menu = document.getElementById('menu'), site = document.getElementById('site');
+  const cards = [...menu.querySelectorAll('.card')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let tidy = 0, thumb = null;
+
+  const scale = () => parseFloat(getComputedStyle(root).getPropertyValue('--s')) || .2;
+  const gap = () => parseFloat(getComputedStyle(root).getPropertyValue('--gap')) || 24;
+
+  // Clip the page to the part on screen and pin the scale origin to the bottom centre of the viewport.
+  // Applied without a transition, so nothing visibly changes until the class flips.
+  function frame(rounded) {
+    const s = scale(), top = scrollY, bottom = Math.max(0, site.offsetHeight - top - innerHeight);
+    site.style.transformOrigin = `50% ${top + innerHeight}px`;
+    return `inset(${top}px 0px ${bottom}px 0px round ${rounded ? Math.round(14 / s) : 0}px)`;
+  }
+  function snap(fn) { site.style.transition = 'none'; fn(); void site.offsetHeight; site.style.transition = ''; }
+
+  function onOpen() {
+    clearTimeout(tidy);
+    snap(() => { site.style.clipPath = frame(false); });
+    site.style.clipPath = frame(true);
+    root.classList.add('drop');
+    const s = scale(), w = innerWidth * s, h = innerHeight * s;
+    thumb = { l: (innerWidth - w) / 2, r: (innerWidth + w) / 2, t: innerHeight - gap() - h, b: innerHeight - gap() };
+    wave(-1);
+  }
+  function onClose() {
+    thumb = null; root.classList.remove('peek'); wave(-1);
+    // a link click scrolls the page right after this runs, so wait a frame and re-frame the thumbnail
+    // on the new scroll position before it scales back up
+    requestAnimationFrame(() => {
+      if (Nav.isOpen) return;
+      snap(() => { site.style.clipPath = frame(true); });
+      site.style.clipPath = frame(false);
+      root.classList.remove('drop');
+      tidy = setTimeout(() => { if (!Nav.isOpen) { site.style.clipPath = ''; site.style.transformOrigin = ''; } }, 1100);
+    });
+  }
+
+  // hover wave: the card under the pointer rises most, its neighbours less and a beat later
+  const LIFT = [34, 15, 5, 0, 0];
+  function wave(at) {
+    cards.forEach((c, j) => {
+      if (at < 0 && !c.style.getPropertyValue('--lift')) return;
+      const dist = at < 0 ? 0 : Math.abs(j - at);
+      c.style.setProperty('--lift', at < 0 || still.matches ? '0px' : -LIFT[dist] + 'px');
+      c.style.setProperty('--d', (at < 0 ? j * 25 : dist * 55) + 'ms');
+      c.style.setProperty('--dur', '.5s');
+    });
+  }
+  function reset() { cards.forEach(c => ['--lift', '--d', '--dur'].forEach(p => c.style.removeProperty(p))); }
+  cards.forEach((c, i) => {
+    c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') wave(i); });
+    c.addEventListener('focus', () => { if (c.matches(':focus-visible')) wave(i); });
+    c.addEventListener('blur', () => wave(-1));
+  });
+  menu.querySelector('.cards').addEventListener('pointerleave', () => wave(-1));
+
+  // the page is inert while open, so its hover state is worked out from the pointer position
+  document.addEventListener('pointermove', e => {
+    const over = !!thumb && e.pointerType !== 'touch' && e.clientX >= thumb.l && e.clientX <= thumb.r && e.clientY >= thumb.t && e.clientY <= thumb.b;
+    root.classList.toggle('peek', over);
+  });
+  if (matchMedia('(hover: none)').matches) document.getElementById('hint').textContent = 'Tap the page to return';
+  addEventListener('resize', () => { if (Nav.isOpen) Nav.close(); });
+
+  Nav.init({ name: '09 · Page drop', focusDelay: 900, onOpen: () => { reset(); onOpen(); }, onClose });
+
+  // The page is transformed while the menu is open, and a native #anchor jump measures the target in
+  // that transformed position and lands in the wrong place. Scroll to the layout position instead.
+  menu.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'), target = a && document.getElementById(a.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    let y = 0; for (let el = target; el; el = el.offsetParent) y += el.offsetTop;
+    scrollTo(0, y); history.replaceState(null, '', a.hash);
+  });
+})();
+</script>
+</body>
+</html>
