@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation Patterns</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.wrap{padding-block:var(--unit) 72px}
+h1{font-size:clamp(44px,8vw,104px);margin:0 0 12px}
+h1 em{font-style:normal;color:var(--rust)}
+.lead{font:400 clamp(17px,2vw,22px)/1.35 Fraunces,serif;max-width:46ch;margin:0 0 36px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+li a{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:20px 22px;height:100%;transition:border-color .2s,transform .2s var(--ease)}
+li a:hover,li a:focus-visible{border-color:var(--rust);transform:translateY(-2px)}
+li b{font:500 13px/1 "JetBrains Mono",monospace;color:var(--rust-500)}
+li strong{font:600 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+li span{grid-column:2;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){li a{transition:none}li a:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="cond">Ten ways to open <em>a menu.</em></h1>
+  <p class="lead">Each page is the same made-up site with a different navigation. Open the menu, hover the links, press Escape, and try it at phone width.</p>
+  <ol>
+    <li><a href="nav-01.html"><b>01</b><strong>Morphing card</strong><span>A card grows from the menu button; a second card grows beside it.</span></a></li>
+    <li><a href="nav-02.html"><b>02</b><strong>Top morphing bar</strong><span>The header strip expands into the menu with a slight overshoot.</span></a></li>
+    <li><a href="nav-03.html"><b>03</b><strong>Layered drawer</strong><span>Coloured panels wipe down one after another.</span></a></li>
+    <li><a href="nav-04.html"><b>04</b><strong>Right-side push drawer</strong><span>The page slides left to reveal a dark panel underneath.</span></a></li>
+    <li><a href="nav-05.html"><b>05</b><strong>Bottom morphing bar</strong><span>A pill at the bottom grows upward into a card.</span></a></li>
+    <li><a href="nav-06.html"><b>06</b><strong>Serif side drawer</strong><span>A panel grows out of the button; the page blurs behind it.</span></a></li>
+    <li><a href="nav-07.html"><b>07</b><strong>Diagonal full screen</strong><span>The page leaves on a diagonal; one image changes per link.</span></a></li>
+    <li><a href="nav-08.html"><b>08</b><strong>Minimal top pill</strong><span>A small pill drops a panel; links scramble on hover.</span></a></li>
+    <li><a href="nav-09.html"><b>09</b><strong>Page drop</strong><span>The page shrinks to a thumbnail under a row of tall cards.</span></a></li>
+    <li><a href="nav-10.html"><b>10</b><strong>Push-down drawer</strong><span>The whole site slides down to show the links above it.</span></a></li>
+  </ol>
+</div>
+</body>
+</html>

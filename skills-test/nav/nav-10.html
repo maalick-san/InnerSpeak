@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Push-down drawer</title>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{background:var(--ink)}
+#menu{position:fixed;inset:0 0 auto 0;height:45vh;min-height:300px;padding:var(--unit);padding-top:calc(var(--unit) + 8px);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--unit);align-content:end;color:var(--paper)}
+#menu h3{font:500 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B9A79C;margin:0 0 14px}
+#menu ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#menu a{display:inline-flex;align-items:center;text-decoration:none;font:600 clamp(24px,3vw,36px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;
+  opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+#menu a::before{content:"";width:0;height:9px;background:var(--rust);flex:none;transition:width .2s var(--ease),margin-right .2s var(--ease)}
+#menu a:hover::before,#menu a:focus-visible::before{width:9px;margin-right:10px}
+.open #menu a{opacity:1;transform:none;transition-delay:calc(.42s + var(--i)*45ms)}
+.site{transition:transform .7s var(--ease),border-radius .7s var(--ease)}
+.open .site{transform:translateY(max(45vh,300px));border-radius:28px 28px 0 0;overflow:hidden}
+#trigger{position:fixed;top:20px;right:var(--unit);z-index:20;height:44px;padding:0 16px 0 14px;border:0;border-radius:22px;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;font-size:14px;transition:translate .35s var(--ease),background .3s}
+#trigger i{width:12px;height:12px;border-radius:50%;background:var(--rust);transition:transform .4s var(--ease),border-radius .4s var(--ease)}
+.away:not(.open) #trigger{translate:0 -90px}
+.open #trigger{background:var(--paper);color:var(--ink)}
+.open #trigger i{border-radius:2px;transform:rotate(45deg)}
+@media (max-width:640px){#menu{grid-template-columns:1fr 1fr;height:auto;min-height:0;padding-top:84px;padding-bottom:28px}
+  .open .site{transform:translateY(var(--menu-h,360px))}}
+@media (prefers-reduced-motion:reduce){.site,#menu a,#trigger,#trigger i{transition:opacity .15s linear!important;transition-delay:0s!important}#menu a{transform:none}}
+</style>
+</head>
+<body>
+<button id="trigger" aria-expanded="false" aria-controls="menu"><i></i><span data-label>Menu</span></button>
+<nav id="menu" aria-label="Main" inert>
+  <div><h3>Product</h3><ul><li><a href="#journal" style="--i:0">Journal</a></li><li><a href="#evaluation" style="--i:1">Evaluation</a></li><li><a href="#playbook" style="--i:2">Playbook</a></li></ul></div>
+  <div><h3>Company</h3><ul><li><a href="#pricing" style="--i:3">Pricing</a></li><li><a href="#contact" style="--i:4">Contact</a></li></ul></div>
+  <div><h3>Gallery</h3><ul><li><a href="index.html" style="--i:5">All patterns</a></li></ul></div>
+</nav>
+<div class="site" id="site"></div>
+<script src="base.js"></script>
+<script>Nav.init({ name: '10 · Push-down drawer' });</script>
+</body>
+</html>
