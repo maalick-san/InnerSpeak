@@ -39,6 +39,11 @@ A 3D model rendered as a grid of cells, each drawn with one of the logo's own sh
 
 ## Other tools in the same family
 
+- **Gradient band generator** (a public example is gradientool.com). Bars or rings filled with a gradient that fades into the background, with grain and soft shadows.
+  - Layouts: *Linear*, bands whose heights follow a peak profile, running up, across or diagonally; *Radial*, wedges around a dark centre hole like a starburst; *Orbit*, concentric rings drawn through a sweep angle with one hard edge, each fading along its arc.
+  - Controls: aspect ratio, layout, inner radius, margin, background; count, gap, peak position, minimum depth, curve exponent, jitter, mirror, sweep, direction; top shadow, 3D depth, seam, grain; layers with opacity.
+  - Randomise everything, colours only or structure only, with a per-control lock and a history strip of previous rolls.
+  - Export PNG or JPG at 2K, 4K and 8K, transparent background option, animate, and export code.
 - **Loading animation generator:** speed; style (solid, round dash, flat dash); fade; spins; length, stroke and dash gap; previews on dark and brand backgrounds at 32, 48, 64 and 96 px.
 - **Image treatment generator:** upload a photo, apply a brand gradient map, motion blur and a repeating text overlay (colour, opacity, size, line height), then download.
 - **Pattern generators:** stripes, waves, dot grids or line art driven by the brand palette.

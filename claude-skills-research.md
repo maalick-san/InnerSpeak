@@ -54,6 +54,43 @@ Notes:
 | Experiential Labs (experientiallabs.ai) | It works by pointing Claude Code's base URL at their gateway, so every prompt and file passes through a third party. On screen, the free tier needs card verification, and the free daily tokens cover three models only; Claude Haiku is a promotion. Not suitable for company or trading work. |
 | laeshaai trading system | No repo, link or setup step is ever shown. The dashboard is named OPUSNET and is labelled "48H SESSION REPLAY", so the "$200 to $4,000" run is a replay view. The creator's own result card reads $50 to $54.20 in 4h 12m. A repo named neonpilot/opusnet-paper exists and describes itself as paper trading with simulated money and no broker connected; whether it is the one in the video is not confirmed. |
 
+## Second batch: four reels and one article
+
+Watched frame by frame on 2 December 2026.
+
+| Link | Content | Outcome |
+|---|---|---|
+| Df9yZf8uDU_ (jackwatsondesigns) | CapCut's plugin for ChatGPT: plan, rough cut, review, then "save my style as a skill" | Not installable for Claude. It runs only in the ChatGPT desktop app; no Claude connector or MCP exists, and none is shown. The install link in the video is deliberately blurred; the page is capcut.com/tools/capcut-x-codex. |
+| DgPjoZgM41_ (jackwatsondesigns) | "Gradientool", a gradient pattern generator built in Claude Code through Designer HQ | Its full control layout and the three pattern types are now in the brand-tool-builder skill. The tool is public at gradientool.com. The exact prompts are saved below. |
+| DgUX7TMze9R (code.xr) | "Dashboard V60", a frosted-glass CRM dashboard demo | Nothing to install: no repo or link shown, source sent only on comment. |
+| DebnVfryx_O (3d_reps) | Apple's App Store asset best-practices guide | New skill app-store-assets, written from Apple's page at developer.apple.com/app-store/asset-best-practices/ |
+| callosum.com/blog/tailored-inference | Company post about splitting AI workloads across models and chips | Nothing to install: no product sign-up, API or code, and no mention of Claude. Its headline "77x cheaper" figure cannot be reproduced from the numbers on the page. |
+
+Gradientool prompts, as typed in the video:
+
+- "Use the brand tool skill to build a gradient art generator from my Gradientool mood board in Designer HQ: gradient bars with grain and soft shadows, in linear, radial and orbit layouts. Add a randomise button, sliders for everything, and PNG and MP4 export."
+- "We want the bands to run diagonally too. Let them go up, across or on the diagonal."
+
+## Skill test results
+
+Each skill was used on a real build for a made-up brand (Kestrel) and checked in a browser. Builds and screenshots are in `skills-test/`.
+
+| Skill | Result | Use it for | Main catch |
+|---|---|---|---|
+| unslop | Works | Fixing an existing AI-looking page | Steers to one house look; removes claims it cannot verify |
+| hairline-create, hairline-adopt | Work | A pointer-reactive line figure | Plainer than the bundled examples; adopt is a thin wrapper |
+| motionsites-web-builder | Works | Landing pages | Good, not award-level; layout comes from its reference |
+| hallmark | Works | Brand-new projects only | Ignores an existing brand unless told "custom" or given a design.md |
+| astryx | Works | App screens | Beta; heavy install; writes a skill and cache to the home folder |
+| navigation-patterns | Works (1 of 10 built) | Site menus | Nine patterns unbuilt |
+| ui-review-fixes | Works for tables and home screens | Tables, dashboards | Onboarding rules unbuilt |
+| brand-tool-builder | Works | Client asset generators | First defaults needed tuning |
+| brand-guidelines-system | Works | Brand books | Ratio rules need a minimum size |
+| design-vocabulary | Partly | Naming and adding effects | Only liquid glass tried; it needs a busy background |
+| ltx-video | Endpoints confirmed | Upscale, reframe | No paid job run; needs a key |
+| 21st skills | Not testable | UI components | Needs a 21st.dev sign-in |
+| app-store-assets | Not tested | App Store listings | Written from Apple's page |
+
 ## Post by post
 
 | Post | Account | Content | Outcome |
