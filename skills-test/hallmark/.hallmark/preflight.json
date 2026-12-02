@@ -1,0 +1,5 @@
+{ "scanned": "2026-12-02",
+  "findings": { "fonts": "Barlow Condensed, Fraunces, Inter, JetBrains Mono (../guidelines.html L7, L13)", "palette": "hex custom properties, rust #D2603F lead, ink #1C1512, paper #FBF6F2 (../guidelines.html L9)", "motion": "none", "spacing": "--unit clamp(16px,4vw,48px) (../guidelines.html L9)", "framework": "static HTML, no package.json", "product": "../index.html, Kestrel Journal, a single file that opens as is; captured with capture.mjs", "design.md": "none", "TOGETHER_API_KEY": "not set", "inspo": "none" },
+  "conflict": "pre-flight says preserve the found palette and fonts; Step 3 says everything without design.md or a custom ask deals a theme. Kept: the dealt theme's paper, ink and faces. Carried from the brand: the rust primary as the accent anchor. Not confirmed with the user (headless run).",
+  "preserve": ["rust #D2603F as the accent anchor"],
+  "introduce": ["shape", "theme Almanac (paper, ink, faces)", "gates", "hero discipline", "slots"] }

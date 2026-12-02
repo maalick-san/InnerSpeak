@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel, the trading journal that hands you tomorrow’s list</title>
+<meta name="description" content="Kestrel is a trading journal for futures traders on prop-firm evaluation accounts. It turns your trade log into a short list of things to do before the next session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Main">
+      <a class="wordmark" href="#main" aria-label="Kestrel, home">Kestrel</a>
+      <ul class="nav__links">
+        <li><a href="#sample">The table</a></li>
+        <li><a href="#steps">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a class="btn btn--small" href="#pricing">Start free</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <h1>Review before you risk.</h1>
+      <div class="hero__row">
+        <p class="lead">Kestrel turns your trade log into a short list for tomorrow.</p>
+        <div class="hero__act">
+          <a class="btn btn--primary" href="#pricing">Start free</a>
+          <a class="btn" href="#sample">See the table</a>
+          <small>Free while you are on evaluation.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sample" id="sample">
+    <div class="container sample__grid">
+      <div class="sample__text">
+        <h2>Every trade, and what it asks.</h2>
+        <p class="lead">The To do column is the list. A winner that hit its target asks nothing.</p>
+        <dl class="tags">
+          <div><dt>Review loss</dt><dd>The trade was stopped out.</dd></div>
+          <div><dt>Decide size</dt><dd>The stop was too wide to size.</dd></div>
+          <div><dt>Check exit rule</dt><dd>The trade was closed at session end.</dd></div>
+        </dl>
+      </div>
+      <figure class="sheet">
+        <div class="shot shot--desk" data-slot="trades" data-kind="product" data-alt="The trades table in Kestrel Journal with its To do column">
+          <img src="images/screens/trades-home-desktop-part.png" width="2448" height="1831" alt="Kestrel Journal trades table: eleven NQ trades with entry, stop, result in R and a To do column of tags such as Review loss and Decide size" fetchpriority="high">
+        </div>
+        <div class="shot shot--phone" data-slot="trades-phone" data-kind="product" data-alt="The same trades list on a phone">
+          <img src="images/screens/trades-home-phone-part.png" width="716" height="2690" alt="Kestrel Journal trades on a phone, each trade a card with its result and its to do tags" loading="lazy">
+        </div>
+        <figcaption>Captured from Kestrel Journal. Eleven trades from a 60-day NQ backtest on a 50K evaluation, eight with something to do.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="steps" id="steps">
+    <div class="container">
+      <h2>Three steps, done before the open.</h2>
+      <ol>
+        <li><h3>Bring the log</h3><p>Add the trades from your evaluation account, with entry, stop and result.</p></li>
+        <li><h3>Kestrel reads each trade</h3><p>A loss gets a review. A stop too wide gets a size decision.</p></li>
+        <li><h3>Clear the list, then trade</h3><p>Open it before the next session and work down it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="price" id="pricing">
+    <div class="container">
+      <div class="price__head">
+        <h2>Free until you pass.</h2>
+        <a class="btn" href="#pricing" data-needs-url="sign-up">Start free</a>
+      </div>
+      <dl>
+        <div><dt>While you are on a prop-firm evaluation account.</dt><dd>$0</dd></div>
+        <div><dt>A month, once the evaluation is behind you.</dt><dd>$12</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="container">
+    <p class="foot__say">The list is ready before the bell.</p>
+    <div class="foot__row">
+      <ul>
+        <li><a class="link" href="#sample">The table</a></li>
+        <li><a class="link" href="#steps">How it works</a></li>
+        <li><a class="link" href="#pricing">Pricing</a></li>
+      </ul>
+      <small>Kestrel is a made-up brand for testing. The trades shown are a backtest, not live results.</small>
+    </div>
+  </div>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

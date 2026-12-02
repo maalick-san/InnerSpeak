@@ -1,0 +1,132 @@
+{
+ "browser": "bundled chromium 158.0.8127.36",
+ "desktop": {
+  "scrollWidth": 1360,
+  "viewport": 1360,
+  "horizontalOverflow": false,
+  "pastRightEdge": [],
+  "pageHeight": 2410,
+  "videos": [
+   {
+    "ready": 4,
+    "paused": false,
+    "error": null,
+    "w": 1920,
+    "h": 1080,
+    "opacity": "1",
+    "display": ""
+   }
+  ],
+  "fontsLoaded": [
+   "Barlow Condensed",
+   "Fraunces",
+   "Inter",
+   "JetBrains Mono"
+  ],
+  "h1Font": "\"Barlow Condensed\", \"Arial Nar",
+  "h1Size": "105.778px",
+  "smallTaps": [],
+  "consoleErrors": [],
+  "failedRequests": [
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81 (net::ERR_ABORTED)",
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81 (net::ERR_ABORTED)"
+  ],
+  "externalResponses": {
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81a1-162429f": 206,
+   "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..": 200,
+   "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 200,
+   "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2": 200,
+   "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2": 200,
+   "https://fonts.gstatic.com/s/fraunces/v38/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7iQcIfJD58ngz1Yc7qv8.wof": 200,
+   "https://fonts.gstatic.com/s/fraunces/v38/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37ll9_mv0iQg.": 200
+  }
+ },
+ "mobile": {
+  "scrollWidth": 390,
+  "viewport": 390,
+  "horizontalOverflow": false,
+  "pastRightEdge": [],
+  "pageHeight": 4173,
+  "videos": [
+   {
+    "ready": 4,
+    "paused": false,
+    "error": null,
+    "w": 1920,
+    "h": 1080,
+    "opacity": "1",
+    "display": ""
+   }
+  ],
+  "fontsLoaded": [
+   "Barlow Condensed",
+   "Fraunces",
+   "Inter",
+   "JetBrains Mono"
+  ],
+  "h1Font": "\"Barlow Condensed\", \"Arial Nar",
+  "h1Size": "99.45px",
+  "smallTaps": [],
+  "consoleErrors": [],
+  "failedRequests": [
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81 (net::ERR_ABORTED)"
+  ],
+  "externalResponses": {
+   "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..": 200,
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81a1-162429f": 206,
+   "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 200,
+   "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2": 200,
+   "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2": 200,
+   "https://fonts.gstatic.com/s/fraunces/v38/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7iQcIfJD58ngz1Yc7qv8.wof": 200,
+   "https://fonts.gstatic.com/s/fraunces/v38/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37ll9_mv0iQg.": 200
+  }
+ },
+ "desktop-reduced": {
+  "scrollWidth": 1360,
+  "viewport": 1360,
+  "horizontalOverflow": false,
+  "pastRightEdge": [],
+  "pageHeight": 2410,
+  "videos": [
+   {
+    "ready": 4,
+    "paused": true,
+    "error": null,
+    "w": 1920,
+    "h": 1080,
+    "opacity": "1",
+    "display": ""
+   }
+  ],
+  "fontsLoaded": [
+   "Barlow Condensed",
+   "Fraunces",
+   "Inter",
+   "JetBrains Mono"
+  ],
+  "h1Font": "\"Barlow Condensed\", \"Arial Nar",
+  "h1Size": "105.778px",
+  "smallTaps": [],
+  "reduced": {
+   "runningAnimations": 0,
+   "wordColour": "rgb(251, 246, 242)",
+   "dotsOpacity": "1",
+   "count": "41",
+   "videoPaused": true
+  },
+  "consoleErrors": [],
+  "failedRequests": [
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81 (net::ERR_ABORTED)",
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81 (net::ERR_ABORTED)"
+  ],
+  "externalResponses": {
+   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81a1-162429f": 206,
+   "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..": 200,
+   "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 200,
+   "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2": 200,
+   "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2": 200,
+   "https://fonts.gstatic.com/s/fraunces/v38/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7iQcIfJD58ngz1Yc7qv8.wof": 200,
+   "https://fonts.gstatic.com/s/fraunces/v38/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37ll9_mv0iQg.": 200
+  }
+ }
+}

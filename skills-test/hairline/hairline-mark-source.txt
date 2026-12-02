@@ -1,0 +1,6 @@
+mark.svg  viewBox 0 0 60 48  (1.3:1)  2 shapes in 0 groups
+title: none   ids: none
+ink: 4..56 × 2.5..45  (87% × 89% of the viewBox)
+
+#1  path    -         box 4..56 × 16..45  centre 30,30.5  filled  closed, lines  (wide, 1.8:1)
+#2  circle  -         box 23.5..36.5 × 2.5..15.5  centre 30,9  filled  closed, curves  above #1, touching

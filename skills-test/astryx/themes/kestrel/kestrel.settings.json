@@ -35,10 +35,16 @@
       "mode": "light"
     },
     {
+      "thing": "neutral",
+      "value": "#1C1512",
+      "source": "dial"
+    },
+    {
       "thing": "background-color",
       "value": "#bf5739",
       "source": "property",
       "on": "progress-bar-fill",
+      "when": "variant:accent",
       "mode": "light"
     },
     {
@@ -46,12 +52,8 @@
       "value": "#df8d75",
       "source": "property",
       "on": "progress-bar-fill",
+      "when": "variant:accent",
       "mode": "dark"
-    },
-    {
-      "thing": "neutral",
-      "value": "#1C1512",
-      "source": "dial"
     }
   ],
   "lifted": [],

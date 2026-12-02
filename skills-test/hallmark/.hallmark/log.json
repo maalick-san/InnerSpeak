@@ -1,0 +1,28 @@
+[
+ {
+  "shape": "Workbench",
+  "theme": "almanac",
+  "axes": "mid/grotesk-sans/warm",
+  "hero": "Banner",
+  "nav": "floating pill",
+  "footer": "statement",
+  "imagery": "screenshots 2 (capture.mjs)",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "banner-head/split-capture/rows/ink-band-figures/statement",
+  "sections": [
+   "Hero",
+   "Split",
+   "Rows",
+   "Band",
+   "Footer"
+  ],
+  "signature": "the real trades table with its To do column on the sheet",
+  "waived": [
+   "59"
+  ],
+  "prompt": "Kestrel trading journal landing page",
+  "date": "2026-12-02",
+  "mode": "build"
+ }
+]

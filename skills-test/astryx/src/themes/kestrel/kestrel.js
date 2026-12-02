@@ -428,43 +428,12 @@ export const kestrelTheme = {
     },
     "progress-bar-fill": {
       "variant:neutral": {
-        "backgroundColor": "light-dark(var(--color-text-secondary), #b9b9b9)",
-        "@light": {
-          "backgroundColor": "#bf5739"
-        },
-        "@dark": {
-          "backgroundColor": "#df8d75"
-        }
+        "backgroundColor": "light-dark(var(--color-text-secondary), #b9b9b9)"
       },
       "variant:disabled": {
         "backgroundColor": "light-dark(var(--color-text-secondary), #b9b9b9)"
       },
-      "base": {},
       "variant:accent": {
-        "@light": {
-          "backgroundColor": "#bf5739"
-        },
-        "@dark": {
-          "backgroundColor": "#df8d75"
-        }
-      },
-      "variant:success": {
-        "@light": {
-          "backgroundColor": "#bf5739"
-        },
-        "@dark": {
-          "backgroundColor": "#df8d75"
-        }
-      },
-      "variant:warning": {
-        "@light": {
-          "backgroundColor": "#bf5739"
-        },
-        "@dark": {
-          "backgroundColor": "#df8d75"
-        }
-      },
-      "variant:error": {
         "@light": {
           "backgroundColor": "#bf5739"
         },
