@@ -188,6 +188,11 @@ export default function TradesPage() {
   const openTodos = trades.reduce((sum, trade) => sum + trade.todo.length, 0);
 
   const completeTodo = (tradeId: string, todo: string) => {
+    // The chip is about to leave the page: hand keyboard focus to the row's
+    // menu button first, so it is not dropped back to the top of the document.
+    document
+      .querySelector<HTMLElement>(`[data-trade-menu="${tradeId}"]`)
+      ?.focus();
     setTrades(prev =>
       prev.map(trade =>
         trade.id === tradeId
@@ -239,6 +244,7 @@ export default function TradesPage() {
     width: pixel(56),
     renderCell: trade => (
       <MoreMenu
+        data-trade-menu={trade.id}
         label={`Actions for the ${tradeLabel(trade)}`}
         size="sm"
         alignment="end"
@@ -378,11 +384,11 @@ export default function TradesPage() {
     {
       key: 'resultR',
       header: 'Result',
-      width: pixel(96),
+      width: pixel(88),
       align: 'end',
       sortable: true,
       renderCell: trade => (
-        <HStack gap={2} vAlign="center" hAlign="end">
+        <HStack gap={1.5} vAlign="center" hAlign="end">
           <StatusDot
             variant={OUTCOME_DOT_VARIANT[trade.outcome]}
             label={OUTCOME_LABEL[trade.outcome]}
@@ -394,7 +400,7 @@ export default function TradesPage() {
       ),
     },
     {...todoColumn, width: proportional(1)},
-    {...actionsColumn, width: pixel(48)},
+    {...actionsColumn, width: pixel(40)},
   ];
 
   const columns = isNarrow ? narrowColumns : wideColumns;
