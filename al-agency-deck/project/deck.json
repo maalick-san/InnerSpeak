@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-04T20:09:01Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "AL Agency Pitch 2026",
+  "cover": "cover",
+  "order": ["cover", "promise", "proof", "services", "process", "work", "numbers", "contact"],
+  "sections": {
+    "open": { "description": "Who AL Marketing Agency is and what it promises a client.", "start": "cover" },
+    "proof": { "description": "Evidence from the agency’s own channel.", "start": "proof" },
+    "offer": { "description": "What the agency does and how a project runs.", "start": "services" },
+    "record": { "description": "The sectors, clients and figures behind the offer.", "start": "work" },
+    "close": { "description": "How to start.", "start": "contact" }
+  },
+  "faces": {
+    "montserrat": { "family": "Montserrat", "href": "https://fonts.googleapis.com/css2?family=Montserrat:wght@200..800&display=swap" }
+  },
+  "designSystems": []
+}
