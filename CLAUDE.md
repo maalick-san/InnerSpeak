@@ -79,7 +79,7 @@ Several skills trigger on "build a website". Pick deliberately and say which one
 |---|---|
 | An existing page looks AI-generated | `unslop` |
 | A landing page, fast | `motionsites-web-builder`, then `unslop` |
-| A site where scrolling drives video or 3D | `scroll-craft` (setup check only; image generation is paid through kie.ai) |
+| A site where scrolling drives video or 3D | `scroll-craft` (two builds done in `scrollcraft/builds/`; image generation is paid through kie.ai) |
 | A brand-new project with no brand | `hallmark` |
 | App screens: tables, menus, dialogs | `ui-review-fixes`, `astryx` (beta) |
 | A site menu | `navigation-patterns` |

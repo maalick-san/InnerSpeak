@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-cut="brand">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AL Agency</title>
+<meta name="description" content="AL Agency. Marketing and branding, web and digital design, film and content production.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2314130F'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  /* BRAND SWAP: change these six colours and two fonts when the brand arrives.
+     The Web and Film cuts below restate the same six for their own grounds. */
+  :root {
+    --sc-canvas:     #EEEDE7;
+    --sc-surface:    #E3E2DA;
+    --sc-ink:        #14130F;
+    --sc-ink-soft:   #55534A;
+    --sc-accent:     #1F3BE0;
+    --sc-accent-ink: #F6F5F0;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text:    "Archivo", system-ui, sans-serif;
+    --sc-font-mono:    "Geist Mono", ui-monospace, monospace;
+    --cut-wdth: 100;
+    --cut-wght: 900;
+  }
+  :root[data-cut="web"] {
+    --sc-canvas: #F6F7F9; --sc-surface: #E9ECF1;
+    --sc-ink: #12151C; --sc-ink-soft: #4B5261;
+    --sc-accent: #1F3BE0; --sc-accent-ink: #F6F7F9;
+    --cut-wdth: 88; --cut-wght: 600;
+  }
+  :root[data-cut="film"] {
+    --sc-canvas: #0E0D0B; --sc-surface: #1A1815;
+    --sc-ink: #F1EEE6; --sc-ink-soft: #ABA69A;
+    --sc-accent: #9DAAFF; --sc-accent-ink: #0E0D0B;
+    --cut-wdth: 125; --cut-wght: 800;
+  }
+  html { background: var(--sc-canvas); }
+  body {
+    background: var(--sc-canvas); color: var(--sc-ink);
+    font-family: var(--sc-font-text);
+    transition: background-color 420ms var(--sc-ease-out), color 420ms var(--sc-ease-out);
+  }
+  .sc-grain { opacity: 0; transition: opacity 420ms var(--sc-ease-out); }
+  :root[data-cut="film"] .sc-grain { opacity: 0.05; }
+
+  /* ---------- type ---------- */
+  .mega {
+    font-family: var(--sc-font-display);
+    font-weight: var(--cut-wght);
+    font-stretch: calc(var(--cut-wdth) * 1%);
+    font-variation-settings: "wdth" var(--cut-wdth);
+    letter-spacing: -0.055em; line-height: 0.8; margin: 0;
+    text-transform: uppercase;
+    transition: color 420ms var(--sc-ease-out);
+  }
+  .data {
+    font-family: var(--sc-font-mono); font-size: var(--sc-t-xs);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-variant-numeric: tabular-nums; color: var(--sc-ink-soft);
+  }
+  .plain { font-size: var(--sc-t-lg); line-height: 1.45; max-width: 34ch; margin: 0; text-wrap: pretty; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 4px; }
+
+  /* ---------- chrome: the cut switch ---------- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sc-4);
+    padding: calc(env(safe-area-inset-top, 0px) + 0.85rem) max(var(--sc-gutter), env(safe-area-inset-right, 0px)) 0.85rem max(var(--sc-gutter), env(safe-area-inset-left, 0px));
+    pointer-events: none;
+  }
+  .bar > * { pointer-events: auto; }
+  .cuts { display: flex; border: 1px solid var(--sc-hairline-strong); background: var(--sc-canvas); transition: background-color 420ms var(--sc-ease-out), border-color 420ms var(--sc-ease-out); }
+  .cuts button {
+    font: 500 var(--sc-t-xs)/1 var(--sc-font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--sc-ink-soft); background: transparent; border: 0; cursor: pointer;
+    padding: 0 0.9rem; min-height: 44px; min-width: 44px;
+    transition: background-color 140ms var(--sc-ease-out), color 140ms var(--sc-ease-out);
+  }
+  .cuts button + button { border-left: 1px solid var(--sc-hairline-strong); }
+  .cuts button[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-canvas); }
+  .cuts button:active { transform: translateY(1px); }
+  @media (hover: hover) and (pointer: fine) { .cuts button:not([aria-pressed="true"]):hover { color: var(--sc-ink); background: var(--sc-surface); } }
+  .bar__call {
+    font-weight: 600; font-size: var(--sc-t-sm); text-underline-offset: 0.3em; text-decoration-thickness: 1.5px;
+    min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
+    background: var(--sc-canvas); padding: 0 0.6rem; transition: background-color 420ms var(--sc-ease-out);
+  }
+
+  /* ---------- web cut: the page shows its bones ---------- */
+  .grid {
+    position: fixed; inset: 0; z-index: 30; pointer-events: none;
+    padding-inline: var(--sc-gutter);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.5rem, 1.4vw, 1.5rem);
+    opacity: 0; transition: opacity 320ms var(--sc-ease-out);
+  }
+  .grid i { border-inline: 1px solid color-mix(in oklab, var(--sc-accent) 30%, transparent); background: color-mix(in oklab, var(--sc-accent) 5%, transparent); transform-origin: top; transform: scaleY(0); transition: transform 520ms var(--sc-ease-out); }
+  :root[data-cut="web"] .grid { opacity: 1; }
+  :root[data-cut="web"] .grid i { transform: scaleY(1); }
+  .grid i:nth-child(2n) { transition-delay: 40ms; } .grid i:nth-child(3n) { transition-delay: 90ms; }
+  @media (max-width: 700px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid i:nth-child(n+5) { display: none; } }
+  :root[data-cut="web"] [data-box] { outline: 1px dashed color-mix(in oklab, var(--sc-accent) 55%, transparent); outline-offset: 6px; }
+
+  /* ---------- film cut: letterbox and timecode ---------- */
+  .matte { position: fixed; left: 0; right: 0; height: 9vh; background: #000; z-index: 35; pointer-events: none; transition: transform 460ms var(--sc-ease-out); }
+  .matte--top { top: 0; transform: translateY(-101%); }
+  .matte--bot { bottom: 0; transform: translateY(101%); }
+  :root[data-cut="film"] .matte { transform: none; }
+
+  /* ---------- readout: real values, per cut ---------- */
+  .readout {
+    position: fixed; z-index: 38; left: max(var(--sc-gutter), env(safe-area-inset-left, 0px)); right: max(var(--sc-gutter), env(safe-area-inset-right, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.9rem);
+    display: flex; justify-content: space-between; gap: var(--sc-4); pointer-events: none;
+    opacity: 0; transition: opacity 320ms var(--sc-ease-out);
+  }
+  :root[data-cut="web"] .readout, :root[data-cut="film"] .readout { opacity: 1; }
+  :root[data-cut="film"] .readout { color: #F1EEE6; bottom: calc(env(safe-area-inset-bottom, 0px) + 9vh / 2 - 0.5em); }
+  :root[data-cut="film"] .readout .data { color: #C9C4B8; }
+  .readout [data-for] { display: none; }
+  :root[data-cut="web"] .readout [data-for="web"], :root[data-cut="film"] .readout [data-for="film"] { display: block; }
+
+  /* ---------- 1 hero ---------- */
+  .hero { display: grid; place-items: center; overflow: hidden; }
+  .hero h1 { margin: 0; display: flex; align-items: flex-end; justify-content: center; width: 100%; }
+  .hero .mega { font-size: min(52vw, 86vh); }
+  .hero .letter { display: block; will-change: transform; }
+  .hero .letter--a { transform: translateX(calc(var(--sc-p, 0) * -34vw)); }
+  .hero .letter--l { transform: translateX(calc(var(--sc-p, 0) * 34vw)); }
+  .hero__agency { position: absolute; left: var(--sc-gutter); bottom: calc(var(--sc-7, 3rem) + env(safe-area-inset-bottom, 0px)); }
+  .hero__line { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding-inline: var(--sc-gutter); }
+  .hero__line p { font-weight: 800; font-size: clamp(1.9rem, 1rem + 4.6vw, 5rem); letter-spacing: -0.04em; line-height: 1; margin: 0; max-width: 12ch; }
+  .hero__sub { position: absolute; right: var(--sc-gutter); bottom: calc(var(--sc-7, 3rem) + env(safe-area-inset-bottom, 0px)); max-width: 30ch; text-align: right; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); margin: 0; }
+  @media (max-width: 700px) {
+    .hero .mega { font-size: 58vw; }
+    .hero .letter--a { transform: translateX(calc(var(--sc-p, 0) * -52vw)); }
+    .hero .letter--l { transform: translateX(calc(var(--sc-p, 0) * 52vw)); }
+    .hero__sub { left: var(--sc-gutter); right: var(--sc-gutter); text-align: left; bottom: calc(var(--sc-6, 2rem) + env(safe-area-inset-bottom, 0px)); max-width: none; }
+    .hero__agency { bottom: auto; top: 5.2rem; }
+  }
+
+  /* ---------- 2 statement ---------- */
+  .statement { padding-block: clamp(5rem, 16vh, 11rem) clamp(4rem, 12vh, 9rem); }
+  .statement .sc-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .statement p { grid-column: 7 / span 5; }
+  @media (max-width: 860px) { .statement p { grid-column: 1 / -1; } }
+
+  /* ---------- 3 brand ---------- */
+  .craft { overflow: hidden; }
+  .craft__word { position: absolute; left: var(--sc-gutter); top: 50%; transform-origin: left center; white-space: nowrap; }
+  .brand .craft__word { font-size: 21vw; color: var(--sc-accent); transform: translateY(-58%) scale(calc(0.72 + var(--sc-p, 0) * 0.5)); }
+  .craft__list { position: absolute; left: var(--sc-gutter); right: var(--sc-gutter); bottom: clamp(3.5rem, 12vh, 7rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .craft__list > div { grid-column: 7 / span 6; position: relative; min-height: 5.5em; }
+  .craft__list p { position: absolute; inset: auto 0 0 0; margin: 0; font-weight: 700; font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; }
+  @media (max-width: 860px) { .craft__list > div { grid-column: 1 / -1; } .brand .craft__word { font-size: 30vw; transform: translateY(-90%) scale(calc(0.72 + var(--sc-p, 0) * 0.4)); } }
+
+  /* ---------- 4 web ---------- */
+  .web { padding-block: clamp(5rem, 14vh, 9rem); }
+  .web .sc-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sc-6, 2rem) clamp(0.5rem, 1.4vw, 1.5rem); max-width: none; padding-inline: var(--sc-gutter); }
+  .web__word { grid-column: 1 / span 8; font-size: 24vw; }
+  .web__copy { grid-column: 1 / span 5; }
+  .web__spec { grid-column: 8 / span 5; display: grid; gap: 0; align-content: start; margin: 0; }
+  .web__spec div { display: flex; justify-content: space-between; gap: var(--sc-4); padding-block: 0.7rem; border-top: 1px solid var(--sc-hairline-strong); }
+  .web__spec dt, .web__spec dd { margin: 0; }
+  .web__spec dd { color: var(--sc-ink); }
+  @media (max-width: 860px) { .web__word, .web__copy, .web__spec { grid-column: 1 / -1; } .web__word { font-size: 34vw; } }
+
+  /* ---------- 5 film (peak) ---------- */
+  .film .craft__word { font-size: 23vw; left: 50%; transform: translate(-50%, -50%) scale(calc(0.9 + var(--sc-p, 0) * 0.22)); letter-spacing: -0.02em; }
+  .film__lines { position: absolute; left: var(--sc-gutter); right: var(--sc-gutter); bottom: calc(9vh + clamp(1.5rem, 6vh, 4rem)); text-align: center; min-height: 3em; }
+  .film__lines p { position: absolute; inset: auto 0 0 0; margin: 0; font-weight: 600; font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: 0.14em; font-size: clamp(0.95rem, 0.7rem + 1vw, 1.5rem); }
+  .film__slate { position: absolute; top: calc(9vh + 4.2rem); left: var(--sc-gutter); right: var(--sc-gutter); display: flex; justify-content: space-between; }
+  @media (max-width: 700px) { .film .craft__word { font-size: 27vw; } }
+
+  /* ---------- 6 work ---------- */
+  .work { padding-block: clamp(5rem, 14vh, 9rem) clamp(3rem, 8vh, 6rem); }
+  .work h2 { font-weight: 800; font-size: var(--sc-t-3xl); letter-spacing: -0.04em; line-height: 1; margin: 0 0 var(--sc-8, 4rem); }
+  .work ol { list-style: none; margin: 0; padding: 0; }
+  .work li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sc-3) clamp(0.5rem, 1.4vw, 1.5rem); align-items: baseline; padding-block: clamp(1.4rem, 3.2vw, 2.4rem); border-top: 1px solid var(--sc-hairline-strong); }
+  .work li:last-child { border-bottom: 1px solid var(--sc-hairline-strong); }
+  .work h3 { grid-column: 1 / span 6; margin: 0; font-weight: 800; font-size: clamp(1.7rem, 1.1rem + 2.8vw, 3.6rem); letter-spacing: -0.04em; line-height: 1; }
+  .work .todo { grid-column: 8 / span 5; margin: 0; }
+  @media (max-width: 860px) { .work h3, .work .todo { grid-column: 1 / -1; } }
+  .todo { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); line-height: 1.5; }
+  .todo b { font: 500 var(--sc-t-xs)/1 var(--sc-font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sc-accent); border: 1px dashed currentColor; padding: 0.25em 0.5em; margin-right: 0.6em; white-space: nowrap; }
+
+  /* ---------- 7 close: the quietest type on the page ---------- */
+  .close { min-height: 92vh; min-height: 92svh; display: grid; align-content: end; padding-block: var(--sc-9) calc(var(--sc-7, 3rem) + env(safe-area-inset-bottom, 0px)); }
+  .close__inner { display: grid; gap: var(--sc-5); max-width: 40rem; }
+  .close p { margin: 0; font-size: var(--sc-t-base); line-height: 1.55; }
+  .close__call { font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; display: inline-flex; min-height: 44px; align-items: center; }
+  .close ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-3); }
+  .close small { display: block; margin-top: var(--sc-8, 4rem); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    body, .mega, .cuts, .bar__call, .grid, .grid i, .matte, .readout, .sc-grain { transition: none; }
+    .hero .letter, .brand .craft__word, .film .craft__word { transform: none; }
+    .brand .craft__word { transform: translateY(-58%); } .film .craft__word { transform: translate(-50%, -50%); }
+  }
+</style>
+</head>
+<body>
+
+<div class="sc-grain" aria-hidden="true"></div>
+<div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="matte matte--top" aria-hidden="true"></div>
+<div class="matte matte--bot" aria-hidden="true"></div>
+<div class="readout" aria-hidden="true">
+  <span class="data" data-for="web" id="ro-size"></span>
+  <span class="data" data-for="web" id="ro-scroll"></span>
+  <span class="data" data-for="film">AL Agency</span>
+  <span class="data" data-for="film" id="ro-tc"></span>
+</div>
+
+<header class="bar">
+  <div class="cuts" role="group" aria-label="Re-cut this page">
+    <button type="button" data-set-cut="brand" aria-pressed="true">Brand</button>
+    <button type="button" data-set-cut="web" aria-pressed="false">Web</button>
+    <button type="button" data-set-cut="film" aria-pressed="false">Film</button>
+  </div>
+  <a class="bar__call" href="#contact">Book a call</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 CURIOSITY: pin. Two letters part. -->
+  <section data-sc-act="pin" data-sc-span="1.7" data-cut-zone="brand">
+    <div data-sc-stage class="hero">
+      <h1 aria-label="AL Agency">
+        <span class="mega letter letter--a" aria-hidden="true">A</span><span class="mega letter letter--l" aria-hidden="true">L</span>
+      </h1>
+      <div class="hero__line" data-sc-cue="0.34 1 0.3 0.12"><p>Brand. Web. Film.</p></div>
+      <span class="data hero__agency" data-sc-cue="0 0.5 0">Agency</span>
+      <p class="hero__sub" data-sc-cue="0 0.5 0">Marketing and branding, web and digital design, film and content production.</p>
+    </div>
+  </section>
+
+  <!-- 2 CALM: flow -->
+  <section class="statement" data-cut-zone="brand">
+    <div class="sc-wrap" data-sc-in>
+      <p class="plain" data-box>Three crafts, usually bought from three suppliers. Here the campaign, the site and the film are made together, so they say the same thing.</p>
+    </div>
+  </section>
+
+  <!-- 3 CONFIDENCE: pin + scale. The poster cut. -->
+  <section data-sc-act="pin" data-sc-span="1.9" data-cut-zone="brand">
+    <div data-sc-stage class="craft brand">
+      <h2 class="mega craft__word">Brand</h2>
+      <div class="craft__list"><div>
+        <p data-sc-cue="0 0.4 0">Marketing and branding.</p>
+        <p data-sc-cue="0.34 0.72">Campaigns, content and social.</p>
+        <p data-sc-cue="0.66 1">One voice across all of it.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 4 CLARITY: flow. The blueprint cut: the page shows its own grid. -->
+  <section class="web" data-cut-zone="web">
+    <div class="sc-wrap">
+      <h2 class="mega web__word" data-box>Web</h2>
+      <p class="plain web__copy" data-box data-sc-in>Web and digital design. Websites, apps and digital products, drawn on a grid you can see right now.</p>
+      <dl class="web__spec data" data-box data-sc-in>
+        <div><dt>Viewport</dt><dd id="sp-view"></dd></div>
+        <div><dt>Columns</dt><dd id="sp-cols"></dd></div>
+        <div><dt>Base type</dt><dd id="sp-type"></dd></div>
+        <div><dt>Typeface</dt><dd id="sp-face"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5 AWE, the peak: pin, largest span. The film cut. -->
+  <section data-sc-act="pin" data-sc-span="3" data-cut-zone="film">
+    <div data-sc-stage class="craft film">
+      <div class="film__slate"><span class="data">Scene: Film</span><span class="data">24 fps</span></div>
+      <h2 class="mega craft__word">Film</h2>
+      <div class="film__lines">
+        <p data-sc-cue="0 0.3 0">Film and content production.</p>
+        <p data-sc-cue="0.26 0.56">Brand films.</p>
+        <p data-sc-cue="0.52 0.8">Video.</p>
+        <p data-sc-cue="0.76 1">Photo production.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 INTEREST: flow. Plain rows, no cards. -->
+  <section class="work" id="work" data-cut-zone="brand">
+    <div class="sc-wrap">
+      <h2 data-sc-in>Selected work</h2>
+      <ol data-sc-in data-sc-stagger="60">
+        <li><h3>Brand project</h3><p class="todo"><b>Placeholder</b>Send a project name, one image and one line on the result.</p></li>
+        <li><h3>Web project</h3><p class="todo"><b>Placeholder</b>Send a project name, the link and one line on the result.</p></li>
+        <li><h3>Film project</h3><p class="todo"><b>Placeholder</b>Send a project name, the clip and one line on the result.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7 RESOLVE: the smallest type on the page. -->
+  <section class="close" id="contact" data-cut-zone="brand">
+    <div class="sc-wrap">
+      <div class="close__inner" data-sc-in data-sc-stagger="60">
+        <p>Tell us what you are making.</p>
+        <p><a class="close__call" href="#contact" data-todo="booking link">Book a call</a> <span class="todo"><b>Placeholder</b>booking link to be added</span></p>
+        <ul>
+          <li class="todo">WhatsApp <b>Placeholder</b>number to be added</li>
+          <li class="todo">Email <b>Placeholder</b>address to be added</li>
+        </ul>
+        <small>AL Agency. Marketing and branding, web and digital design, film and content production.</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+
+/* Signature move: the cut switch. Each zone of the page re-cuts the whole
+   page in the idiom of its craft; the switch lets the visitor do it by hand.
+   A manual choice holds until the scroll crosses into the next zone. */
+(function () {
+  var root = document.documentElement;
+  var zones = [].slice.call(document.querySelectorAll('[data-cut-zone]'));
+  var buttons = [].slice.call(document.querySelectorAll('[data-set-cut]'));
+  var auto = 'brand', manual = null;
+  function apply() {
+    var cut = manual || auto;
+    if (root.getAttribute('data-cut') !== cut) root.setAttribute('data-cut', cut);
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-cut') === cut)); });
+  }
+  function zoneAt() {
+    var mid = innerHeight * 0.5, found = auto;
+    for (var i = 0; i < zones.length; i++) {
+      var r = zones[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) { found = zones[i].getAttribute('data-cut-zone'); break; }
+    }
+    return found;
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function pad(n, l) { n = String(n); while (n.length < l) n = '0' + n; return n; }
+  function readouts() {
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    var cols = innerWidth <= 700 ? 4 : 12;
+    $('ro-size').textContent = innerWidth + ' x ' + innerHeight + ' px, ' + cols + ' columns';
+    $('ro-scroll').textContent = 'Scroll ' + Math.round(scrollY / max * 100) + '%';
+    /* timecode: one screen of scroll is one second at 24 frames */
+    var frames = Math.floor(scrollY / innerHeight * 24), s = Math.floor(frames / 24);
+    $('ro-tc').textContent = pad(Math.floor(s / 60), 2) + ':' + pad(s % 60, 2) + ':' + pad(frames % 24, 2);
+    $('sp-view').textContent = innerWidth + ' x ' + innerHeight + ' px';
+    $('sp-cols').textContent = cols;
+    $('sp-type').textContent = parseFloat(getComputedStyle(document.body).fontSize).toFixed(0) + ' px';
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var z = zoneAt();
+      if (z !== auto) { auto = z; manual = null; }
+      apply(); readouts();
+    });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { manual = b.getAttribute('data-set-cut'); apply(); }); });
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  $('sp-face').textContent = 'Archivo';
+  onScroll();
+})();
+</script>
+</body>
+</html>
