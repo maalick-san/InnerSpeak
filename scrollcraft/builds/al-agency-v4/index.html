@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-ground="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AL Agency</title>
+<meta name="description" content="AL Agency. Strategy, content, production and talent for brands in Jordan, Saudi Arabia, the UAE and Qatar.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Arimo:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  /* Colours sampled from the AL Agency Company Profile 2026. */
+  :root {
+    --navy: #0C0F20; --navy-2: #1D1F2F; --cream: #FCF6EF; --cream-2: #F3ECE3;
+    --copper-l: #E6AC86; --copper-d: #A85A2E;
+    --sc-canvas: var(--navy); --sc-surface: var(--navy-2);
+    --sc-ink: #F7F5F2; --sc-ink-soft: #B9B9C1;
+    --sc-accent: var(--copper-l); --sc-accent-ink: var(--navy);
+    --sc-font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --sc-font-text: "Helvetica Neue", Helvetica, "Arimo", Arial, sans-serif;
+    --sc-shadow-color: 232 45% 4%;
+  }
+  .g-dark  { --sc-canvas: var(--navy); --sc-surface: var(--navy-2); --sc-ink: #F7F5F2; --sc-ink-soft: #B9B9C1; --sc-accent: var(--copper-l); --sc-accent-ink: var(--navy); --sc-shadow-color: 232 45% 4%; background: var(--navy); color: var(--sc-ink); }
+  .g-light { --sc-canvas: var(--cream); --sc-surface: var(--cream-2); --sc-ink: #0E1020; --sc-ink-soft: #4E5060; --sc-accent: var(--copper-d); --sc-accent-ink: var(--cream); --sc-shadow-color: 26 30% 40%; background: var(--cream); color: var(--sc-ink); }
+  html, body { background: var(--navy); }
+  body { font-family: var(--sc-font-text); color: var(--sc-ink); }
+  main > section { position: relative; }
+  [data-sc-stage] { background: transparent; }
+  .z { position: relative; z-index: 2; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 4px; border-radius: 2px; }
+  img { max-width: 100%; }
+
+  /* ---------- type ---------- */
+  .serif { font-family: var(--sc-font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.04; margin: 0; text-wrap: balance; }
+  .serif em { font-style: italic; color: var(--sc-accent); }
+  .h-xl { font-size: clamp(2.7rem, 1.4rem + 5.6vw, 6rem); }
+  .h-lg { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.2rem); }
+  .h-md { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.12; }
+  .caps { font-weight: 700; font-size: var(--sc-t-xs); letter-spacing: 0.26em; text-transform: uppercase; color: var(--sc-accent); margin: 0; }
+  .body { font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 46ch; margin: 0; text-wrap: pretty; }
+  .small { font-size: var(--sc-t-sm); line-height: 1.5; color: var(--sc-ink-soft); margin: 0; }
+  .note { font-size: var(--sc-t-xs); font-style: italic; color: var(--sc-ink-soft); margin: 0; }
+  .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-left: max(var(--sc-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--sc-gutter), env(safe-area-inset-right, 0px)); }
+  .chapter { padding-block: clamp(5.5rem, 15vh, 11rem) clamp(4.5rem, 12vh, 9rem); }
+
+  /* ---------- the ribbon (signature) ---------- */
+  #ribbon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+  /* ---------- folio ---------- */
+  .folio { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: var(--sc-4);
+    padding: calc(env(safe-area-inset-top, 0px) + 0.9rem) max(var(--sc-gutter), env(safe-area-inset-right, 0px)) 0.9rem max(var(--sc-gutter), env(safe-area-inset-left, 0px));
+    color: #F7F5F2; transition: color 200ms var(--sc-ease-out); pointer-events: none; }
+  .folio::before { content: ""; position: absolute; inset: 0 0 -1.6rem 0; z-index: -1; background: linear-gradient(#0C0F20 35%, rgba(12,15,32,0)); pointer-events: none; }
+  :root[data-ground="light"] .folio::before { background: linear-gradient(#FCF6EF 35%, rgba(252,246,239,0)); }
+  :root[data-ground="light"] .folio { color: #0E1020; }
+  .folio > * { pointer-events: auto; }
+  .folio__mark { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; font-weight: 700; font-size: var(--sc-t-xs); letter-spacing: 0.34em; min-height: 44px; }
+  .folio__mark img { height: 34px; width: auto; }
+  .folio__where { font-size: var(--sc-t-xs); letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.72; }
+  .folio__call { font-weight: 700; font-size: var(--sc-t-sm); text-underline-offset: 0.32em; text-decoration-thickness: 1px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+  @media (max-width: 700px) { .folio__where { display: none; } .folio__mark span { display: none; } }
+  .folio__mark { transition: opacity 200ms var(--sc-ease-out); }
+  :root[data-chapter-now="Contact"] .folio__mark { opacity: 0; pointer-events: none; }
+
+  /* ---------- 0 title page ---------- */
+  .title { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding-block: 6.5rem 4rem; overflow: hidden; }
+  .title__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .title__copy { display: grid; gap: clamp(1.2rem, 2.6vh, 2rem); justify-items: start; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 700; font-size: var(--sc-t-sm); letter-spacing: 0.02em; text-decoration: none; transition: transform 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out); }
+  .btn:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { background: color-mix(in oklab, var(--sc-accent) 86%, white); } }
+  .title__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; }
+  .link { font-weight: 700; font-size: var(--sc-t-sm); text-underline-offset: 0.32em; text-decoration-thickness: 1px; min-height: 44px; display: inline-flex; align-items: center; }
+  .prints { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 30rem; justify-self: end; }
+  .print { position: absolute; margin: 0; }
+  .print > div { border: 4px solid #F4F1EC; border-radius: 4px; overflow: hidden; box-shadow: 0 18px 40px hsl(232 50% 3% / 0.55), 0 2px 6px hsl(232 50% 3% / 0.4); background: #F4F1EC; }
+  .print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .print--a { width: 58%; left: 2%; top: 0; } .print--a > div { transform: rotate(-3deg); aspect-ratio: 1008 / 1368; }
+  .print--b { width: 46%; right: 0; top: 30%; } .print--b > div { transform: rotate(4deg); aspect-ratio: 1; }
+  .print--c { width: 50%; left: 0; bottom: 0; } .print--c > div { transform: rotate(-1.5deg); aspect-ratio: 1; }
+  @media (max-width: 860px) {
+    .title { padding-block: 6rem 3rem; align-items: start; }
+    .title__grid { grid-template-columns: minmax(0, 1fr); }
+    .prints { max-width: 21rem; justify-self: center; margin-top: 1rem; }
+  }
+
+  /* ---------- 1 about ---------- */
+  .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 6vh, 5rem) clamp(1rem, 2vw, 2rem); }
+  .about__lead { grid-column: 1 / span 9; display: grid; gap: var(--sc-5); }
+  #about.chapter { padding-block: clamp(6rem, 22vh, 13rem); }
+  .about__mv { grid-column: 1 / span 6; display: grid; gap: var(--sc-6, 2rem); align-content: start; }
+  .about__mv div { border-left: 1px solid var(--sc-accent); padding-left: 1.4rem; display: grid; gap: 0.7rem; }
+  .values { grid-column: 8 / span 5; list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+  .values li { padding-block: 1.1rem; border-top: 1px solid var(--sc-hairline-strong); display: grid; gap: 0.25rem; }
+  .values li:last-child { border-bottom: 1px solid var(--sc-hairline-strong); }
+  .team { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); padding-top: clamp(1rem, 3vh, 2.5rem); }
+  .person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.3rem; align-items: start; }
+  .person i { width: 4.6rem; height: 4.6rem; border-radius: 50%; border: 1px solid var(--sc-accent); display: grid; place-items: center; font: italic 400 1.5rem/1 var(--sc-font-display); color: var(--sc-accent); }
+  .person div { display: grid; gap: 0.45rem; }
+  @media (max-width: 860px) { .about__lead, .about__mv, .values { grid-column: 1 / -1; } .team { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- 2 proof (peak) ---------- */
+  .proof { display: grid; align-items: center; }
+  .proof__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .proof__big { font-family: var(--sc-font-display); font-weight: 400; color: var(--sc-accent); font-size: clamp(6rem, 1rem + 15.5vw, 16.5rem); line-height: 0.82; letter-spacing: -0.04em; margin: 0.12em 0 0.14em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .proof__left { display: grid; gap: 0.6rem; }
+  .proof__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .proof__list li { display: grid; grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr); gap: 1.4rem; align-items: baseline; padding-block: clamp(0.9rem, 2.4vh, 1.6rem); border-top: 1px solid var(--sc-hairline-strong); }
+  .proof__list b { font: 400 clamp(2rem, 1.3rem + 2.4vw, 3.6rem)/1 var(--sc-font-display); font-variant-numeric: lining-nums; }
+  .proof .note { margin-top: 1.2rem; }
+  @media (max-width: 860px) { .proof__grid { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.2rem; } .proof__list li { padding-block: 0.7rem; } }
+
+  /* ---------- 3 services ---------- */
+  .services__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .services h2 { margin-bottom: 1.4rem; }
+  .services__intro { margin-bottom: clamp(2rem, 6vh, 4rem); }
+  .rows { margin: 0; display: grid; }
+  .rows > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.3rem 1.5rem; align-items: baseline; padding-block: 1.05rem; border-bottom: 1px solid var(--sc-hairline-strong); }
+  .rows dt { font: 400 clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.1 var(--sc-font-display); }
+  .rows dd { margin: 0; font-size: var(--sc-t-base); line-height: 1.45; color: var(--sc-ink-soft); }
+  .rows dd b { color: var(--sc-accent); font-weight: 700; }
+  .rows + .caps { margin-top: clamp(2.5rem, 7vh, 4.5rem); }
+  .services .caps { margin-bottom: 0.4rem; }
+  .services figure { margin: 0; position: sticky; top: 6.5rem; }
+  .services figure img { display: block; width: 100%; height: auto; border: 4px solid #fff; border-radius: 4px; box-shadow: var(--sc-e3); }
+  .services figcaption { margin-top: 1.4rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+  .services figcaption b { font: 400 3.4rem/1 var(--sc-font-display); color: var(--sc-accent); font-variant-numeric: lining-nums; }
+  @media (max-width: 860px) { .services__grid { grid-template-columns: minmax(0, 1fr); } .services figure { position: static; max-width: 22rem; } .rows > div { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- 4 process ---------- */
+  .rail { display: flex; align-items: center; height: 100%; gap: 0; padding-inline: var(--sc-gutter); width: max-content; position: relative; z-index: 2; }
+  .rail > * { flex: none; width: min(24rem, 78vw); padding-right: clamp(1.5rem, 3vw, 3rem); }
+  .rail__lead { width: min(34rem, 84vw); }
+  .step { position: relative; padding-top: 2.6rem; display: grid; gap: 0.9rem; align-content: start; }
+  .step::before { content: ""; position: absolute; left: 0; right: 0; top: 0.5rem; height: 1px; background: var(--sc-accent); opacity: 0.7; }
+  .step::after { content: ""; position: absolute; left: 0; top: 0; width: 1rem; height: 1rem; border-radius: 50%; background: var(--sc-accent); }
+  .step h3 { font: 400 clamp(2.2rem, 1.6rem + 2vw, 3.4rem)/1 var(--sc-font-display); margin: 0; }
+  .rail__end { display: grid; gap: 1.2rem; justify-items: start; }
+
+  /* ---------- 5 work ---------- */
+  .work h2 { margin-bottom: clamp(2rem, 6vh, 4rem); }
+  .sectors { width: 100%; border-collapse: collapse; }
+  .sectors th { text-align: left; padding-block: 0.8rem; border-bottom: 1px solid var(--sc-ink); }
+  .sectors td { padding-block: 0.95rem; border-bottom: 1px solid var(--sc-hairline-strong); vertical-align: baseline; }
+  .sectors td:first-child { font: 400 clamp(1.15rem, 1rem + 0.7vw, 1.5rem)/1.2 var(--sc-font-display); padding-right: 1.5rem; width: 38%; }
+  .sectors td:last-child { color: var(--sc-ink-soft); font-size: var(--sc-t-base); line-height: 1.45; }
+  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(4rem, 12vh, 8rem); }
+  .case__copy { display: grid; gap: 1.3rem; }
+  .case__num { font: 400 clamp(3rem, 2rem + 4vw, 5.4rem)/1 var(--sc-font-display); color: var(--sc-accent); margin: 0.6rem 0 0; font-variant-numeric: lining-nums; }
+  .case__media { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(0.8rem, 2vw, 1.6rem); align-items: start; }
+  .case__media figure { margin: 0; }
+  .case__media img { display: block; width: 100%; height: auto; border: 4px solid #fff; border-radius: 4px; box-shadow: var(--sc-e2); }
+  .case__posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.5rem, 1vw, 0.9rem); }
+  .case figcaption { margin-top: 0.8rem; }
+  .also { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 10vh, 7rem); }
+  .also div { padding-block: 1.5rem; border-top: 1px solid var(--sc-hairline-strong); display: grid; gap: 0.6rem; align-content: start; }
+  @media (max-width: 860px) { .case, .also { grid-template-columns: minmax(0, 1fr); } .sectors td { display: block; width: auto !important; border-bottom: 0; padding-block: 0.9rem 0.1rem; } .sectors td:last-child { padding-block: 0.1rem 0.9rem; border-bottom: 1px solid var(--sc-hairline-strong); } .sectors thead { display: none; } }
+
+  /* ---------- 6 numbers ---------- */
+  .nums__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .nums__big { font: 400 clamp(6rem, 3rem + 14vw, 15rem)/0.84 var(--sc-font-display); letter-spacing: -0.03em; margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .nums__list { list-style: none; margin: 0; padding: 0; }
+  .nums__list li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; align-items: baseline; padding-block: 0.95rem; border-top: 1px solid var(--sc-hairline-strong); font-weight: 700; }
+  .nums__list b { font: 400 clamp(2rem, 1.5rem + 1.8vw, 3.1rem)/1 var(--sc-font-display); color: var(--sc-accent); font-variant-numeric: tabular-nums lining-nums; }
+  .markets { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 10vh, 7rem); }
+  .markets ul { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; }
+  .markets li { display: grid; gap: 0.2rem; }
+  .markets li span { font: 400 clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem)/1.1 var(--sc-font-display); }
+  .wall { margin-top: clamp(3.5rem, 10vh, 7rem); }
+  .wall ul { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(0.4rem, 1vw, 0.9rem); }
+  .wall img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 3px; border: 1px solid var(--sc-hairline); }
+  @media (max-width: 860px) { .nums__grid, .markets { grid-template-columns: minmax(0, 1fr); } .wall ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nums__list li { grid-template-columns: 5.5rem minmax(0, 1fr); } }
+
+  /* ---------- 7 colophon ---------- */
+  .colophon { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding-block: 7rem 3.5rem; }
+  .colophon__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .colophon__left { display: grid; gap: 1.5rem; justify-items: start; }
+  .colophon__left img { height: clamp(4.5rem, 3rem + 5vw, 7.5rem); width: auto; }
+  .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", serif; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.7rem); color: var(--sc-accent); margin: 0; }
+  .contacts { margin: 0; display: grid; }
+  .contacts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding-block: 0.95rem; border-top: 1px solid var(--sc-hairline-strong); }
+  .contacts > div:last-child { border-bottom: 1px solid var(--sc-hairline-strong); }
+  .contacts dd { margin: 0; font-weight: 700; font-size: var(--sc-t-base); overflow-wrap: anywhere; user-select: all; }
+  .contacts a { text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+  .places { font-weight: 700; font-size: var(--sc-t-xs); letter-spacing: 0.26em; text-transform: uppercase; margin: 0; }
+  @media (max-width: 860px) { .colophon__grid { grid-template-columns: minmax(0, 1fr); } .contacts > div { grid-template-columns: 6.5rem minmax(0, 1fr); } .colophon { padding-block: 6.5rem 3rem; } }
+
+  @media (prefers-reduced-motion: reduce) { .folio, .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<canvas id="ribbon" aria-hidden="true"></canvas>
+
+<header class="folio">
+  <a class="folio__mark" href="#top" aria-label="AL Agency, back to top"><img src="assets/logo.png" alt=""><span>AL AGENCY</span></a>
+  <span class="folio__where" id="where" aria-hidden="true"></span>
+  <a class="folio__call" href="#contact">Book a call</a>
+</header>
+
+<main id="top">
+
+  <!-- 0 TITLE PAGE -->
+  <section class="title g-dark" data-sc-act="flow" data-ground="dark" data-chapter="">
+    <div class="wrap z title__grid">
+      <div class="title__copy">
+        <h1 class="serif h-xl" data-sc-kinetic="lines">We make people <em>talk</em> about you.</h1>
+        <p class="body">Strategy, content, production and talent for brands in Jordan, Saudi Arabia, the UAE and Qatar.</p>
+        <div class="title__acts"><a class="btn" href="#contact">Book a call</a><a class="link" href="#work">See the work</a></div>
+      </div>
+      <div class="prints" aria-hidden="true">
+        <figure class="print print--a" data-sc-parallax="-0.5"><div><img src="assets/meeting.jpg" alt=""></div></figure>
+        <figure class="print print--b" data-sc-parallax="-1.1"><div><img src="assets/prozone-1.jpg" alt=""></div></figure>
+        <figure class="print print--c" data-sc-parallax="0.6"><div><img src="assets/housekeepers.jpg" alt=""></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 ABOUT -->
+  <section class="chapter g-light" data-ground="light" data-chapter="About" id="about">
+    <div class="wrap z about__grid">
+      <div class="about__lead" data-sc-in data-sc-stagger="70">
+        <h2 class="serif h-xl">We buy back your <em>time.</em></h2>
+        <p class="body">And we give your brand the exposure it needs. You run the business. We plan, shoot, publish and report.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 PROOF: the peak. The ribbon swells here. -->
+  <section class="g-dark" data-sc-act="pin" data-sc-span="2.8" data-ground="dark" data-chapter="Proof" id="proof">
+    <div data-sc-stage class="proof">
+      <div class="wrap z proof__grid">
+        <div class="proof__left">
+          <h2 class="serif h-lg" data-sc-cue="0 1 0 0">One reel.</h2>
+          <p class="proof__big" data-sc-cue="0 1 0 0"><span data-sc-count="0 574" data-sc-count-at="0.04 0.5">0</span>K</p>
+          <p class="serif h-md" data-sc-cue="0.3 1 0.2 0">views on a single AL Agency reel.</p>
+        </div>
+        <div>
+          <ul class="proof__list">
+            <li data-sc-cue="0.48 1 0.14 0"><b>450</b><span class="body">comments on that reel</span></li>
+            <li data-sc-cue="0.6 1 0.14 0"><b>91.2K</b><span class="body">views on its follow-up</span></li>
+            <li data-sc-cue="0.72 1 0.14 0"><b>25.1K</b><span class="body">views on the next best reel</span></li>
+          </ul>
+          <p class="note" data-sc-cue="0.72 1 0.14 0">Views and comments from @alagencyy on Instagram, November 30, 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 SERVICES -->
+  <section class="chapter g-light services" data-sc-act="flow" data-ground="light" data-chapter="Services" id="services">
+    <div class="wrap z services__grid">
+      <div>
+        <h2 class="serif h-xl" data-sc-in>Eleven services, <em>in-house.</em></h2>
+        <p class="body services__intro" data-sc-in>We craft innovative advertising and media strategies designed to amplify your brand's presence and connect with your audience effectively.</p>
+        <dl class="rows" data-sc-in data-sc-stagger="40">
+          <div><dt>Digital Marketing &amp; Strategy</dt><dd>Comprehensive plans to achieve business goals using online channels, focusing on audience reach and brand visibility.</dd></div>
+          <div><dt>Design &amp; Branding</dt><dd>Creating the perfect brand identity from logo design to comprehensive guidelines that achieve your long-term goals.</dd></div>
+          <div><dt>Social Media Management</dt><dd>Strategic content creation and community management that builds authentic connections with your audience.</dd></div>
+          <div><dt>Production</dt><dd>Upscale production services with top-notch equipment that bring your brand to life and boost engagement. <b>130 reels and counting.</b></dd></div>
+          <div><dt>Videography</dt><dd>Reels, explainers, events and CGI.</dd></div>
+          <div><dt>Public Relations</dt><dd>Expert content management, relationship building, and creative PR strategies across traditional and digital channels.</dd></div>
+          <div><dt>IT &amp; Development</dt><dd>Cutting-edge IT solutions from apps and websites to system integration, helping your business thrive digitally.</dd></div>
+          <div><dt>Websites</dt><dd>Bilingual websites, designed and maintained.</dd></div>
+          <div><dt>Cyber Security</dt><dd>Protection for your sites, accounts and data.</dd></div>
+          <div><dt>Talent Management</dt><dd>Pairing the right celebrities and influencers with campaigns to drive authentic brand growth.</dd></div>
+          <div><dt>Ad Campaign Management</dt><dd>We manage Meta and Google ads to reach the right audience and boost ROI, while improving SEO to drive more traffic and sales.</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <div data-sc-reveal="up" data-sc-reveal-at="0.08 0.4"><img src="assets/presenter.jpg" width="800" height="805" alt="A presenter in a suit seated at a desk, filmed for a client reel."></div>
+        <figcaption><b>8</b><span class="small">formats we produce: expert explainers, presenter reels, CGI and AI visuals, campaign design, corporate films, scripted skits, motion graphics, events and on-site coverage.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 PROCESS: lateral travel -->
+  <section class="g-dark" data-sc-act="pan" data-sc-span="4.4" data-ground="dark" data-chapter="Process" id="process">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead"><h2 class="serif h-xl">How a project <em>runs.</em></h2></div>
+        <article class="step"><h3>Listen</h3><p class="body">Goals, audience and deadline, in one call.</p></article>
+        <article class="step"><h3>Plan</h3><p class="body">Channels, KPIs and budget, agreed upfront.</p></article>
+        <article class="step"><h3>Create</h3><p class="body">Shoots, design and copy, made in-house.</p></article>
+        <article class="step"><h3>Launch</h3><p class="body">Posts, ads and talent live on schedule.</p></article>
+        <article class="step"><h3>Report</h3><p class="body">What worked, and what comes next.</p></article>
+        <div class="rail__end"><p class="serif h-md">It starts with one call.</p><a class="btn" href="#contact">Book a call</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 WORK -->
+  <section class="chapter g-light work" data-ground="light" data-chapter="Work" id="work">
+    <div class="wrap z">
+      <h2 class="serif h-xl" data-sc-in>Seven sectors, <em>60+ clients.</em></h2>
+      <table class="sectors" data-sc-in>
+        <thead><tr><th class="caps" scope="col">Sector</th><th class="caps" scope="col">Selected clients</th></tr></thead>
+        <tbody>
+          <tr><td>Healthcare</td><td>ProZone, Saudi Hospital, Dr. Bashar Jarrar, Euphoria, Opal</td></tr>
+          <tr><td>Contracting and construction</td><td>fischer, IDEX</td></tr>
+          <tr><td>Education and academies</td><td>Royal Academy, Billi, 10X AI Academy</td></tr>
+          <tr><td>Tourism</td><td>Cuba Travel, Bushra Hajj and Umrah</td></tr>
+          <tr><td>Retail and beauty</td><td>JO Mobile, Mobile Lab, Blue Moon, Bridal House</td></tr>
+          <tr><td>Service providers</td><td>The Housekeepers, Clean Forces, Jabal, Plus</td></tr>
+          <tr><td>Food and beverage</td><td>My Recipe, Grill Shack, Rawaq, Quill Pen</td></tr>
+        </tbody>
+      </table>
+
+      <div class="case">
+        <div class="case__copy" data-sc-in data-sc-stagger="60">
+          <p class="caps">Healthcare</p>
+          <h3 class="serif h-lg">Doctor-led video and <em>offer campaigns.</em></h3>
+          <p class="body">Expert-led reels for doctors and clinics, and a full offer campaign for ProZone Medical Center in Riyadh.</p>
+          <div><p class="case__num">18.6K</p><p class="small"><strong>ProZone followers</strong></p></div>
+        </div>
+        <div class="case__media" data-sc-in data-sc-stagger="80">
+          <figure><img src="assets/dr-bashar.jpg" width="500" height="800" alt="Dr. Bashar Jarrar in clinic scrubs, a still from a doctor-led reel."><figcaption class="caps">Dr. Bashar Jarrar</figcaption></figure>
+          <figure>
+            <div class="case__posts">
+              <img src="assets/prozone-2.jpg" width="300" height="298" alt="ProZone offer post for a facial treatment, in Arabic.">
+              <img src="assets/prozone-3.jpg" width="300" height="298" alt="ProZone offer post for a skin device, in Arabic.">
+              <img src="assets/prozone-1.jpg" width="300" height="298" alt="ProZone offer post for skin care sessions, in Arabic.">
+              <img src="assets/prozone-4.jpg" width="300" height="298" alt="ProZone offer post for teeth whitening, in Arabic.">
+            </div>
+            <figcaption class="caps">ProZone Medical Center, offer campaign</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6 NUMBERS -->
+  <section class="chapter g-dark" data-ground="dark" data-chapter="Numbers" id="numbers">
+    <div class="wrap z">
+      <div class="nums__grid">
+        <div data-sc-in>
+          <p class="nums__big"><span data-sc-count="0 128" data-sc-count-ms="1500">128</span>+</p>
+          <p class="serif h-md" style="margin-top:1.2rem">brands built</p>
+        </div>
+        <ul class="nums__list" data-sc-in data-sc-stagger="50">
+          <li><b><span data-sc-count="0 60">60</span>+</b><span>clients served</span></li>
+          <li><b><span data-sc-count="0 11">11</span></b><span>services delivered in-house</span></li>
+          <li><b><span data-sc-count="0 5">5</span>+</b><span>years in the market</span></li>
+          <li><b><span data-sc-count="0 4">4</span></b><span>countries served</span></li>
+        </ul>
+      </div>
+      <p class="note" style="margin-top:1.4rem">Figures as published on alagency.site, November 2026. Markets as confirmed by AL Agency.</p>
+
+      <div class="markets" data-sc-in data-sc-stagger="70">
+        <div><p class="caps">Where our clients are</p><ul><li><span>Jordan</span><small class="small">Amman</small></li><li><span>KSA</span><small class="small">Riyadh</small></li><li><span>UAE</span><small class="small">Dubai</small></li><li><span>Qatar</span><small class="small">Doha</small></li></ul></div>
+      </div>
+
+      <div class="wall" data-sc-in>
+        <p class="caps">Selected clients</p>
+        <ul id="wall" aria-label="Logos of selected clients"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 COLOPHON -->
+  <section class="colophon g-light" data-ground="light" data-chapter="Contact" id="contact">
+    <div class="wrap z colophon__grid">
+      <div class="colophon__left" data-sc-in data-sc-stagger="70">
+        <img src="assets/logo.png" alt="AL Agency">
+        <h2 class="serif h-xl">Let's make people <em>talk</em> about you.</h2>
+        <p class="ar" lang="ar" dir="rtl">خلي خطوتك الجاي تبدأ من هون</p>
+        <a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener">Book a call</a>
+        <p class="places">Jordan &nbsp;|&nbsp; UAE &nbsp;|&nbsp; Saudi Arabia &nbsp;|&nbsp; Qatar</p>
+      </div>
+      <dl class="contacts" data-sc-in>
+        <div><dt class="caps">Call</dt><dd><a href="tel:+962793312210">+962 79 331 2210</a></dd></div>
+        <div><dt class="caps">WhatsApp</dt><dd><a href="https://wa.me/962793312210" target="_blank" rel="noopener">wa.me/962793312210</a></dd></div>
+        <div><dt class="caps">Email</dt><dd><a href="mailto:Al.agencyys@gmail.com">Al.agencyys@gmail.com</a></dd></div>
+        <div><dt class="caps">Website</dt><dd><a href="https://alagency.site" target="_blank" rel="noopener">alagency.site</a></dd></div>
+        <div><dt class="caps">Instagram</dt><dd><a href="https://www.instagram.com/alagencyy/" target="_blank" rel="noopener">@alagencyy</a></dd></div>
+        <div><dt class="caps">Studio</dt><dd>Khalda, Amman, Jordan</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+/* client logo wall */
+(function () {
+  var names = ['ProZone Medical Center','Saudi Hospital','Dr. Bashar Jarrar','fischer','IDEX','10X AI Academy','Billi','Cuba Travel','Bushra Hajj and Umrah','JO Mobile and Games','Mobile Lab','Blue Moon','Bridal House','Hadeels Beauty Lounge','My Recipe','Grill Shack','Rawaq','Quill Pen','The Housekeepers','Clean Forces','Jabal','Plus','Malkawi','Client logo'];
+  var ul = document.getElementById('wall'), h = '';
+  for (var i = 0; i < 24; i++) h += '<li><img loading="lazy" width="200" height="200" src="assets/client-' + (i < 9 ? '0' : '') + (i + 1) + '.jpg" alt="' + names[i] + '"></li>';
+  ul.innerHTML = h;
+})();
+
+ScrollCraft.mount(document.body);
+
+/* Folio: ground and chapter under the top edge. */
+(function () {
+  var root = document.documentElement, where = document.getElementById('where');
+  var secs = [].slice.call(document.querySelectorAll('main > section'));
+  function tick() {
+    for (var i = 0; i < secs.length; i++) {
+      var r = secs[i].getBoundingClientRect();
+      if (r.top <= 36 && r.bottom > 36) {
+        var g = secs[i].getAttribute('data-ground');
+        if (root.getAttribute('data-ground') !== g) root.setAttribute('data-ground', g);
+        var c = secs[i].getAttribute('data-chapter') || '';
+        if (where.textContent !== c) where.textContent = c;
+        if (root.getAttribute('data-chapter-now') !== c) root.setAttribute('data-chapter-now', c);
+        break;
+      }
+    }
+  }
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+})();
+
+/* Signature move: the ribbon. One ribbon of light, taken from the brand's own
+   artwork, runs the full length of the page. Scroll moves the wave through it,
+   the pointer bends it, and at the proof chapter it swells across the screen as
+   the view count lands. It is the "talk" in the headline, drawn. */
+(function () {
+  var cv = document.getElementById('ribbon'), ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var proof = document.getElementById('proof');
+  var W = 0, H = 0, dpr = 1, N = 30, px = 0.5, tx = 0.5, swell = 0, tswell = 0, t0 = performance.now(), lastY = -1, lastS = -1, running = true;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    N = W < 700 ? 16 : 30; lastY = -1;
+  }
+  function proofP() {
+    var r = proof.getBoundingClientRect(), travel = Math.max(1, r.height - H);
+    var p = Math.min(1, Math.max(0, -r.top / travel));
+    var near = Math.min(1, Math.max(0, 1 - Math.abs(r.top + r.height / 2 - H / 2) / (r.height / 2 + H * 0.5)));
+    return Math.min(1, near * 1.4) * (0.35 + 0.65 * Math.sin(Math.min(1, p / 0.55) * Math.PI / 2));
+  }
+  function draw(now) {
+    if (!running) return;
+    requestAnimationFrame(draw);
+    var time = reduce ? 0 : (now - t0) / 1000;
+    tswell = proofP(); swell += (tswell - swell) * (reduce ? 1 : 0.08); px += (tx - px) * 0.06;
+    var sy = scrollY;
+    if (reduce && sy === lastY && Math.abs(swell - lastS) < 0.001) return;
+    lastY = sy; lastS = swell;
+    ctx.clearRect(0, 0, W, H);
+    var narrow = W < 700;
+    var cx = W * ((narrow ? 0.84 : 0.76) - swell * (narrow ? 0.3 : 0.24)) + (px - 0.5) * 60;
+    var amp = W * (narrow ? 0.10 : 0.085) * (1 + swell * 2.3);
+    var spread = W * (narrow ? 0.05 : 0.045) * (1 + swell * 1.6);
+    var k = (Math.PI * 2) / (H * 1.25), ph = sy * 0.0032 + time * 0.22;
+    ctx.lineCap = 'round';
+    for (var i = 0; i < N; i++) {
+      var u = i / (N - 1) - 0.5, a = (0.10 + 0.30 * (1 - Math.abs(u) * 1.7)) * (narrow ? 0.6 : 1) * (1 + swell * 0.35);
+      if (a <= 0) continue;
+      ctx.strokeStyle = 'rgba(228,138,104,' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      for (var y = -20; y <= H + 20; y += 14) {
+        var w1 = Math.sin(y * k + ph + u * 2.2), w2 = Math.sin(y * k * 2.3 - ph * 1.4 + u * 5.0), w3 = Math.sin(y * k * 0.55 + ph * 0.6);
+        var x = cx + u * spread * (1.4 + w3) + amp * (w1 * 0.72 + w2 * 0.22 * (1 + u)) ;
+        if (y === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineWidth = 7; ctx.globalAlpha = 0.16; ctx.stroke();
+      ctx.lineWidth = 1.2; ctx.globalAlpha = 1; ctx.stroke();
+    }
+  }
+  addEventListener('resize', size);
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') tx = e.clientX / innerWidth; }, { passive: true });
+  document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(draw); });
+  size(); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
