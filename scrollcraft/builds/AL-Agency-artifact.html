@@ -474,7 +474,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .chapter { padding-block: clamp(5.5rem, 15vh, 11rem) clamp(4.5rem, 12vh, 9rem); }
 
   /* ---------- the ribbon (signature) ---------- */
-  #ribbon { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  #ribbon, #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  #gl { opacity: 0; transition: opacity 900ms var(--sc-ease-out); }
+  :root.gl #gl { opacity: 1; }
+  :root.gl .mark { visibility: hidden; }
 
   /* ---------- folio ---------- */
   .folio { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: var(--sc-4);
@@ -629,6 +632,28 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   @media (max-width: 860px) { .colophon__grid { grid-template-columns: minmax(0, 1fr); } .contacts > div { grid-template-columns: 6.5rem minmax(0, 1fr); } .colophon { padding-block: 6.5rem 3rem; } }
 
 
+
+  /* ===== v11: large-type services, lit one at a time ===== */
+  .services__grid { grid-template-columns: minmax(0, 1fr); }
+  .services .rows > div { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; padding-block: clamp(0.7rem, 1.6vh, 1.1rem); }
+  .services .rows dt { font: 300 clamp(1.7rem, 1rem + 2.7vw, 3.3rem)/1.08 var(--sc-font-display); letter-spacing: -0.035em; opacity: 0.28; transition: opacity 380ms var(--sc-ease-out), transform 480ms var(--sc-ease-out), color 380ms var(--sc-ease-out); }
+  .services .rows dd { opacity: 0; transform: translateX(-14px); transition: opacity 420ms var(--sc-ease-out), transform 520ms var(--sc-ease-out); max-width: 44ch; }
+  .services .rows > div.act dt { opacity: 1; transform: translateX(clamp(0.6rem, 1.6vw, 1.6rem)); color: var(--sc-accent); font-weight: 400; }
+  .services .rows > div.act dd { opacity: 1; transform: none; color: var(--sc-ink); }
+  .services .rows > div.act::after { transform: scaleX(1); }
+  .formats { margin: clamp(2.5rem, 7vh, 4.5rem) 0 0; display: grid; grid-template-columns: auto minmax(0, 46ch); gap: 1.2rem; align-items: baseline; }
+  .formats b { font: 200 3.4rem/1 var(--sc-font-display); color: var(--sc-accent); }
+  @media (max-width: 860px) {
+    .services .rows > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+    .services .rows dd { opacity: 0.4; transform: none; }
+  }
+  /* section edges rise to a peak, like the A */
+  main > section + section::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(56px, 10vw, 168px); background: var(--sc-canvas); clip-path: polygon(0 100%, 61% 0, 100% 100%); z-index: 0; pointer-events: none; }
+  main > section { padding-bottom: clamp(5rem, 14vw, 13rem); }
+  main > section.colophon { padding-bottom: calc(var(--sc-7, 3rem) + env(safe-area-inset-bottom, 0px)); }
+  main > section[data-sc-act="pan"] { padding-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .services .rows dt, .services .rows dd { opacity: 1; transform: none; transition: none; } }
+
   /* ===== motion layer ===== */
   [data-sc-progress] { z-index: 60; background: var(--silver); height: 2px; }
   #glow { position: fixed; left: 0; top: 0; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; border-radius: 50%; z-index: 1; pointer-events: none; opacity: 0;
@@ -725,6 +750,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 <span data-sc-progress></span>
 <div id="glow" aria-hidden="true"></div>
 <canvas id="ribbon" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="folio">
   <a class="folio__mark" href="#top" aria-label="AL Marketing Agency, back to top"><svg class="al" viewBox="0 0 393 186" aria-hidden="true"><use href="#al"/></svg><span>MARKETING AGENCY</span></a>
@@ -775,10 +801,9 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
           <div><dt>Talent Management</dt><dd>Pairing the right celebrities and influencers with campaigns to drive authentic brand growth.</dd></div>
           <div><dt>Ad Campaign Management</dt><dd>We manage Meta and Google ads to reach the right audience and boost ROI, while improving SEO to drive more traffic and sales.</dd></div>
         </dl>
+        <p class="formats" data-sc-in><b>8</b><span class="small">formats we produce: expert explainers, presenter reels, CGI and AI visuals, campaign design, corporate films, scripted skits, motion graphics, events and on-site coverage.</span></p>
       </div>
-      <figure>
-        <figcaption><b>8</b><span class="small">formats we produce: expert explainers, presenter reels, CGI and AI visuals, campaign design, corporate films, scripted skits, motion graphics, events and on-site coverage.</span></figcaption>
-      </figure>
+
     </div>
   </section>
 
@@ -870,6 +895,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>/* ============================================================================
    scrollcraft: a scroll-driven interaction runtime
    ----------------------------------------------------------------------------
@@ -2219,7 +2245,7 @@ ScrollCraft.mount(document.body);
     for (var i = 0; i < N; i++) {
       var y0 = top + i * gap + Math.sin(time * 0.6 + i * 0.5) * 3, drop = H + 40 - y0;
       if (drop <= 0) continue;
-      var a = (0.26 - i * (0.2 / N)) * (narrow ? 0.7 : 1) * (1 + swell * 0.5);
+      var a = (0.4 - i * (0.3 / N)) * (narrow ? 0.7 : 1) * (1 + swell * 0.5);
       if (a <= 0.01) continue;
       ctx.strokeStyle = 'rgba(146,166,198,' + a.toFixed(3) + ')';
       ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - drop * SL, H + 40); ctx.lineTo(cx, y0); ctx.stroke();           /* thin left leg */
@@ -2266,9 +2292,13 @@ ScrollCraft.mount(document.body);
 
   /* folio hides on the way down, returns on the way up; process steps; scroll speed */
   var steps = [].slice.call(document.querySelectorAll('.step')), lastY = scrollY, vel = 0;
+  var srows = [].slice.call(document.querySelectorAll('.services .rows > div')), hoverRow = null;
+  function focusRow() { var best = null, bd = 1e9, mid = innerHeight * 0.46; for (var i = 0; i < srows.length; i++) { var r = srows[i].getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = srows[i]; } } var pick = hoverRow || best; for (var j = 0; j < srows.length; j++) srows[j].classList.toggle('act', srows[j] === pick); }
+  srows.forEach(function (r) { r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hoverRow = r; focusRow(); } }); r.addEventListener('pointerleave', function () { hoverRow = null; focusRow(); }); });
   function onScroll() {
     var y = scrollY, d = y - lastY; lastY = y; vel = Math.max(-80, Math.min(80, d));
     if (!reduce) { if (d > 6 && y > 300) root.classList.add('is-down'); else if (d < -6 || y < 300) root.classList.remove('is-down'); }
+    focusRow();
     for (var i = 0; i < steps.length; i++) { var r = steps[i].getBoundingClientRect(); steps[i].classList.toggle('on', reduce || (r.left < innerWidth * 0.68 && r.top < innerHeight && r.bottom > 0)); }
   }
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
@@ -2300,6 +2330,83 @@ ScrollCraft.mount(document.body);
     document.addEventListener('pointerleave', function () { glow.classList.remove('on'); });
     (function f() { requestAnimationFrame(f); gx += (tx - gx) * 0.09; gy += (ty - gy) * 0.09; glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)'; })();
   }
+})();
+
+/* ===== the logo in 3D =====
+   The AL mark as a solid piece of brushed metal, lit by a small studio built
+   in code. It sits where the plaque was, then turns and travels down the page
+   with the scroll, one pose per section, and lands beside the contact list.
+   No model file and no image: the letters are extruded from the logo's outline. */
+(function () {
+  var root = document.documentElement, cv = document.getElementById('gl');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.THREE) return;
+  var T = THREE, renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.z = 10;
+
+  /* a studio to reflect: soft boxes around a dark room */
+  var room = new T.Scene(); room.background = new T.Color(0x07111f);
+  function box(w, h, x, y, z, hex, k) { var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(hex).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }
+  box(9, 3, 0, 7, 2, 0xffffff, 7); box(3, 7, -8, 1, 2, 0x9fc4ff, 3.2); box(3, 7, 8, 0, 3, 0xfff1df, 4.5); box(12, 2, 0, -7, 0, 0x3a5a8c, 1.6); box(5, 5, 0, 0, 10, 0xffffff, 1.1); box(2, 9, 5, 3, -8, 0xbcd4ff, 2.2);
+  var pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, 0.035).texture; pm.dispose();
+
+  /* the letters, from the same outline as the flat logo */
+  function shape(pts) { var s = new T.Shape(); pts.forEach(function (p, i) { var x = (p[0] - 196.5) / 100, y = (93 - p[1]) / 100; if (i) s.lineTo(x, y); else s.moveTo(x, y); }); s.closePath(); return s; }
+  var shapes = [[[0,186],[10,186],[114,9],[109,0]], [[109,0],[121,0],[205,186],[180,186]], [[221,0],[244,0],[244,186],[221,186]], [[244,177],[393,177],[393,186],[244,186]]].map(shape);
+  var geo = new T.ExtrudeGeometry(shapes, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.016, bevelSegments: 4, curveSegments: 4 }); geo.translate(0, 0, -0.1);
+  var metal = new T.MeshStandardMaterial({ color: 0xe9e1d6, metalness: 1, roughness: 0.2, envMapIntensity: 1.4 });
+  var logo = new T.Mesh(geo, metal), rig = new T.Group(); rig.add(logo); scene.add(rig);
+  var key = new T.DirectionalLight(0xffffff, 1.5); scene.add(key);
+
+  /* dust in the light */
+  var n = 240, pos = new Float32Array(n * 3);
+  for (var i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 16; pos[i * 3 + 1] = (Math.random() - 0.5) * 12; pos[i * 3 + 2] = -5 + Math.random() * 7; }
+  var dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(pos, 3));
+  var dust = new T.Points(dg, new T.PointsMaterial({ color: 0xc9d6ea, size: 0.03, transparent: true, opacity: 0.55, depthWrite: false })); scene.add(dust);
+
+  var W = 0, H = 0, vw = 1, vh = 1, narrow = false;
+  function size() { W = innerWidth; H = innerHeight; narrow = W < 860; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); vh = 2 * 10 * Math.tan(15 * Math.PI / 180); vw = vh * cam.aspect; }
+
+  /* one pose per section: [x, y] as fractions of the view from its centre, scale, then rotation */
+  var TAU = Math.PI * 2, mark = document.querySelector('.mark');
+  var P = {   /* the turn never passes side-on, so the mark is never seen from behind */
+    about:    { d: [0.33, 0.10, 0.50, 0.40, 0.90, 0.12],     m: [0.30, 0.30, 0, 0.40, 0.90, 0.12] },
+    services: { d: [0.34, 0.30, 0.34, -0.12, -0.85, -0.06],  m: [0.30, 0.30, 0, -0.12, -0.85, -0.06] },
+    process:  { d: [0.37, 0.30, 0.30, 0.34, 0.75, 0.18],     m: [0.30, 0.30, 0, 0.34, 0.75, 0.18] },
+    work:     { d: [0.38, 0.31, 0.27, -0.30, -0.95, -0.10],  m: [0.30, 0.30, 0, -0.30, -0.95, -0.10] },
+    numbers:  { d: [0.38, 0.28, 0.30, 0.25, 0.80, -0.15],    m: [0.30, 0.30, 0, 0.25, 0.80, -0.15] },
+    contact:  { d: [0.24, 0.27, 0.50, 0.06, -0.38, 0.00],    m: [0.30, 0.30, 0, 0.06, -0.38, 0.00] }
+  };
+  var secs = [].slice.call(document.querySelectorAll('main > section'));
+  function poseOf(sec) {
+    if (sec.classList.contains('title')) { var r = mark.getBoundingClientRect(); return [(r.left + r.width / 2) / W - 0.5, 0.5 - (r.top + r.height / 2) / H, (r.width / W) * vw * (narrow ? 0.86 : 1.02) / 3.93, 0.1, narrow ? -0.34 : -0.5, 0]; }
+    var p = P[sec.id]; return p ? (narrow ? p.m : p.d) : null;
+  }
+  var cur = null, mx = 0, my = 0, tmx = 0, tmy = 0, t0 = performance.now(), running = true;
+  function target() {
+    var mid = H / 2, a = null, b = null, ca = 0, cb = 0;
+    for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(), c = r.top + r.height / 2, p = poseOf(secs[i]); if (!p) continue; if (c <= mid) { a = p; ca = c; } else { b = p; cb = c; break; } }
+    if (!a) return b; if (!b) return a;
+    var t = (mid - ca) / (cb - ca); t = t * t * (3 - 2 * t);
+    return a.map(function (v, k) { return v + (b[k] - v) * t; });
+  }
+  function frame(now) {
+    if (!running) return; requestAnimationFrame(frame);
+    var time = (now - t0) / 1000, tg = target(); if (!tg) return;
+    if (!cur) cur = tg.slice(); else for (var k = 0; k < 6; k++) cur[k] += (tg[k] - cur[k]) * 0.09;
+    mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+    rig.position.set(cur[0] * vw, cur[1] * vh + Math.sin(time * 0.9) * 0.05, 0);
+    rig.scale.setScalar(Math.max(cur[2], 0.0001)); rig.visible = cur[2] > 0.01;
+    rig.rotation.set(cur[3] + my * 0.25 + Math.sin(time * 0.7) * 0.03, cur[4] + mx * 0.45 + Math.sin(time * 0.5) * 0.09, cur[5]);
+    key.position.set(mx * 14 + Math.sin(time * 0.6) * 2.5, 3 - my * 9, 6);
+    dust.rotation.y = time * 0.02; dust.position.y = (scrollY / Math.max(1, document.documentElement.scrollHeight - H)) * 3;
+    renderer.render(scene, cam);
+  }
+  addEventListener('resize', size);
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; } }, { passive: true });
+  document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
+  size(); root.classList.add('gl'); requestAnimationFrame(frame);
 })();
 </script>
 
