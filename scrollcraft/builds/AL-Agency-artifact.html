@@ -441,7 +441,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   /* Identity rebuilt from the new AL Marketing Agency logo: deep navy, brushed silver, geometric capitals. */
   :root {
     --navy: #0D1F37; --navy-2: #152A47; --navy-3: #081628; --paper: #F1F3F6; --paper-2: #E4E8EE;
-    --silver: #DDD5CB; --blue: #1D4276; --pop: #FF5A26; --pop-deep: #BF3B14;
+    --silver: #DDD5CB; --blue: #1D4276; --pop: #FF3D8B; --pop-deep: #C2185B;
     --sc-canvas: var(--navy); --sc-surface: var(--navy-2);
     --sc-ink: #F3F1EE; --sc-ink-soft: #AEB7C6;
     --sc-accent: var(--pop); --sc-accent-ink: #0D1F37;
@@ -453,10 +453,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .g-light { --sc-canvas: var(--paper); --sc-surface: var(--paper-2); --sc-ink: #0D1F37; --sc-ink-soft: #4A5870; --sc-accent: var(--pop-deep); --sc-accent-ink: #FFFFFF; --sc-shadow-color: 214 30% 40%; background: var(--paper); color: var(--sc-ink); }
   .g-dark.alt { --sc-canvas: var(--navy-2); --sc-surface: #1C3458; background: var(--navy-2); }
   .g-light.alt { --sc-canvas: var(--paper-2); --sc-surface: #D8DEE7; background: var(--paper-2); }
-  .g-pop { --sc-canvas: var(--pop); --sc-surface: #FF7347; --sc-ink: #0D1F37; --sc-ink-soft: #3B2416; --sc-accent: #0D1F37; --sc-accent-ink: #FFFFFF; --sc-shadow-color: 20 60% 30%; background: var(--pop); color: var(--sc-ink); }
+  .g-pop { --sc-canvas: var(--pop); --sc-surface: #FF6BA6; --sc-ink: #0D1F37; --sc-ink-soft: #3B2416; --sc-accent: #0D1F37; --sc-accent-ink: #FFFFFF; --sc-shadow-color: 20 60% 30%; background: var(--pop); color: var(--sc-ink); }
   .g-pop .al { fill: #0D1F37; } .g-pop .lockup { color: #0D1F37; }
   :root[data-ground="pop"] .folio { color: #0D1F37; }
-  :root[data-ground="pop"] .folio::before { background: linear-gradient(#FF5A26 35%, rgba(255,90,38,0)); }
+  :root[data-ground="pop"] .folio::before { background: linear-gradient(#FF3D8B 35%, rgba(255,61,139,0)); }
   :root[data-ground="pop"] .folio__mark .al { fill: #0D1F37; }
   html, body { background: var(--navy); }
   body { font-family: var(--sc-font-text); color: var(--sc-ink); }
@@ -651,16 +651,16 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
   /* raised type */
   .pop__big { text-shadow: 0.0042em 0.0042em 0 #8D857B, 0.0084em 0.0084em 0 #8D857B, 0.0126em 0.0126em 0 #8D857B, 0.0168em 0.0168em 0 #8D857B, 0.0210em 0.0210em 0 #8D857B, 0.0252em 0.0252em 0 #8D857B, 0.0294em 0.0294em 0 #8D857B, 0.0336em 0.0336em 0 #8D857B, 0.0378em 0.0378em 0 #8D857B, 0.0420em 0.0420em 0 #8D857B, 0.0462em 0.0462em 0 #8D857B, 0.0504em 0.0504em 0 #8D857B, 0.0546em 0.0546em 0 #8D857B, 0.0588em 0.0588em 0 #8D857B, 0.07em 0.09em 0.12em rgba(3,10,22,0.45); padding: 0 0.1em 0.12em 0; }
-  .g-pop .pop__big { text-shadow: 0.0042em 0.0042em 0 #04101F, 0.0084em 0.0084em 0 #04101F, 0.0126em 0.0126em 0 #04101F, 0.0168em 0.0168em 0 #04101F, 0.0210em 0.0210em 0 #04101F, 0.0252em 0.0252em 0 #04101F, 0.0294em 0.0294em 0 #04101F, 0.0336em 0.0336em 0 #04101F, 0.0378em 0.0378em 0 #04101F, 0.0420em 0.0420em 0 #04101F, 0.0462em 0.0462em 0 #04101F, 0.0504em 0.0504em 0 #04101F, 0.0546em 0.0546em 0 #04101F, 0.0588em 0.0588em 0 #04101F, 0.07em 0.09em 0.12em rgba(60,15,0,0.35); }
-  .nums__big { text-shadow: 0.0042em 0.0042em 0 #FF5A26, 0.0084em 0.0084em 0 #FF5A26, 0.0126em 0.0126em 0 #FF5A26, 0.0168em 0.0168em 0 #FF5A26, 0.0210em 0.0210em 0 #FF5A26, 0.0252em 0.0252em 0 #FF5A26, 0.0294em 0.0294em 0 #FF5A26, 0.0336em 0.0336em 0 #FF5A26, 0.0378em 0.0378em 0 #FF5A26, 0.0420em 0.0420em 0 #FF5A26, 0.0462em 0.0462em 0 #FF5A26, 0.0504em 0.0504em 0 #FF5A26, 0.06em 0.08em 0.1em rgba(3,10,22,0.18); }
-  .case__num { text-shadow: 0.0042em 0.0042em 0 #7A220A, 0.0084em 0.0084em 0 #7A220A, 0.0126em 0.0126em 0 #7A220A, 0.0168em 0.0168em 0 #7A220A, 0.0210em 0.0210em 0 #7A220A, 0.0252em 0.0252em 0 #7A220A, 0.0294em 0.0294em 0 #7A220A, 0.0336em 0.0336em 0 #7A220A, 0.0378em 0.0378em 0 #7A220A, 0.0420em 0.0420em 0 #7A220A, 0.06em 0.08em 0.1em rgba(3,10,22,0.2); }
+  .g-pop .pop__big { text-shadow: 0.0042em 0.0042em 0 #04101F, 0.0084em 0.0084em 0 #04101F, 0.0126em 0.0126em 0 #04101F, 0.0168em 0.0168em 0 #04101F, 0.0210em 0.0210em 0 #04101F, 0.0252em 0.0252em 0 #04101F, 0.0294em 0.0294em 0 #04101F, 0.0336em 0.0336em 0 #04101F, 0.0378em 0.0378em 0 #04101F, 0.0420em 0.0420em 0 #04101F, 0.0462em 0.0462em 0 #04101F, 0.0504em 0.0504em 0 #04101F, 0.0546em 0.0546em 0 #04101F, 0.0588em 0.0588em 0 #04101F, 0.07em 0.09em 0.12em rgba(70,0,35,0.35); }
+  .nums__big { text-shadow: 0.0042em 0.0042em 0 #FF3D8B, 0.0084em 0.0084em 0 #FF3D8B, 0.0126em 0.0126em 0 #FF3D8B, 0.0168em 0.0168em 0 #FF3D8B, 0.0210em 0.0210em 0 #FF3D8B, 0.0252em 0.0252em 0 #FF3D8B, 0.0294em 0.0294em 0 #FF3D8B, 0.0336em 0.0336em 0 #FF3D8B, 0.0378em 0.0378em 0 #FF3D8B, 0.0420em 0.0420em 0 #FF3D8B, 0.0462em 0.0462em 0 #FF3D8B, 0.0504em 0.0504em 0 #FF3D8B, 0.06em 0.08em 0.1em rgba(3,10,22,0.18); }
+  .case__num { text-shadow: 0.0042em 0.0042em 0 #7A0E3F, 0.0084em 0.0084em 0 #7A0E3F, 0.0126em 0.0126em 0 #7A0E3F, 0.0168em 0.0168em 0 #7A0E3F, 0.0210em 0.0210em 0 #7A0E3F, 0.0252em 0.0252em 0 #7A0E3F, 0.0294em 0.0294em 0 #7A0E3F, 0.0336em 0.0336em 0 #7A0E3F, 0.0378em 0.0378em 0 #7A0E3F, 0.0420em 0.0420em 0 #7A0E3F, 0.06em 0.08em 0.1em rgba(3,10,22,0.2); }
 
   /* the opening leans toward the pointer */
   .pop { transform: perspective(1300px) rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -6deg)); transform-origin: 40% 50%; transition: transform 500ms var(--sc-ease-out); will-change: transform; }
 
   /* buttons you can press */
-  .btn { --side: #A12C0C; translate: 0 -3px; background-image: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0) 46%); box-shadow: 0 6px 0 var(--side), 0 16px 26px rgba(3,10,22,0.38); transition: translate 140ms var(--sc-ease-out), box-shadow 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out); border-radius: 6px; }
-  .g-light .btn { --side: #74210A; } .g-pop .btn { --side: #03101F; }
+  .btn { --side: #A8145A; translate: 0 -3px; background-image: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0) 46%); box-shadow: 0 6px 0 var(--side), 0 16px 26px rgba(3,10,22,0.38); transition: translate 140ms var(--sc-ease-out), box-shadow 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out); border-radius: 6px; }
+  .g-light .btn { --side: #7A0E3F; } .g-pop .btn { --side: #03101F; }
   .btn:active { translate: 0 3px; box-shadow: 0 0 0 var(--side), 0 4px 8px rgba(3,10,22,0.3); }
 
   /* services on a wheel: each row turns away as it leaves the centre */
@@ -2443,8 +2443,8 @@ ScrollCraft.mount(document.body);
   function shape(pts) { var s = new T.Shape(); pts.forEach(function (p, i) { var x = (p[0] - 196.5) / 100, y = (93 - p[1]) / 100; if (i) s.lineTo(x, y); else s.moveTo(x, y); }); s.closePath(); return s; }
   var shapes = [[[0,186],[10,186],[114,9],[109,0]], [[109,0],[121,0],[205,186],[180,186]], [[221,0],[244,0],[244,186],[221,186]], [[244,177],[393,177],[393,186],[244,186]]].map(shape);
   var geo = new T.ExtrudeGeometry(shapes, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.016, bevelSegments: 4, curveSegments: 4 }); geo.translate(0, 0, -0.1);
-  var EMBER = new T.Color(0xff3a10), SILVER = new T.Color(0xe9e1d6), GLOW = new T.Color(0xff2f08), DARK = new T.Color(0x000000);
-  var metal = new T.MeshStandardMaterial({ color: EMBER.clone(), metalness: 0.5, roughness: 0.4, envMapIntensity: 0.32, emissive: GLOW.clone(), emissiveIntensity: 0.5 });
+  var EMBER = new T.Color(0xff1f78), SILVER = new T.Color(0xe9e1d6), GLOW = new T.Color(0xe0105f), DARK = new T.Color(0x000000);
+  var metal = new T.MeshPhysicalMaterial({ color: EMBER.clone(), metalness: 0.15, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.55, emissive: GLOW.clone(), emissiveIntensity: 0.42 });
   var logo = new T.Mesh(geo, metal), rig = new T.Group(); rig.add(logo); scene.add(rig);
   var key = new T.DirectionalLight(0xffffff, 0.55); scene.add(key);
 
@@ -2492,7 +2492,7 @@ ScrollCraft.mount(document.body);
     rig.rotation.set(cur[3] + my * 0.25 + Math.sin(time * 0.7) * 0.03, cur[4] + mx * 0.45 + Math.sin(time * 0.5) * 0.09, cur[5]);
     key.position.set(mx * 14 + Math.sin(time * 0.6) * 2.5, 3 - my * 9, 6);
     dust.rotation.y = time * 0.02; dust.position.y = (scrollY / Math.max(1, document.documentElement.scrollHeight - H)) * 3;
-    var cr = document.getElementById('contact').getBoundingClientRect(); var onPop = cr.top < H * 0.62; metal.color.lerp(onPop ? SILVER : EMBER, 0.08); metal.emissive.lerp(onPop ? DARK : GLOW, 0.08); metal.metalness += ((onPop ? 1 : 0.5) - metal.metalness) * 0.08; metal.envMapIntensity += ((onPop ? 0.8 : 0.32) - metal.envMapIntensity) * 0.08;
+    var cr = document.getElementById('contact').getBoundingClientRect(); var onPop = cr.top < H * 0.62; metal.color.lerp(onPop ? SILVER : EMBER, 0.08); metal.emissive.lerp(onPop ? DARK : GLOW, 0.08); metal.metalness += ((onPop ? 1 : 0.15) - metal.metalness) * 0.08; metal.envMapIntensity += ((onPop ? 0.8 : 0.55) - metal.envMapIntensity) * 0.08;
     renderer.render(scene, cam);
   }
   addEventListener('resize', size);
@@ -2539,7 +2539,7 @@ ScrollCraft.mount(document.body);
   var scene = new T.Scene(), cam = new T.Camera(); scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
   var mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now(), running = true, dirty = true;
   /* how much gloss each section can carry: full where there is room, less behind dense text */
-  var K = { '': 1, about: 0.5, services: 0.36, process: 0.8, work: 0.45, numbers: 0.5, contact: 0.6 }, secs = [].slice.call(document.querySelectorAll('main > section')), k = 1;
+  var K = { '': 1, about: 0.5, services: 0.36, process: 0.8, work: 0.45, numbers: 0.5, contact: 0.95 }, secs = [].slice.call(document.querySelectorAll('main > section')), k = 1;
   function kNow() { var mid = innerHeight / 2; for (var i = 0; i < secs.length; i++) { var b = secs[i].getBoundingClientRect(); if (b.top <= mid && b.bottom > mid) return K[secs[i].id] != null ? K[secs[i].id] : 1; } return 1; }
   function size() { var k = innerWidth < 860 ? 0.6 : 0.5; r.setPixelRatio(1); r.setSize(Math.round(innerWidth * k), Math.round(innerHeight * k), false); uni.uRes.value.set(Math.round(innerWidth * k), Math.round(innerHeight * k)); dirty = true; }
   function frame(now) {
