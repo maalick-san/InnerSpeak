@@ -2383,9 +2383,9 @@ ScrollCraft.mount(document.body);
   function draw(now) {
     if (!running) return;
     requestAnimationFrame(draw);
-    var time = reduce ? 0 : (now - t0) / 1000, sy = scrollY;
+    var still = reduce || innerWidth < 860, time = still ? 0 : (now - t0) / 1000, sy = scrollY;
     swell += (endP() - swell) * (reduce ? 1 : 0.08); px += (tx - px) * 0.06;
-    if (reduce && sy === lastY && Math.abs(swell - lastS) < 0.001) return;
+    if (still && sy === lastY && Math.abs(swell - lastS) < 0.001) return;
     lastY = sy; lastS = swell;
     ctx.clearRect(0, 0, W, H);
     var narrow = W < 700, N = Math.round((narrow ? 9 : 13) + swell * 9);
@@ -2527,7 +2527,7 @@ ScrollCraft.mount(document.body);
   var dust = new T.Points(dg, new T.PointsMaterial({ color: 0xc9d6ea, size: 0.03, transparent: true, opacity: 0.55, depthWrite: false })); scene.add(dust);
 
   var W = 0, H = 0, vw = 1, vh = 1, narrow = false;
-  function size() { W = innerWidth; H = innerHeight; narrow = W < 860; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); vh = 2 * 10 * Math.tan(15 * Math.PI / 180); vw = vh * cam.aspect; }
+  function size() { W = innerWidth; H = innerHeight; narrow = W < 860; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 1.5 : 2)); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); vh = 2 * 10 * Math.tan(15 * Math.PI / 180); vw = vh * cam.aspect; }
 
   /* one pose per section: [x, y] as fractions of the view from its centre, scale, then rotation */
   var TAU = Math.PI * 2, mark = document.querySelector('.mark');
@@ -2546,7 +2546,7 @@ ScrollCraft.mount(document.body);
       return [(r.left + r.width * (hero ? 0.78 : 0.8)) / W - 0.5, 0.5 - (r.top + r.height * (hero ? 0.6 : 0.56)) / H, (r.width * (hero ? 0.46 : 0.5) / W) * vw / 3.93, 0.14, hero ? -0.46 : -0.36, -0.05]; }
     var p = P[sec.id]; return p ? (narrow ? p.m : p.d) : null;
   }
-  var cur = null, mx = 0, my = 0, tmx = 0, tmy = 0, t0 = performance.now(), running = true;
+  var cur = null, mx = 0, my = 0, tmx = 0, tmy = 0, t0 = performance.now(), running = true, shown = true;
   function target() {
     var mid = H / 2, a = null, b = null, ca = 0, cb = 0;
     for (var i = 0; i < secs.length; i++) { var r = secs[i].getBoundingClientRect(), c = r.top + r.height / 2, p = poseOf(secs[i]); if (!p) continue; if (c <= mid) { a = p; ca = c; } else { b = p; cb = c; break; } }
@@ -2561,6 +2561,7 @@ ScrollCraft.mount(document.body);
     mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
     rig.position.set(cur[0] * vw, cur[1] * vh + Math.sin(time * 0.9) * 0.05, 0);
     rig.scale.setScalar(Math.max(cur[2], 0.0001)); rig.visible = cur[2] > 0.01;
+    if (!rig.visible) { if (shown) { renderer.clear(); shown = false; } return; } shown = true;
     rig.rotation.set(cur[3] + my * 0.25 + Math.sin(time * 0.7) * 0.03, cur[4] + mx * 0.45 + Math.sin(time * 0.5) * 0.09, cur[5]);
     key.position.set(mx * 14 + Math.sin(time * 0.6) * 2.5, 3 - my * 9, 6);
     dust.rotation.y = time * 0.02; dust.position.y = (scrollY / Math.max(1, document.documentElement.scrollHeight - H)) * 3;
@@ -2570,6 +2571,7 @@ ScrollCraft.mount(document.body);
   addEventListener('resize', size);
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; root.style.setProperty('--mx', tmx.toFixed(3)); root.style.setProperty('--my', tmy.toFixed(3)); } }, { passive: true });
   document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); running = false; root.classList.remove('gl'); });
   size(); root.classList.add('gl'); requestAnimationFrame(frame);
 })();
 
@@ -2581,6 +2583,7 @@ ScrollCraft.mount(document.body);
 (function () {
   var root = document.documentElement, cv = document.getElementById('liquid');
   if (!window.THREE) return;
+  if (matchMedia('(pointer: coarse)').matches || innerWidth < 860) return;
   var T = THREE, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, r;
   try { r = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return; }
   var uni = { uRes: { value: new T.Vector2(1, 1) }, uT: { value: 0 }, uS: { value: 0 }, uM: { value: new T.Vector2(0, 0) }, uK: { value: 1 } };
@@ -2624,6 +2627,7 @@ ScrollCraft.mount(document.body);
   addEventListener('resize', size); addEventListener('scroll', function () { dirty = true; }, { passive: true });
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tx = e.clientX / innerWidth - 0.5; ty = 0.5 - e.clientY / innerHeight; } }, { passive: true });
   document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); running = false; root.classList.remove('wet'); });
   size(); root.classList.add('wet'); requestAnimationFrame(frame);
 })();
 
