@@ -72,6 +72,16 @@ Gradientool prompts, as typed in the video:
 - "Use the brand tool skill to build a gradient art generator from my Gradientool mood board in Designer HQ: gradient bars with grain and soft shadows, in linear, radial and orbit layouts. Add a randomise button, sliders for everything, and PNG and MP4 export."
 - "We want the bands to run diagonally too. Let them go up, across or on the diagonal."
 
+## Third batch: one reel
+
+Watched frame by frame on 4 December 2026.
+
+| Link | Content | Outcome |
+|---|---|---|
+| Dfg2T-WNP1z (uijonah) | A red agency site, "SLICK": the cursor paints the page and a glass 3D mouse travels down it as you scroll. No voice, no tool named; the guide is sent only to people who comment "BUILD". | Identified from the on-screen copy: it is the paid kit "Slick" (LM-53) sold at lumette.ai/kits/slick, credited to Designed by Parallel, LLC, built with Vite, React, three.js and Lenis. $49 for the kit, $89 a year or $249 once for every kit (their prices). Not bought: needs the owner's yes. Two other kits, Stamen and Shoyu, are free with an account. The creator's guide could not be recovered. |
+| scroll-craft (nateherkai/scroll-craft, MIT, v0.3.1) | Free skill for scroll-driven sites, found while tracing the reel. Not what the reel shows. | Installed in `.claude/skills/scroll-craft`, with `skill-zips/scroll-craft.zip`. Scanned: its only outside calls go to kie.ai for image and video generation, which is paid, needs `KIE_AI_API_KEY` and is optional. It changes no Claude settings. Its setup check passes here; no site has been built with it yet. |
+| jiro.build | Paid prompt library the same creator shows in another video (their price: $139 lifetime on sale) | Not installed. |
+
 ## Skill test results
 
 Each skill was used on a real build for a made-up brand (Kestrel) and checked in a browser. Builds and screenshots are in `skills-test/`.
