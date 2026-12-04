@@ -31,7 +31,13 @@ for pkg in git node python@3.12 uv ffmpeg cairo pango pkg-config; do
   step "brew $pkg" bash -c "brew list $pkg >/dev/null 2>&1 || brew install $pkg"
 done
 step "Blender (3D app, free)" bash -c "[ -d /Applications/Blender.app ] || brew install --cask blender"
-echo "Craft Anything (free desktop app, not installed by this script): download the signed macOS .dmg from https://github.com/storytold/craft-anything/releases/latest"
+echo "Craft Anything (free, github.com/storytold/craft-anything)"
+CA_VER=0.6.1
+if [ -x "$HOME/.local/bin/craft-anything-cli" ]; then skip "craft-anything-cli" "already installed"; else
+  step "craft-anything-cli $CA_VER" bash -c "cd \"\$(mktemp -d)\" && curl -fLO https://github.com/storytold/craft-anything/releases/download/v$CA_VER/craft-anything-cli-$CA_VER-macos-universal.zip && ditto -x -k craft-anything-cli-$CA_VER-macos-universal.zip . && mkdir -p \"$HOME/.local/bin\" && mv craft-anything-cli-$CA_VER-macos-universal/craft-anything-cli \"$HOME/.local/bin/\""
+fi
+echo "  The desktop app is a separate download: https://github.com/storytold/craft-anything/releases/latest (file ending macos-universal.dmg)"
+echo "  Other free apps from the same team (Craft App Suite): PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, TextureCraft, MaterialCraft: https://getartcraft.com"
 PY="$(brew --prefix python@3.12)/bin/python3.12"
 
 echo "Claude Code servers"
@@ -42,6 +48,7 @@ mcp() {
 }
 if command -v claude >/dev/null; then
   mcp memory -- npx -y @modelcontextprotocol/server-memory
+  [ -x "$HOME/.local/bin/craft-anything-cli" ] && mcp craft-anything -- "$HOME/.local/bin/craft-anything-cli" mcp
   mcp fetch -- uvx mcp-server-fetch
   mcp sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking
   mcp time -- uvx mcp-server-time
