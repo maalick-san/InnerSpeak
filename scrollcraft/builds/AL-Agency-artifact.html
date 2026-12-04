@@ -642,6 +642,54 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
 
 
+
+  /* ===== v16: island menu, Instagram and WhatsApp ===== */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ico { width: 1.35rem; height: 1.35rem; display: block; flex: none; }
+  .btn .ico { width: 1.15rem; height: 1.15rem; }
+  :root.is-down .folio { transform: none; }
+  .folio__icons { display: inline-flex; gap: 0.15rem; margin-right: -0.6rem; }
+  .folio__icons a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: color 160ms var(--sc-ease-out), translate 200ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out); }
+  .folio__icons a:active { translate: 0 1px; }
+  @media (hover: hover) and (pointer: fine) { .folio__icons a:hover { color: var(--pop); translate: 0 -2px; } :root[data-ground="pop"] .folio__icons a:hover { color: #fff; } }
+
+  .island-wrap { position: fixed; z-index: 50; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 0.95rem); width: min(calc(100vw - 1.5rem), 23rem); translate: -50% 0; filter: drop-shadow(0 16px 26px rgba(2,8,18,0.5)); pointer-events: none; }
+  .island { --pw: 12rem; --ph: 2.65rem; pointer-events: auto; color: #F3F1EE; border-radius: 1.7rem;
+    background: linear-gradient(118deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0) 26%), linear-gradient(170deg, #1A3155 0%, #070F1D 62%, #03070F 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), inset 0 0 0 1px rgba(255,255,255,0.2);
+    clip-path: inset(0 calc((100% - var(--pw)) / 2) calc(100% - var(--ph)) calc((100% - var(--pw)) / 2) round 1.33rem);
+    transition: clip-path 560ms var(--sc-ease-drawer); will-change: clip-path; }
+  :root.menu-open .island { clip-path: inset(0 0 0 0 round 1.7rem); }
+  :root.menu-open .island-wrap { animation: islandpop 620ms var(--sc-ease-out); }
+  @keyframes islandpop { 0% { scale: 1; } 38% { scale: 1.035; } 100% { scale: 1; } }
+  .island__pill { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: var(--pw); height: var(--ph); margin: 0 auto; padding: 0 0.95rem 0 0.9rem; background: none; border: 0; color: inherit; cursor: pointer; font: 500 0.66rem/1 var(--sc-font-text); letter-spacing: 0.3em; text-transform: uppercase; border-radius: 1.33rem; }
+  .island__pill:focus-visible { outline: 2px solid var(--pop); outline-offset: -4px; }
+  .island__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pop); box-shadow: 0 0 0 0 rgba(255,90,38,0.6); animation: beat 2.6s ease-out infinite; flex: none; }
+  @keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(255,90,38,0.55); } 70%, 100% { box-shadow: 0 0 0 0.5rem rgba(255,90,38,0); } }
+  .island__where { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: -0.3em; }
+  .island__burger { position: relative; width: 1.05rem; height: 0.6rem; flex: none; }
+  .island__burger i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 380ms var(--sc-ease-out); }
+  .island__burger i:first-child { top: 0; } .island__burger i:last-child { bottom: 0; }
+  :root.menu-open .island__burger i:first-child { transform: translateY(0.26rem) rotate(45deg); }
+  :root.menu-open .island__burger i:last-child { transform: translateY(-0.26rem) rotate(-45deg); }
+  .island__menu { padding: 0.5rem 1.5rem 1.4rem; }
+  .island__menu ul { list-style: none; margin: 0; padding: 0; }
+  .island__menu li, .island__foot { opacity: 0; transform: translateY(-10px); transition: opacity 160ms var(--sc-ease-out), transform 160ms var(--sc-ease-out); }
+  :root.menu-open .island__menu li, :root.menu-open .island__foot { opacity: 1; transform: none; transition: opacity 420ms var(--sc-ease-out) calc(220ms + var(--i) * 45ms), transform 520ms var(--sc-ease-out) calc(220ms + var(--i) * 45ms); }
+  .island__menu li a { display: flex; align-items: center; justify-content: space-between; min-height: 3.15rem; text-decoration: none; font: 300 1.65rem/1 var(--sc-font-display); letter-spacing: -0.03em; border-bottom: 1px solid rgba(255,255,255,0.09); transition: color 200ms var(--sc-ease-out), padding-left 0ms; }
+  .island__menu li a span { transition: transform 280ms var(--sc-ease-out); }
+  .island__menu li a .arr { opacity: 0; transform: translateX(-8px); transition: opacity 200ms var(--sc-ease-out), transform 280ms var(--sc-ease-out); color: var(--pop); }
+  .island__menu a:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .island__menu li a:hover { color: var(--pop); } .island__menu li a:hover span { transform: translateX(8px); } .island__menu li a:hover .arr { opacity: 1; transform: none; } }
+  .island__menu li a:focus-visible span { transform: translateX(8px); } .island__menu li a:focus-visible .arr { opacity: 1; transform: none; }
+  .island__foot { display: flex; gap: 0.6rem; margin-top: 1.1rem; }
+  .island__foot a { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.9rem; border-radius: 0.8rem; text-decoration: none; font: 600 0.68rem/1 var(--sc-font-text); letter-spacing: 0.16em; text-transform: uppercase; background: rgba(255,255,255,0.07); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out); }
+  .island__foot a:first-child { background: var(--pop); color: #0D1F37; }
+  .island__foot .ico { width: 1.1rem; height: 1.1rem; }
+  @media (hover: hover) and (pointer: fine) { .island__foot a:hover { background: rgba(255,255,255,0.16); } .island__foot a:first-child:hover { background: #FF7A50; } }
+  @media (max-width: 700px) { .island { --pw: 9.4rem; } .folio__icons a { width: 40px; } .folio__icons { margin-right: -0.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .island, .island__burger i, .island__menu li, .island__foot, :root.menu-open .island__menu li, :root.menu-open .island__foot { transition: none; } :root.menu-open .island-wrap, .island__dot { animation: none; } }
+
   /* ===== v14: gloss and depth ===== */
   main { overflow-x: clip; }
   #liquid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1200ms var(--sc-ease-out); }
@@ -650,10 +698,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   :root:not(.wet) .g-dark { background-image: linear-gradient(118deg, rgba(120,170,255,0.10) 0%, rgba(120,170,255,0) 30%, rgba(120,170,255,0.06) 62%, rgba(120,170,255,0) 80%); background-attachment: fixed; }
 
   /* raised type */
-  .pop__big { text-shadow: 0.0042em 0.0042em 0 #8D857B, 0.0084em 0.0084em 0 #8D857B, 0.0126em 0.0126em 0 #8D857B, 0.0168em 0.0168em 0 #8D857B, 0.0210em 0.0210em 0 #8D857B, 0.0252em 0.0252em 0 #8D857B, 0.0294em 0.0294em 0 #8D857B, 0.0336em 0.0336em 0 #8D857B, 0.0378em 0.0378em 0 #8D857B, 0.0420em 0.0420em 0 #8D857B, 0.0462em 0.0462em 0 #8D857B, 0.0504em 0.0504em 0 #8D857B, 0.0546em 0.0546em 0 #8D857B, 0.0588em 0.0588em 0 #8D857B, 0.07em 0.09em 0.12em rgba(3,10,22,0.45); padding: 0 0.1em 0.12em 0; }
-  .g-pop .pop__big { text-shadow: 0.0042em 0.0042em 0 #04101F, 0.0084em 0.0084em 0 #04101F, 0.0126em 0.0126em 0 #04101F, 0.0168em 0.0168em 0 #04101F, 0.0210em 0.0210em 0 #04101F, 0.0252em 0.0252em 0 #04101F, 0.0294em 0.0294em 0 #04101F, 0.0336em 0.0336em 0 #04101F, 0.0378em 0.0378em 0 #04101F, 0.0420em 0.0420em 0 #04101F, 0.0462em 0.0462em 0 #04101F, 0.0504em 0.0504em 0 #04101F, 0.0546em 0.0546em 0 #04101F, 0.0588em 0.0588em 0 #04101F, 0.07em 0.09em 0.12em rgba(60,15,0,0.35); }
-  .nums__big { text-shadow: 0.0042em 0.0042em 0 #FF5A26, 0.0084em 0.0084em 0 #FF5A26, 0.0126em 0.0126em 0 #FF5A26, 0.0168em 0.0168em 0 #FF5A26, 0.0210em 0.0210em 0 #FF5A26, 0.0252em 0.0252em 0 #FF5A26, 0.0294em 0.0294em 0 #FF5A26, 0.0336em 0.0336em 0 #FF5A26, 0.0378em 0.0378em 0 #FF5A26, 0.0420em 0.0420em 0 #FF5A26, 0.0462em 0.0462em 0 #FF5A26, 0.0504em 0.0504em 0 #FF5A26, 0.06em 0.08em 0.1em rgba(3,10,22,0.18); }
-  .case__num { text-shadow: 0.0042em 0.0042em 0 #7A220A, 0.0084em 0.0084em 0 #7A220A, 0.0126em 0.0126em 0 #7A220A, 0.0168em 0.0168em 0 #7A220A, 0.0210em 0.0210em 0 #7A220A, 0.0252em 0.0252em 0 #7A220A, 0.0294em 0.0294em 0 #7A220A, 0.0336em 0.0336em 0 #7A220A, 0.0378em 0.0378em 0 #7A220A, 0.0420em 0.0420em 0 #7A220A, 0.06em 0.08em 0.1em rgba(3,10,22,0.2); }
+  .pop__big { text-shadow: 0.0034em 0.0034em 0 #8D857B, 0.0068em 0.0068em 0 #8D857B, 0.0102em 0.0102em 0 #8D857B, 0.0136em 0.0136em 0 #8D857B, 0.0170em 0.0170em 0 #8D857B, 0.035em 0.05em 0.08em rgba(3,10,22,0.4); padding: 0 0.1em 0.12em 0; }
+  .g-pop .pop__big { text-shadow: 0.0034em 0.0034em 0 #04101F, 0.0068em 0.0068em 0 #04101F, 0.0102em 0.0102em 0 #04101F, 0.0136em 0.0136em 0 #04101F, 0.0170em 0.0170em 0 #04101F, 0.035em 0.05em 0.08em rgba(60,15,0,0.3); }
+  .nums__big { text-shadow: 0.0034em 0.0034em 0 #FF5A26, 0.0068em 0.0068em 0 #FF5A26, 0.0102em 0.0102em 0 #FF5A26, 0.0136em 0.0136em 0 #FF5A26, 0.03em 0.045em 0.07em rgba(3,10,22,0.16); }
+  .case__num { text-shadow: 0.0034em 0.0034em 0 #7A220A, 0.0068em 0.0068em 0 #7A220A, 0.0102em 0.0102em 0 #7A220A, 0.0136em 0.0136em 0 #7A220A, 0.03em 0.045em 0.07em rgba(3,10,22,0.18); }
 
   /* the opening leans toward the pointer */
   .pop { transform: perspective(1300px) rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -6deg)); transform-origin: 40% 50%; transition: transform 500ms var(--sc-ease-out); will-change: transform; }
@@ -703,13 +751,13 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   h2.pop .pop__big .l { animation: none; transition: transform 1100ms var(--sc-ease-out) calc(var(--i) * 90ms + 100ms); }
   h2.pop.is-in .pop__big .l { transform: none; }
   @keyframes lrise { to { transform: none; } }
-  .g-pop .pop__big { color: #0D1F37; font-size: min(17vw, 30vh); }
+  .g-pop .pop__big { color: #0D1F37; font-size: min(12.4vw, 28vh); }
   .title__grid { grid-template-columns: minmax(0, 1fr); }
   .title__copy { gap: clamp(0.9rem, 2vh, 1.5rem); }
   .mark { justify-self: start; width: min(100%, 17rem); }
   :root.gl .mark { display: none; }
   #gl { z-index: 3; }
-  @media (max-width: 860px) { .pop__big { font-size: min(31vw, 30vh); } .g-pop .pop__big { font-size: min(31vw, 26vh); } }
+  @media (max-width: 860px) { .pop__big { font-size: min(28vw, 30vh); } .g-pop .pop__big { font-size: min(28vw, 26vh); } }
   @media (prefers-reduced-motion: reduce) { .pop__big .l { animation: none; transition: none; transform: none; } }
 
   /* ===== v11: large-type services, lit one at a time ===== */
@@ -834,9 +882,36 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
 <header class="folio">
   <a class="folio__mark" href="#top" aria-label="AL Marketing Agency, back to top"><svg class="al" viewBox="0 0 393 186" aria-hidden="true"><use href="#al"/></svg><span>MARKETING AGENCY</span></a>
-  <span class="folio__where" id="where" aria-hidden="true"></span>
-  <a class="folio__call" href="#contact">Book a call</a>
+  <span class="folio__icons">
+    <a href="https://www.instagram.com/alagencyy/" target="_blank" rel="noopener" aria-label="AL Marketing Agency on Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.3"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://wa.me/962793312210" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+  </span>
 </header>
+
+<div class="island-wrap">
+  <div class="island" id="island">
+    <button class="island__pill" id="trigger" type="button" aria-expanded="false" aria-controls="menu">
+      <i class="island__dot" aria-hidden="true"></i>
+      <span class="island__where" id="where" aria-hidden="true">Menu</span>
+      <span class="island__burger" aria-hidden="true"><i></i><i></i></span>
+      <span class="sr" data-label>Menu</span>
+    </button>
+    <nav class="island__menu" id="menu" aria-label="Main" inert>
+      <ul>
+        <li style="--i:0"><a href="#about"><span>About</span><i class="arr" aria-hidden="true"></i></a></li>
+        <li style="--i:1"><a href="#services"><span>Services</span><i class="arr" aria-hidden="true"></i></a></li>
+        <li style="--i:2"><a href="#process"><span>Process</span><i class="arr" aria-hidden="true"></i></a></li>
+        <li style="--i:3"><a href="#work"><span>Work</span><i class="arr" aria-hidden="true"></i></a></li>
+        <li style="--i:4"><a href="#numbers"><span>Numbers</span><i class="arr" aria-hidden="true"></i></a></li>
+        <li style="--i:5"><a href="#contact"><span>Contact</span><i class="arr" aria-hidden="true"></i></a></li>
+      </ul>
+      <div class="island__foot" style="--i:6">
+        <a href="https://wa.me/962793312210" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+        <a href="https://www.instagram.com/alagencyy/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.3"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      </div>
+    </nav>
+  </div>
+</div>
 
 <main id="top">
 
@@ -844,9 +919,9 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   <section class="title g-dark" data-sc-act="flow" data-ground="dark" data-chapter="">
     <div class="wrap z title__grid">
       <div class="title__copy">
-        <h1 class="pop" aria-label="We make people talk about you."><span class="pop__a enter" style="--d:150ms" aria-hidden="true">We make people</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">t</span><span class="l" style="--i:1">a</span><span class="l" style="--i:2">l</span><span class="l" style="--i:3">k</span></span><span class="pop__b enter" style="--d:620ms" aria-hidden="true">about you.</span></h1>
+        <h1 class="pop" aria-label="Your brand, loud and clear."><span class="pop__a enter" style="--d:150ms" aria-hidden="true">Your brand,</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">l</span><span class="l" style="--i:1">o</span><span class="l" style="--i:2">u</span><span class="l" style="--i:3">d</span></span><span class="pop__b enter" style="--d:620ms" aria-hidden="true">and clear.</span></h1>
         <p class="body enter" style="--d:520ms">Strategy, content, production and talent for your brand.</p>
-        <div class="title__acts enter" style="--d:680ms"><a class="btn" href="#contact" data-sc-magnet="0.22">Book a call<span class="arr" aria-hidden="true"></span></a><a class="link" href="#work">See the work</a></div>
+        <div class="title__acts enter" style="--d:680ms"><a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener" data-sc-magnet="0.22"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat on WhatsApp</a><a class="link" href="#work">See the work</a></div>
       </div>
       <div class="mark" aria-hidden="true" data-sc-parallax="-0.8"><span class="bob"><span class="plaque"><svg class="al" viewBox="0 0 393 186"><use href="#al"/></svg><span class="lockup">Marketing Agency</span></span></span></div>
     </div>
@@ -897,7 +972,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
         <article class="step"><h3>Create</h3><p class="body">Shoots, design and copy, made in-house.</p></article>
         <article class="step"><h3>Launch</h3><p class="body">Posts, ads and talent live on schedule.</p></article>
         <article class="step"><h3>Report</h3><p class="body">What worked, and what comes next.</p></article>
-        <div class="rail__end"><p class="serif h-md">It starts with one call.</p><a class="btn" href="#contact" data-sc-magnet="0.22">Book a call<span class="arr" aria-hidden="true"></span></a></div>
+        <div class="rail__end"><p class="serif h-md">It starts with one call.</p><a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener" data-sc-magnet="0.22"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat on WhatsApp</a></div>
       </div>
     </div>
   </section>
@@ -962,8 +1037,8 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
     <div class="wrap z colophon__grid">
       <div class="colophon__left" data-sc-in data-sc-stagger="70">
         <span class="sign" role="img" aria-label="AL Marketing Agency"><svg class="al" viewBox="0 0 393 186" aria-hidden="true"><use href="#al"/></svg><span class="lockup" aria-hidden="true">Marketing Agency</span></span>
-        <h2 class="pop" data-m aria-label="Let's make people talk about you."><span class="pop__a" aria-hidden="true">Let's make people</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">t</span><span class="l" style="--i:1">a</span><span class="l" style="--i:2">l</span><span class="l" style="--i:3">k</span></span><span class="pop__b" aria-hidden="true">about you.</span></h2>
-        <a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener" data-sc-magnet="0.22">Book a call<span class="arr" aria-hidden="true"></span></a>
+        <h2 class="pop" data-m aria-label="Let's make it loud and clear."><span class="pop__a" aria-hidden="true">Let's make it</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">l</span><span class="l" style="--i:1">o</span><span class="l" style="--i:2">u</span><span class="l" style="--i:3">d</span></span><span class="pop__b" aria-hidden="true">and clear.</span></h2>
+        <a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener" data-sc-magnet="0.22"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat on WhatsApp</a>
       </div>
       <dl class="contacts" data-sc-in>
         <div><dt class="caps">WhatsApp</dt><dd><a href="https://wa.me/962793312210" target="_blank" rel="noopener">wa.me/962793312210</a></dd></div>
@@ -2287,7 +2362,7 @@ ScrollCraft.mount(document.body);
         var g = secs[i].getAttribute('data-ground');
         if (root.getAttribute('data-ground') !== g) root.setAttribute('data-ground', g);
         var c = secs[i].getAttribute('data-chapter') || '';
-        if (where.textContent !== c) where.textContent = c;
+        if (where.textContent !== (c || 'Menu')) where.textContent = c || 'Menu';
         if (root.getAttribute('data-chapter-now') !== c) root.setAttribute('data-chapter-now', c);
         break;
       }
@@ -2385,7 +2460,7 @@ ScrollCraft.mount(document.body);
   srows.forEach(function (r) { r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hoverRow = r; focusRow(); } }); r.addEventListener('pointerleave', function () { hoverRow = null; focusRow(); }); });
   function onScroll() {
     var y = scrollY, d = y - lastY; lastY = y; vel = Math.max(-80, Math.min(80, d));
-    if (!reduce) { if (d > 6 && y > 300) root.classList.add('is-down'); else if (d < -6 || y < 300) root.classList.remove('is-down'); }
+
     focusRow(); depth();
     for (var i = 0; i < steps.length; i++) { var r = steps[i].getBoundingClientRect(); steps[i].classList.toggle('on', reduce || (r.left < innerWidth * 0.68 && r.top < innerHeight && r.bottom > 0)); }
   }
@@ -2553,6 +2628,30 @@ ScrollCraft.mount(document.body);
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tx = e.clientX / innerWidth - 0.5; ty = 0.5 - e.clientY / innerHeight; } }, { passive: true });
   document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
   size(); root.classList.add('wet'); requestAnimationFrame(frame);
+})();
+
+/* ===== island menu ===== */
+(function () {
+  var root = document.documentElement, trig = document.getElementById('trigger'), menu = document.getElementById('menu'), main = document.querySelector('main');
+  var label = trig.querySelector('[data-label]'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, open = false, openY = 0;
+  function set(o, focusBack) {
+    if (o === open) return; open = o; openY = scrollY;
+    root.classList.toggle('menu-open', o); trig.setAttribute('aria-expanded', String(o)); label.textContent = o ? 'Close' : 'Menu';
+    menu.inert = !o; main.inert = o;
+    if (o) setTimeout(function () { if (open) { var a = menu.querySelector('a'); if (a) a.focus({ preventScroll: true }); } }, reduce ? 0 : 460);
+    else if (focusBack !== false) trig.focus({ preventScroll: true });
+  }
+  trig.addEventListener('click', function () { set(!open); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) set(false); });
+  document.addEventListener('pointerdown', function (e) { if (open && !(e.target.closest && e.target.closest('#island'))) set(false, false); });
+  addEventListener('scroll', function () { if (open && Math.abs(scrollY - openY) > 70) set(false, false); }, { passive: true });
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
+    e.preventDefault(); set(false, false);
+    var y = 0; for (var n = target; n && n !== document.body; n = n.offsetParent) y += n.offsetTop;
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href'));
+  });
 })();
 </script>
 
