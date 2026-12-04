@@ -441,7 +441,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   /* Identity rebuilt from the new AL Marketing Agency logo: deep navy, brushed silver, geometric capitals. */
   :root {
     --navy: #0D1F37; --navy-2: #152A47; --navy-3: #081628; --paper: #F1F3F6; --paper-2: #E4E8EE;
-    --silver: #DDD5CB; --blue: #1D4276; --pop: #FF7A2F; --pop-deep: #C2470F;
+    --silver: #DDD5CB; --blue: #1D4276; --pop: #FF5A26; --pop-deep: #BF3B14;
     --sc-canvas: var(--navy); --sc-surface: var(--navy-2);
     --sc-ink: #F3F1EE; --sc-ink-soft: #AEB7C6;
     --sc-accent: var(--pop); --sc-accent-ink: #0D1F37;
@@ -453,10 +453,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .g-light { --sc-canvas: var(--paper); --sc-surface: var(--paper-2); --sc-ink: #0D1F37; --sc-ink-soft: #4A5870; --sc-accent: var(--pop-deep); --sc-accent-ink: #FFFFFF; --sc-shadow-color: 214 30% 40%; background: var(--paper); color: var(--sc-ink); }
   .g-dark.alt { --sc-canvas: var(--navy-2); --sc-surface: #1C3458; background: var(--navy-2); }
   .g-light.alt { --sc-canvas: var(--paper-2); --sc-surface: #D8DEE7; background: var(--paper-2); }
-  .g-pop { --sc-canvas: var(--pop); --sc-surface: #FF8E4D; --sc-ink: #0D1F37; --sc-ink-soft: #3B2416; --sc-accent: #0D1F37; --sc-accent-ink: #FFFFFF; --sc-shadow-color: 20 60% 30%; background: var(--pop); color: var(--sc-ink); }
+  .g-pop { --sc-canvas: var(--pop); --sc-surface: #FF7347; --sc-ink: #0D1F37; --sc-ink-soft: #3B2416; --sc-accent: #0D1F37; --sc-accent-ink: #FFFFFF; --sc-shadow-color: 20 60% 30%; background: var(--pop); color: var(--sc-ink); }
   .g-pop .al { fill: #0D1F37; } .g-pop .lockup { color: #0D1F37; }
   :root[data-ground="pop"] .folio { color: #0D1F37; }
-  :root[data-ground="pop"] .folio::before { background: linear-gradient(#FF7A2F 35%, rgba(255,122,47,0)); }
+  :root[data-ground="pop"] .folio::before { background: linear-gradient(#FF5A26 35%, rgba(255,90,38,0)); }
   :root[data-ground="pop"] .folio__mark .al { fill: #0D1F37; }
   html, body { background: var(--navy); }
   body { font-family: var(--sc-font-text); color: var(--sc-ink); }
@@ -641,6 +641,60 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
 
 
+
+  /* ===== v14: gloss and depth ===== */
+  main { overflow-x: clip; }
+  #liquid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1200ms var(--sc-ease-out); }
+  :root.wet #liquid { opacity: 1; }
+  /* without WebGL the navy still carries a fixed sheen */
+  :root:not(.wet) .g-dark { background-image: linear-gradient(118deg, rgba(120,170,255,0.10) 0%, rgba(120,170,255,0) 30%, rgba(120,170,255,0.06) 62%, rgba(120,170,255,0) 80%); background-attachment: fixed; }
+
+  /* raised type */
+  .pop__big { text-shadow: 0.0042em 0.0042em 0 #8D857B, 0.0084em 0.0084em 0 #8D857B, 0.0126em 0.0126em 0 #8D857B, 0.0168em 0.0168em 0 #8D857B, 0.0210em 0.0210em 0 #8D857B, 0.0252em 0.0252em 0 #8D857B, 0.0294em 0.0294em 0 #8D857B, 0.0336em 0.0336em 0 #8D857B, 0.0378em 0.0378em 0 #8D857B, 0.0420em 0.0420em 0 #8D857B, 0.0462em 0.0462em 0 #8D857B, 0.0504em 0.0504em 0 #8D857B, 0.0546em 0.0546em 0 #8D857B, 0.0588em 0.0588em 0 #8D857B, 0.07em 0.09em 0.12em rgba(3,10,22,0.45); padding: 0 0.1em 0.12em 0; }
+  .g-pop .pop__big { text-shadow: 0.0042em 0.0042em 0 #04101F, 0.0084em 0.0084em 0 #04101F, 0.0126em 0.0126em 0 #04101F, 0.0168em 0.0168em 0 #04101F, 0.0210em 0.0210em 0 #04101F, 0.0252em 0.0252em 0 #04101F, 0.0294em 0.0294em 0 #04101F, 0.0336em 0.0336em 0 #04101F, 0.0378em 0.0378em 0 #04101F, 0.0420em 0.0420em 0 #04101F, 0.0462em 0.0462em 0 #04101F, 0.0504em 0.0504em 0 #04101F, 0.0546em 0.0546em 0 #04101F, 0.0588em 0.0588em 0 #04101F, 0.07em 0.09em 0.12em rgba(60,15,0,0.35); }
+  .nums__big { text-shadow: 0.0042em 0.0042em 0 #FF5A26, 0.0084em 0.0084em 0 #FF5A26, 0.0126em 0.0126em 0 #FF5A26, 0.0168em 0.0168em 0 #FF5A26, 0.0210em 0.0210em 0 #FF5A26, 0.0252em 0.0252em 0 #FF5A26, 0.0294em 0.0294em 0 #FF5A26, 0.0336em 0.0336em 0 #FF5A26, 0.0378em 0.0378em 0 #FF5A26, 0.0420em 0.0420em 0 #FF5A26, 0.0462em 0.0462em 0 #FF5A26, 0.0504em 0.0504em 0 #FF5A26, 0.06em 0.08em 0.1em rgba(3,10,22,0.18); }
+  .case__num { text-shadow: 0.0042em 0.0042em 0 #7A220A, 0.0084em 0.0084em 0 #7A220A, 0.0126em 0.0126em 0 #7A220A, 0.0168em 0.0168em 0 #7A220A, 0.0210em 0.0210em 0 #7A220A, 0.0252em 0.0252em 0 #7A220A, 0.0294em 0.0294em 0 #7A220A, 0.0336em 0.0336em 0 #7A220A, 0.0378em 0.0378em 0 #7A220A, 0.0420em 0.0420em 0 #7A220A, 0.06em 0.08em 0.1em rgba(3,10,22,0.2); }
+
+  /* the opening leans toward the pointer */
+  .pop { transform: perspective(1300px) rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -6deg)); transform-origin: 40% 50%; transition: transform 500ms var(--sc-ease-out); will-change: transform; }
+
+  /* buttons you can press */
+  .btn { --side: #A12C0C; translate: 0 -3px; background-image: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0) 46%); box-shadow: 0 6px 0 var(--side), 0 16px 26px rgba(3,10,22,0.38); transition: translate 140ms var(--sc-ease-out), box-shadow 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out); border-radius: 6px; }
+  .g-light .btn { --side: #74210A; } .g-pop .btn { --side: #03101F; }
+  .btn:active { translate: 0 3px; box-shadow: 0 0 0 var(--side), 0 4px 8px rgba(3,10,22,0.3); }
+
+  /* services on a wheel: each row turns away as it leaves the centre */
+  .services .rows > div { transform: perspective(1100px) rotateX(calc(var(--d, 0) * -44deg)) translateZ(calc(var(--ad, 0) * -150px)); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
+
+  /* process: lacquered panels that turn to face you as they pass */
+  .rail { gap: clamp(1rem, 2vw, 1.8rem); }
+  .rail > .step { padding: 3.6rem 1.8rem 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.10);
+    background: linear-gradient(118deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.03) 26%, rgba(255,255,255,0) 40%), linear-gradient(160deg, #21416F 0%, #10284A 48%, #0A1B33 100%);
+    box-shadow: 0 34px 60px rgba(3,10,22,0.5), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -18px 30px rgba(3,10,22,0.35);
+    transform: perspective(1300px) rotateY(calc(var(--x, 0) * -34deg)) translateZ(calc(var(--ax, 0) * -150px)); will-change: transform; min-height: 15rem; }
+  .rail > .step::before { left: 1.8rem; right: 1.8rem; top: 2.1rem; } .rail > .step::after { left: 1.8rem; top: 1.6rem; }
+  .rail__lead { padding-right: clamp(1.5rem, 3vw, 3rem); }
+
+  /* chapters unfold as they arrive */
+  .chapter > .wrap { transform: perspective(1500px) rotateX(calc((1 - var(--in, 1)) * 11deg)) translateY(calc((1 - var(--in, 1)) * 70px)); transform-origin: 50% 0; opacity: calc(0.35 + var(--in, 1) * 0.65); will-change: transform; }
+
+  /* client logos on a curved belt, each tile lacquered */
+  .strip { transform: perspective(1100px) rotateX(16deg); transform-origin: 50% 100%; }
+  .strip + .strip { transform: perspective(1100px) rotateX(-16deg); transform-origin: 50% 0; }
+  .strip li { position: relative; }
+  .strip li::after { content: ""; position: absolute; inset: 0; border-radius: 2px; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0) 40%); }
+  .strip img { box-shadow: 0 12px 20px rgba(3,10,22,0.35); }
+
+  /* figures in the numbers list sit on raised tiles */
+  .nums__list li { transition: transform 300ms var(--sc-ease-out); }
+  @media (hover: hover) and (pointer: fine) { .nums__list li:hover { transform: perspective(700px) translateZ(26px) rotateY(-4deg); } }
+
+  @media (max-width: 860px) { .services .rows > div { transform: perspective(900px) rotateX(calc(var(--d, 0) * -26deg)) translateZ(calc(var(--ad, 0) * -70px)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pop, .services .rows > div, .rail > .step, .chapter > .wrap, .strip, .strip + .strip { transform: none; opacity: 1; transition: none; }
+    .btn { transition: none; }
+  }
+
   /* ===== v13: the pop-out. One giant word, the object in the accent colour in front of it. ===== */
   .pop { margin: 0; display: grid; font-family: var(--sc-font-display); }
   .pop__a, .pop__b { font-weight: 300; font-size: clamp(1.5rem, 1rem + 2.4vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.05; }
@@ -774,6 +828,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 </svg>
 <span data-sc-progress></span>
 <div id="glow" aria-hidden="true"></div>
+<canvas id="liquid" aria-hidden="true"></canvas>
 <canvas id="ribbon" aria-hidden="true"></canvas>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -813,7 +868,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
       <div>
         <h2 data-rise class="serif h-xl" data-sc-in>Eleven services, <em>in-house.</em></h2>
         <p class="body services__intro" data-sc-in>We craft innovative advertising and media strategies designed to amplify your brand's presence and connect with your audience effectively.</p>
-        <dl class="rows" data-sc-in data-sc-stagger="40">
+        <dl class="rows">
           <div><dt>Digital Marketing &amp; Strategy</dt><dd>Comprehensive plans to achieve business goals using online channels, focusing on audience reach and brand visibility.</dd></div>
           <div><dt>Design &amp; Branding</dt><dd>Creating the perfect brand identity from logo design to comprehensive guidelines that achieve your long-term goals.</dd></div>
           <div><dt>Social Media Management</dt><dd>Strategic content creation and community management that builds authentic connections with your audience.</dd></div>
@@ -2319,11 +2374,19 @@ ScrollCraft.mount(document.body);
   var steps = [].slice.call(document.querySelectorAll('.step')), lastY = scrollY, vel = 0;
   var srows = [].slice.call(document.querySelectorAll('.services .rows > div')), hoverRow = null;
   function focusRow() { var best = null, bd = 1e9, mid = innerHeight * 0.46; for (var i = 0; i < srows.length; i++) { var r = srows[i].getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = srows[i]; } } var pick = hoverRow || best; for (var j = 0; j < srows.length; j++) srows[j].classList.toggle('act', srows[j] === pick); }
+  var chapters = [].slice.call(document.querySelectorAll('.chapter > .wrap'));
+  function depth() {
+    if (reduce) return;
+    var H = innerHeight, W = innerWidth, mid = H * 0.5, i, r, d;
+    for (i = 0; i < srows.length; i++) { r = srows[i].getBoundingClientRect(); if (r.bottom < -200 || r.top > H + 200) continue; d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - mid) / (H * 0.55))); srows[i].style.setProperty('--d', d.toFixed(3)); srows[i].style.setProperty('--ad', Math.abs(d).toFixed(3)); }
+    for (i = 0; i < steps.length; i++) { r = steps[i].getBoundingClientRect(); if (r.right < -300 || r.left > W + 300) continue; d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - W / 2) / (W * 0.6))); steps[i].style.setProperty('--x', d.toFixed(3)); steps[i].style.setProperty('--ax', Math.abs(d).toFixed(3)); }
+    for (i = 0; i < chapters.length; i++) { r = chapters[i].parentNode.getBoundingClientRect(); d = Math.max(0, Math.min(1, (H - r.top) / (H * 0.6))); chapters[i].style.setProperty('--in', d.toFixed(3)); }
+  }
   srows.forEach(function (r) { r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hoverRow = r; focusRow(); } }); r.addEventListener('pointerleave', function () { hoverRow = null; focusRow(); }); });
   function onScroll() {
     var y = scrollY, d = y - lastY; lastY = y; vel = Math.max(-80, Math.min(80, d));
     if (!reduce) { if (d > 6 && y > 300) root.classList.add('is-down'); else if (d < -6 || y < 300) root.classList.remove('is-down'); }
-    focusRow();
+    focusRow(); depth();
     for (var i = 0; i < steps.length; i++) { var r = steps[i].getBoundingClientRect(); steps[i].classList.toggle('on', reduce || (r.left < innerWidth * 0.68 && r.top < innerHeight && r.bottom > 0)); }
   }
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
@@ -2380,7 +2443,7 @@ ScrollCraft.mount(document.body);
   function shape(pts) { var s = new T.Shape(); pts.forEach(function (p, i) { var x = (p[0] - 196.5) / 100, y = (93 - p[1]) / 100; if (i) s.lineTo(x, y); else s.moveTo(x, y); }); s.closePath(); return s; }
   var shapes = [[[0,186],[10,186],[114,9],[109,0]], [[109,0],[121,0],[205,186],[180,186]], [[221,0],[244,0],[244,186],[221,186]], [[244,177],[393,177],[393,186],[244,186]]].map(shape);
   var geo = new T.ExtrudeGeometry(shapes, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.016, bevelSegments: 4, curveSegments: 4 }); geo.translate(0, 0, -0.1);
-  var EMBER = new T.Color(0xff4d0a), SILVER = new T.Color(0xe9e1d6), GLOW = new T.Color(0xff4a00), DARK = new T.Color(0x000000);
+  var EMBER = new T.Color(0xff3a10), SILVER = new T.Color(0xe9e1d6), GLOW = new T.Color(0xff2f08), DARK = new T.Color(0x000000);
   var metal = new T.MeshStandardMaterial({ color: EMBER.clone(), metalness: 0.5, roughness: 0.4, envMapIntensity: 0.32, emissive: GLOW.clone(), emissiveIntensity: 0.5 });
   var logo = new T.Mesh(geo, metal), rig = new T.Group(); rig.add(logo); scene.add(rig);
   var key = new T.DirectionalLight(0xffffff, 0.55); scene.add(key);
@@ -2433,9 +2496,63 @@ ScrollCraft.mount(document.body);
     renderer.render(scene, cam);
   }
   addEventListener('resize', size);
-  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; } }, { passive: true });
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; root.style.setProperty('--mx', tmx.toFixed(3)); root.style.setProperty('--my', tmy.toFixed(3)); } }, { passive: true });
   document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
   size(); root.classList.add('gl'); requestAnimationFrame(frame);
+})();
+
+/* ===== liquid gloss =====
+   The navy behaves like wet lacquer. A slow liquid surface is computed in a
+   shader, and only the light it would reflect (studio strips, a hot spot that
+   follows the pointer, edge sheen) is drawn, blended over the page. Scroll
+   pushes the liquid along. */
+(function () {
+  var root = document.documentElement, cv = document.getElementById('liquid');
+  if (!window.THREE) return;
+  var T = THREE, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, r;
+  try { r = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return; }
+  var uni = { uRes: { value: new T.Vector2(1, 1) }, uT: { value: 0 }, uS: { value: 0 }, uM: { value: new T.Vector2(0, 0) }, uK: { value: 1 } };
+  var mat = new T.ShaderMaterial({ uniforms: uni, depthTest: false,
+    vertexShader: 'void main(){ gl_Position = vec4(position, 1.0); }',
+    fragmentShader: [
+      'precision highp float; uniform vec2 uRes; uniform float uT; uniform float uS; uniform vec2 uM; uniform float uK;',
+      'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }',
+      'float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 3; i++) { s += a * noise(p); p = p * 2.03 + vec2(13.1, 7.7); a *= 0.5; } return s; }',
+      'float height(vec2 p){ vec2 q = p + 1.25 * vec2(fbm(p * 0.5 + vec2(uT * 0.04, uS)), fbm(p * 0.5 + vec2(5.2 - uT * 0.03, 1.3 + uS))); return fbm(q * 0.62); }',
+      'void main(){',
+      '  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y * 1.35;',
+      '  float e = 0.014, h = height(p), hx = height(p + vec2(e, 0.0)), hy = height(p + vec2(0.0, e));',
+      '  vec3 n = normalize(vec3((h - hx) / e * 0.5, (h - hy) / e * 0.5, 1.0));',
+      '  vec3 rf = reflect(vec3(0.0, 0.0, -1.0), n);',
+      '  float a = rf.y + rf.x * 0.35;',
+      '  float strip = smoothstep(0.10, 0.15, a) * (1.0 - smoothstep(0.24, 0.31, a));',
+      '  float strip2 = smoothstep(-0.36, -0.32, a) * (1.0 - smoothstep(-0.27, -0.21, a));',
+      '  float strip3 = smoothstep(0.44, 0.47, a) * (1.0 - smoothstep(0.50, 0.55, a));',
+      '  vec3 L = normalize(vec3(uM.x * 1.5, uM.y * 1.5 + 0.35, 1.25));',
+      '  float spec = pow(max(dot(rf, L), 0.0), 120.0), halo = pow(max(dot(rf, L), 0.0), 14.0);',
+      '  float edge = pow(1.0 - n.z, 1.6);',
+      '  vec3 col = vec3(0.46, 0.66, 1.0) * strip * 0.40 + vec3(0.40, 0.60, 1.0) * strip2 * 0.14 + vec3(0.85, 0.92, 1.0) * strip3 * 0.20',
+      '           + vec3(1.0) * spec * 1.1 + vec3(0.45, 0.65, 1.0) * halo * 0.14 + vec3(0.14, 0.30, 0.80) * edge * 0.55;',
+      '  gl_FragColor = vec4(col * uK, 1.0);',
+      '}'].join('\n') });
+  var scene = new T.Scene(), cam = new T.Camera(); scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
+  var mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now(), running = true, dirty = true;
+  /* how much gloss each section can carry: full where there is room, less behind dense text */
+  var K = { '': 1, about: 0.5, services: 0.36, process: 0.8, work: 0.45, numbers: 0.5, contact: 0.6 }, secs = [].slice.call(document.querySelectorAll('main > section')), k = 1;
+  function kNow() { var mid = innerHeight / 2; for (var i = 0; i < secs.length; i++) { var b = secs[i].getBoundingClientRect(); if (b.top <= mid && b.bottom > mid) return K[secs[i].id] != null ? K[secs[i].id] : 1; } return 1; }
+  function size() { var k = innerWidth < 860 ? 0.6 : 0.5; r.setPixelRatio(1); r.setSize(Math.round(innerWidth * k), Math.round(innerHeight * k), false); uni.uRes.value.set(Math.round(innerWidth * k), Math.round(innerHeight * k)); dirty = true; }
+  function frame(now) {
+    if (!running) return; requestAnimationFrame(frame);
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    uni.uS.value = scrollY * 0.0011; uni.uM.value.set(mx, my); k += (kNow() - k) * (reduce ? 1 : 0.06); uni.uK.value = k;
+    if (reduce) { if (!dirty) return; dirty = false; } else uni.uT.value = (now - t0) / 1000;
+    r.render(scene, cam);
+  }
+  addEventListener('resize', size); addEventListener('scroll', function () { dirty = true; }, { passive: true });
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tx = e.clientX / innerWidth - 0.5; ty = 0.5 - e.clientY / innerHeight; } }, { passive: true });
+  document.addEventListener('visibilitychange', function () { var was = running; running = !document.hidden; if (running && !was) requestAnimationFrame(frame); });
+  size(); root.classList.add('wet'); requestAnimationFrame(frame);
 })();
 </script>
 
