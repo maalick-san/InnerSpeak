@@ -30,6 +30,7 @@ echo "System packages"
 for pkg in git node python@3.12 uv ffmpeg cairo pango pkg-config; do
   step "brew $pkg" bash -c "brew list $pkg >/dev/null 2>&1 || brew install $pkg"
 done
+step "Blender (3D app, free)" bash -c "[ -d /Applications/Blender.app ] || brew install --cask blender"
 PY="$(brew --prefix python@3.12)/bin/python3.12"
 
 echo "Claude Code servers"
