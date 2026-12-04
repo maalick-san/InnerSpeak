@@ -640,6 +640,24 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
 
 
 
+
+  /* ===== v13: the pop-out. One giant word, the object in the accent colour in front of it. ===== */
+  .pop { margin: 0; display: grid; font-family: var(--sc-font-display); }
+  .pop__a, .pop__b { font-weight: 300; font-size: clamp(1.5rem, 1rem + 2.4vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.05; }
+  .pop__big { display: block; font-weight: 800; text-transform: uppercase; font-size: min(27vw, 42vh); line-height: 0.82; letter-spacing: -0.055em; color: var(--silver); margin: 0.05em 0 0.08em -0.05em; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; }
+  .pop__big .l { display: inline-block; transform: translateY(105%); animation: lrise 1100ms var(--sc-ease-out) calc(var(--i) * 90ms + 250ms) forwards; }
+  h2.pop .pop__big .l { animation: none; transition: transform 1100ms var(--sc-ease-out) calc(var(--i) * 90ms + 100ms); }
+  h2.pop.is-in .pop__big .l { transform: none; }
+  @keyframes lrise { to { transform: none; } }
+  .g-pop .pop__big { color: #0D1F37; font-size: min(17vw, 30vh); }
+  .title__grid { grid-template-columns: minmax(0, 1fr); }
+  .title__copy { gap: clamp(0.9rem, 2vh, 1.5rem); }
+  .mark { justify-self: start; width: min(100%, 17rem); }
+  :root.gl .mark { display: none; }
+  #gl { z-index: 3; }
+  @media (max-width: 860px) { .pop__big { font-size: min(31vw, 30vh); } .g-pop .pop__big { font-size: min(31vw, 26vh); } }
+  @media (prefers-reduced-motion: reduce) { .pop__big .l { animation: none; transition: none; transform: none; } }
+
   /* ===== v11: large-type services, lit one at a time ===== */
   .services__grid { grid-template-columns: minmax(0, 1fr); }
   .services .rows > div { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; padding-block: clamp(0.7rem, 1.6vh, 1.1rem); }
@@ -771,7 +789,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   <section class="title g-dark" data-sc-act="flow" data-ground="dark" data-chapter="">
     <div class="wrap z title__grid">
       <div class="title__copy">
-        <h1 class="serif h-xl" data-rise data-rise-now>We make people <em>talk</em> about you.</h1>
+        <h1 class="pop" aria-label="We make people talk about you."><span class="pop__a enter" style="--d:150ms" aria-hidden="true">We make people</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">t</span><span class="l" style="--i:1">a</span><span class="l" style="--i:2">l</span><span class="l" style="--i:3">k</span></span><span class="pop__b enter" style="--d:620ms" aria-hidden="true">about you.</span></h1>
         <p class="body enter" style="--d:520ms">Strategy, content, production and talent for your brand.</p>
         <div class="title__acts enter" style="--d:680ms"><a class="btn" href="#contact" data-sc-magnet="0.22">Book a call<span class="arr" aria-hidden="true"></span></a><a class="link" href="#work">See the work</a></div>
       </div>
@@ -889,7 +907,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
     <div class="wrap z colophon__grid">
       <div class="colophon__left" data-sc-in data-sc-stagger="70">
         <span class="sign" role="img" aria-label="AL Marketing Agency"><svg class="al" viewBox="0 0 393 186" aria-hidden="true"><use href="#al"/></svg><span class="lockup" aria-hidden="true">Marketing Agency</span></span>
-        <h2 data-rise class="serif h-xl">Let's make people <em>talk</em> about you.</h2>
+        <h2 class="pop" data-m aria-label="Let's make people talk about you."><span class="pop__a" aria-hidden="true">Let's make people</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">t</span><span class="l" style="--i:1">a</span><span class="l" style="--i:2">l</span><span class="l" style="--i:3">k</span></span><span class="pop__b" aria-hidden="true">about you.</span></h2>
         <a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener" data-sc-magnet="0.22">Book a call<span class="arr" aria-hidden="true"></span></a>
       </div>
       <dl class="contacts" data-sc-in>
@@ -2349,7 +2367,7 @@ ScrollCraft.mount(document.body);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.THREE) return;
   var T = THREE, renderer;
   try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
-  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.NoToneMapping;
   var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.z = 10;
 
   /* a studio to reflect: soft boxes around a dark room */
@@ -2362,9 +2380,10 @@ ScrollCraft.mount(document.body);
   function shape(pts) { var s = new T.Shape(); pts.forEach(function (p, i) { var x = (p[0] - 196.5) / 100, y = (93 - p[1]) / 100; if (i) s.lineTo(x, y); else s.moveTo(x, y); }); s.closePath(); return s; }
   var shapes = [[[0,186],[10,186],[114,9],[109,0]], [[109,0],[121,0],[205,186],[180,186]], [[221,0],[244,0],[244,186],[221,186]], [[244,177],[393,177],[393,186],[244,186]]].map(shape);
   var geo = new T.ExtrudeGeometry(shapes, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.016, bevelSegments: 4, curveSegments: 4 }); geo.translate(0, 0, -0.1);
-  var metal = new T.MeshStandardMaterial({ color: 0xe9e1d6, metalness: 1, roughness: 0.2, envMapIntensity: 1.4 });
+  var EMBER = new T.Color(0xff4d0a), SILVER = new T.Color(0xe9e1d6), GLOW = new T.Color(0xff4a00), DARK = new T.Color(0x000000);
+  var metal = new T.MeshStandardMaterial({ color: EMBER.clone(), metalness: 0.5, roughness: 0.4, envMapIntensity: 0.32, emissive: GLOW.clone(), emissiveIntensity: 0.5 });
   var logo = new T.Mesh(geo, metal), rig = new T.Group(); rig.add(logo); scene.add(rig);
-  var key = new T.DirectionalLight(0xffffff, 1.5); scene.add(key);
+  var key = new T.DirectionalLight(0xffffff, 0.55); scene.add(key);
 
   /* dust in the light */
   var n = 240, pos = new Float32Array(n * 3);
@@ -2382,12 +2401,14 @@ ScrollCraft.mount(document.body);
     services: { d: [0.34, 0.30, 0.34, -0.12, -0.85, -0.06],  m: [0.30, 0.30, 0, -0.12, -0.85, -0.06] },
     process:  { d: [0.37, 0.30, 0.30, 0.34, 0.75, 0.18],     m: [0.30, 0.30, 0, 0.34, 0.75, 0.18] },
     work:     { d: [0.38, 0.31, 0.27, -0.30, -0.95, -0.10],  m: [0.30, 0.30, 0, -0.30, -0.95, -0.10] },
-    numbers:  { d: [0.38, 0.28, 0.30, 0.25, 0.80, -0.15],    m: [0.30, 0.30, 0, 0.25, 0.80, -0.15] },
+    numbers:  { d: [0.40, 0.36, 0.24, 0.25, 0.80, -0.15],    m: [0.30, 0.30, 0, 0.25, 0.80, -0.15] },
     contact:  { d: [0.24, 0.27, 0.50, 0.06, -0.38, 0.00],    m: [0.30, 0.30, 0, 0.06, -0.38, 0.00] }
   };
   var secs = [].slice.call(document.querySelectorAll('main > section'));
   function poseOf(sec) {
-    if (sec.classList.contains('title')) { var r = mark.getBoundingClientRect(); return [(r.left + r.width / 2) / W - 0.5, 0.5 - (r.top + r.height / 2) / H, (r.width / W) * vw * (narrow ? 0.86 : 1.02) / 3.93, 0.1, narrow ? -0.34 : -0.5, 0]; }
+    var word = sec.querySelector('.pop__big');
+    if (word) { var r = word.getBoundingClientRect(), hero = sec.classList.contains('title');
+      return [(r.left + r.width * (hero ? 0.78 : 0.8)) / W - 0.5, 0.5 - (r.top + r.height * (hero ? 0.6 : 0.56)) / H, (r.width * (hero ? 0.46 : 0.5) / W) * vw / 3.93, 0.14, hero ? -0.46 : -0.36, -0.05]; }
     var p = P[sec.id]; return p ? (narrow ? p.m : p.d) : null;
   }
   var cur = null, mx = 0, my = 0, tmx = 0, tmy = 0, t0 = performance.now(), running = true;
@@ -2408,6 +2429,7 @@ ScrollCraft.mount(document.body);
     rig.rotation.set(cur[3] + my * 0.25 + Math.sin(time * 0.7) * 0.03, cur[4] + mx * 0.45 + Math.sin(time * 0.5) * 0.09, cur[5]);
     key.position.set(mx * 14 + Math.sin(time * 0.6) * 2.5, 3 - my * 9, 6);
     dust.rotation.y = time * 0.02; dust.position.y = (scrollY / Math.max(1, document.documentElement.scrollHeight - H)) * 3;
+    var cr = document.getElementById('contact').getBoundingClientRect(); var onPop = cr.top < H * 0.62; metal.color.lerp(onPop ? SILVER : EMBER, 0.08); metal.emissive.lerp(onPop ? DARK : GLOW, 0.08); metal.metalness += ((onPop ? 1 : 0.5) - metal.metalness) * 0.08; metal.envMapIntensity += ((onPop ? 0.8 : 0.32) - metal.envMapIntensity) * 0.08;
     renderer.render(scene, cam);
   }
   addEventListener('resize', size);
