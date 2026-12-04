@@ -1,0 +1,50 @@
+# AL Agency v2: brief
+
+Status: self-authored from the owner's source document. The owner sent "AL Agency Company Profile 2026 (new identity)" and asked for a website made with scroll-craft. No interview beyond three early answers; structure and interaction are authored decisions.
+
+## Evidence (from the company profile, used verbatim)
+- Identity: navy #0C0F20, cream #FCF6EF, copper (#E6AC86 on navy, #A85A2E on cream), Didot display, Helvetica Neue text, the AL monogram, ribbons of light.
+- All copy, figures, client names, team names and contact details on the page come from the profile. Figures carry the profile's own source notes.
+- Owner's earlier answers: visitors should be able to book a call, send a WhatsApp or email, and view the work.
+
+## Authored
+1. Vibe: quiet, confident, editorial, warm. References: the profile itself, a printed annual, a film title card.
+2. Journey: the promise; who they are; the proof; what they do; how a project runs; the work; the numbers; how to reach them.
+3. Energy: calm open, rising to the proof, level through services and process, calm close.
+5. The one thing: the ribbon from the brand artwork is alive, runs the whole page and swells when the view count lands.
+6. Aesthetic family: editorial. Web font stand-in for Didot is Bodoni Moda; Helvetica Neue is used where the device has it.
+7. Distinct chapters with hard changes of ground (navy and cream alternate).
+8. Assets: logo, photos, campaign posts and client logos extracted from the profile. Nothing generated, nothing spent.
+
+One action: "Book a call" everywhere. WhatsApp, phone, email, Instagram and the studio are listed in the last chapter.
+
+## Feeling curve
+1. Intrigue: the promise in large serif, three prints, the ribbon moving.
+2. Trust: plain statement of what they take off your hands, then mission, vision, values, the two leads.
+3. Awe (peak): the count runs to 574K and the ribbon swells across the screen.
+4. Clarity: eleven services as plain rows.
+5. Ease: five steps travelling sideways.
+6. Recognition: sectors, named clients, the healthcare case.
+7. Confidence: the figures and the wall of client logos.
+8. Resolve: the line again, one button, the contact list.
+
+## Peak
+"The number ran up to 574K and that ribbon of light spread right across the screen." Act 3, the only pinned act besides the process rail.
+
+## Tell-someone sentence
+It's the site where a ribbon of light follows you down the page and swells when the view count lands.
+
+## v3 change (4 Dec 2026)
+Services chapter merged with the list on alagency.site: the site's eight services and descriptions, verbatim, plus Videography, Websites and Cyber Security from the company profile. Eleven rows. v2 is kept unchanged.
+
+## v4 change (4 Dec 2026)
+Owner: treat it as a website, not the company profile, and no team members. Removed: mission, vision and values; the two named team members; team locations and the team-size figure; the four extra sector blurbs. v3 is kept unchanged.
+
+## v5 change (4 Dec 2026)
+Owner: remove the two photos that may show team members and use client work; animate the whole page. Hero and services now use Dr. Bashar, ProZone and The Housekeepers work only. Added a motion layer in the page (engine untouched): word-by-word heading reveals, hero prints dealt in and floating, image wipes, row and link hover states, buttons that pull toward the pointer, a pointer light, a scroll progress line, a top bar that hides on the way down, process steps that light up as they arrive, and two client-logo strips that speed up with the scroll. All of it is switched off under reduced motion.
+
+## v6 change (4 Dec 2026)
+Owner asked to change or remove three things. Done: the three opening photos are replaced by the AL monogram; the "One reel. 574K" section is removed; the Arabic line and the country list are removed from the contact section. Grounds re-alternated (services, work and contact are now navy; process and numbers are cream). The ribbon now swells at the contact section. Under reduced motion the process section is a normal block instead of a pinned rail.
+
+## v7 change (4 Dec 2026)
+Removed the "Where our clients are" list of countries from the numbers section, at the owner's request.
