@@ -441,16 +441,23 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   /* Identity rebuilt from the new AL Marketing Agency logo: deep navy, brushed silver, geometric capitals. */
   :root {
     --navy: #0D1F37; --navy-2: #152A47; --navy-3: #081628; --paper: #F1F3F6; --paper-2: #E4E8EE;
-    --silver: #DDD5CB; --blue: #1D4276;
+    --silver: #DDD5CB; --blue: #1D4276; --pop: #FF7A2F; --pop-deep: #C2470F;
     --sc-canvas: var(--navy); --sc-surface: var(--navy-2);
     --sc-ink: #F3F1EE; --sc-ink-soft: #AEB7C6;
-    --sc-accent: var(--silver); --sc-accent-ink: var(--navy);
+    --sc-accent: var(--pop); --sc-accent-ink: #0D1F37;
     --sc-font-display: "Montserrat", "Avenir Next", "Century Gothic", system-ui, sans-serif;
     --sc-font-text: "Montserrat", "Avenir Next", "Century Gothic", system-ui, sans-serif;
     --sc-shadow-color: 214 60% 5%;
   }
-  .g-dark  { --sc-canvas: var(--navy); --sc-surface: var(--navy-2); --sc-ink: #F3F1EE; --sc-ink-soft: #AEB7C6; --sc-accent: var(--silver); --sc-accent-ink: var(--navy); --sc-shadow-color: 214 60% 5%; background: var(--navy); color: var(--sc-ink); }
-  .g-light { --sc-canvas: var(--paper); --sc-surface: var(--paper-2); --sc-ink: #0D1F37; --sc-ink-soft: #4A5870; --sc-accent: var(--blue); --sc-accent-ink: #F1F3F6; --sc-shadow-color: 214 30% 40%; background: var(--paper); color: var(--sc-ink); }
+  .g-dark  { --sc-canvas: var(--navy); --sc-surface: var(--navy-2); --sc-ink: #F3F1EE; --sc-ink-soft: #AEB7C6; --sc-accent: var(--pop); --sc-accent-ink: #0D1F37; --sc-shadow-color: 214 60% 5%; background: var(--navy); color: var(--sc-ink); }
+  .g-light { --sc-canvas: var(--paper); --sc-surface: var(--paper-2); --sc-ink: #0D1F37; --sc-ink-soft: #4A5870; --sc-accent: var(--pop-deep); --sc-accent-ink: #FFFFFF; --sc-shadow-color: 214 30% 40%; background: var(--paper); color: var(--sc-ink); }
+  .g-dark.alt { --sc-canvas: var(--navy-2); --sc-surface: #1C3458; background: var(--navy-2); }
+  .g-light.alt { --sc-canvas: var(--paper-2); --sc-surface: #D8DEE7; background: var(--paper-2); }
+  .g-pop { --sc-canvas: var(--pop); --sc-surface: #FF8E4D; --sc-ink: #0D1F37; --sc-ink-soft: #3B2416; --sc-accent: #0D1F37; --sc-accent-ink: #FFFFFF; --sc-shadow-color: 20 60% 30%; background: var(--pop); color: var(--sc-ink); }
+  .g-pop .al { fill: #0D1F37; } .g-pop .lockup { color: #0D1F37; }
+  :root[data-ground="pop"] .folio { color: #0D1F37; }
+  :root[data-ground="pop"] .folio::before { background: linear-gradient(#FF7A2F 35%, rgba(255,122,47,0)); }
+  :root[data-ground="pop"] .folio__mark .al { fill: #0D1F37; }
   html, body { background: var(--navy); }
   body { font-family: var(--sc-font-text); color: var(--sc-ink); }
   main > section { position: relative; }
@@ -466,7 +473,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .h-xl { font-size: clamp(2.4rem, 1.3rem + 4.6vw, 5.1rem); }
   .h-lg { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); }
   .h-md { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.8rem); line-height: 1.18; letter-spacing: -0.02em; }
-  .caps { font-weight: 500; font-size: var(--sc-t-xs); letter-spacing: 0.32em; text-transform: uppercase; color: var(--sc-accent); margin: 0; }
+  .caps { font-weight: 500; font-size: var(--sc-t-xs); letter-spacing: 0.32em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 0; }
   .body { font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 46ch; margin: 0; text-wrap: pretty; }
   .small { font-size: var(--sc-t-sm); line-height: 1.5; color: var(--sc-ink-soft); margin: 0; }
   .note { font-size: var(--sc-t-xs); font-style: italic; color: var(--sc-ink-soft); margin: 0; }
@@ -655,7 +662,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .services .rows dt, .services .rows dd { opacity: 1; transform: none; transition: none; } }
 
   /* ===== motion layer ===== */
-  [data-sc-progress] { z-index: 60; background: var(--silver); height: 2px; }
+  [data-sc-progress] { z-index: 60; background: var(--pop); height: 3px; }
   #glow { position: fixed; left: 0; top: 0; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; border-radius: 50%; z-index: 1; pointer-events: none; opacity: 0;
     background: radial-gradient(closest-side, rgba(150,175,215,0.13), rgba(150,175,215,0) 70%); transition: opacity 400ms var(--sc-ease-out); will-change: transform; }
   .folio { transition: color 200ms var(--sc-ease-out), transform 360ms var(--sc-ease-out); }
@@ -808,7 +815,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   </section>
 
   <!-- 4 PROCESS: lateral travel -->
-  <section class="g-light" data-sc-act="pan" data-sc-span="4.4" data-ground="light" data-chapter="Process" id="process">
+  <section class="g-dark alt" data-sc-act="pan" data-sc-span="4.4" data-ground="dark" data-chapter="Process" id="process">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04">
         <div class="rail__lead"><h2 data-rise class="serif h-xl">How a project <em>runs.</em></h2></div>
@@ -823,7 +830,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   </section>
 
   <!-- 5 WORK -->
-  <section class="chapter g-dark work" data-ground="dark" data-chapter="Work" id="work">
+  <section class="chapter g-light work" data-ground="light" data-chapter="Work" id="work">
     <div class="wrap z">
       <h2 data-rise class="serif h-xl" data-sc-in>Seven sectors, <em>60+ clients.</em></h2>
       <table class="sectors" data-m>
@@ -852,7 +859,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   </section>
 
   <!-- 6 NUMBERS -->
-  <section class="chapter g-light" data-ground="light" data-chapter="Numbers" id="numbers">
+  <section class="chapter g-light alt" data-ground="light" data-chapter="Numbers" id="numbers">
     <div class="wrap z">
       <div class="nums__grid">
         <div data-sc-in>
@@ -878,7 +885,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   </section>
 
   <!-- 7 COLOPHON -->
-  <section class="colophon g-dark" data-ground="dark" data-chapter="Contact" id="contact">
+  <section class="colophon g-pop" data-ground="pop" data-chapter="Contact" id="contact">
     <div class="wrap z colophon__grid">
       <div class="colophon__left" data-sc-in data-sc-stagger="70">
         <span class="sign" role="img" aria-label="AL Marketing Agency"><svg class="al" viewBox="0 0 393 186" aria-hidden="true"><use href="#al"/></svg><span class="lockup" aria-hidden="true">Marketing Agency</span></span>
