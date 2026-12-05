@@ -898,6 +898,10 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .lgs { gap: 0.9rem 1.6rem; }
   .lg { font-size: clamp(0.8rem, 0.62rem + 0.5vw, 1.08rem); display: inline-flex; align-items: center; }
   .lg img { object-fit: contain; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
+
+  /* v25: one stat beside the big number, kept clear of the orange peak below */
+  .nums__grid { align-items: center; }
+  #numbers > .wrap { padding-bottom: clamp(2.5rem, 9vw, 9rem); }
 </style>
 <div class="intro" aria-hidden="true">
   <svg class="intro__logo" viewBox="0 0 393 186"><path class="p1" d="M0 186h10L114 9l-5-9z"/><path class="p2" d="M109 0h12l84 186h-25z"/><path class="p3" d="M221 0h23v186h-23z"/><path class="p4" d="M244 177h149v9H244z"/></svg>
@@ -1050,7 +1054,6 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
         </div>
         <ul class="nums__list" data-sc-in data-sc-stagger="50">
           <li><b><span data-sc-count="0 60">60</span>+</b><span>clients served</span></li>
-          <li><b><span data-sc-count="0 11">11</span></b><span>services delivered in-house</span></li>
         </ul>
       </div>
 
