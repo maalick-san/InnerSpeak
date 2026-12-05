@@ -937,6 +937,23 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   /* v25: one stat beside the big number, kept clear of the orange peak below */
   .nums__grid { align-items: center; }
   #numbers > .wrap { padding-bottom: clamp(2.5rem, 9vw, 9rem); }
+
+  /* v28: contact form at the very bottom */
+  .colophon { row-gap: clamp(3rem, 8vh, 6rem); }
+  .cform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem clamp(1.5rem, 4vw, 4rem); padding-top: clamp(2rem, 5vh, 3.5rem); border-top: 1px solid var(--sc-hairline-strong); }
+  .cform__head { grid-column: 1 / -1; display: grid; gap: 0.6rem; }
+  .cform__head h3 { margin: 0; }
+  .cform__f { display: grid; gap: 0.55rem; }
+  .cform__f--wide, .cform__acts, .cform__note { grid-column: 1 / -1; }
+  .cform input, .cform textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: max(16px, var(--sc-t-base)); font-weight: 600; color: inherit; background: rgba(255,255,255,0.16); border: 0; border-bottom: 2px solid currentColor; border-radius: 4px 4px 0 0; padding: 0.8rem 0.9rem; outline: none; transition: background-color 200ms var(--sc-ease-out), box-shadow 200ms var(--sc-ease-out); }
+  .cform textarea { resize: vertical; min-height: 7.5rem; }
+  .cform input:focus-visible, .cform textarea:focus-visible { background: rgba(255,255,255,0.3); box-shadow: 0 0 0 3px rgba(13,31,55,0.35); }
+  .cform .is-bad { box-shadow: 0 0 0 3px rgba(13,31,55,0.75); }
+  .cform__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin-top: 0.4rem; }
+  .cform button.btn { border: 0; cursor: pointer; font-family: inherit; }
+  .cform__wa { font-weight: 700; }
+  .cform__note { margin: 0; min-height: 1.4em; font-weight: 600; }
+  @media (max-width: 860px) { .cform { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -1129,9 +1146,24 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
       </div>
       <dl class="contacts" data-sc-in>
         <div><dt class="caps">WhatsApp</dt><dd><a href="https://wa.me/962793312210" target="_blank" rel="noopener">wa.me/962793312210</a></dd></div>
+        <div><dt class="caps">Phone</dt><dd><a href="tel:+962793312210">+962 79 331 2210</a></dd></div>
         <div><dt class="caps">Email</dt><dd><a href="mailto:Al.agencyys@gmail.com">Al.agencyys@gmail.com</a></dd></div>
+        <div><dt class="caps">Website</dt><dd><a href="https://alagency.site" target="_blank" rel="noopener">alagency.site</a></dd></div>
         <div><dt class="caps">Instagram</dt><dd><a href="https://www.instagram.com/alagencyy/" target="_blank" rel="noopener">@alagencyy</a></dd></div>
       </dl>
+    </div>
+    <div class="wrap z cform-wrap" data-sc-in>
+      <form class="cform" id="cform" novalidate>
+        <div class="cform__head"><p class="caps">Write to us</p><h3 class="serif h-md">Tell us about your brand.</h3></div>
+        <label class="cform__f"><span class="caps">Your name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="cform__f"><span class="caps">Email or phone</span><input type="text" name="reach" autocomplete="email" required></label>
+        <label class="cform__f cform__f--wide"><span class="caps">Message</span><textarea name="message" rows="4" required></textarea></label>
+        <div class="cform__acts">
+          <button class="btn" type="submit">Send by email</button>
+          <a class="link cform__wa" href="https://wa.me/962793312210" target="_blank" rel="noopener" id="cform-wa">or send it on WhatsApp</a>
+        </div>
+        <p class="cform__note small" id="cform-note" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -2743,6 +2775,23 @@ ScrollCraft.mount(document.body);
     var y = 0; for (var n = target; n && n !== document.body; n = n.offsetParent) y += n.offsetTop;
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   });
+})();
+</script>
+<script>
+/* contact form: composes an email (or a WhatsApp message) on the visitor's own device; nothing is sent to a server */
+(function () {
+  var f = document.getElementById('cform'); if (!f) return;
+  var note = document.getElementById('cform-note'), wa = document.getElementById('cform-wa');
+  var val = function (n) { return (f.elements[n].value || '').trim(); };
+  var text = function () { return 'Name: ' + val('name') + '\nContact: ' + val('reach') + '\n\n' + val('message'); };
+  var ok = function () { var good = true; ['name', 'reach', 'message'].forEach(function (n) { var e = f.elements[n], b = !val(n); e.classList.toggle('is-bad', b); if (b && good) { e.focus(); good = false; } });
+    if (!good) note.textContent = 'Please fill in your name, how to reach you, and a message.'; return good; };
+  f.addEventListener('submit', function (e) { e.preventDefault(); if (!ok()) return;
+    var href = 'mailto:Al.agencyys@gmail.com?subject=' + encodeURIComponent('Website enquiry from ' + val('name')) + '&body=' + encodeURIComponent(text());
+    note.textContent = 'Your email app should open with the message ready to send. If nothing opens, write to Al.agencyys@gmail.com.';
+    window.location.href = href; });
+  wa.addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; }
+    wa.href = 'https://wa.me/962793312210?text=' + encodeURIComponent(text()); note.textContent = 'WhatsApp should open with the message ready to send.'; });
 })();
 </script>
 </body>
