@@ -903,6 +903,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   <svg class="intro__logo" viewBox="0 0 393 186"><path class="p1" d="M0 186h10L114 9l-5-9z"/><path class="p2" d="M109 0h12l84 186h-25z"/><path class="p3" d="M221 0h23v186h-23z"/><path class="p4" d="M244 177h149v9H244z"/></svg>
   <p class="intro__name">Marketing Agency</p>
 </div>
+<script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}var up=function(){scrollTo(0,0);};up();addEventListener('DOMContentLoaded',up);addEventListener('load',function(){up();setTimeout(up,60);});addEventListener('pageshow',up);})();</script>
 <script>(function(){var i=document.querySelector('.intro');if(i)i.addEventListener('animationend',function(e){if(e.animationName==='introLift')i.remove();});})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2690,7 +2691,7 @@ ScrollCraft.mount(document.body);
     var target = document.getElementById(a.getAttribute('href').slice(1)); if (!target) return;
     e.preventDefault(); set(false, false);
     var y = 0; for (var n = target; n && n !== document.body; n = n.offsetParent) y += n.offsetTop;
-    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href'));
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   });
 })();
 </script>
