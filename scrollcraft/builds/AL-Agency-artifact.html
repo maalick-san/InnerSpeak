@@ -883,6 +883,16 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   @keyframes introName { from { opacity: 0; letter-spacing: 0.9em; } }
   @keyframes introLift { to { transform: translateY(-101%); visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+  /* v21 */
+  .logos { position: relative; padding-block: clamp(2.6rem, 7vh, 5rem); }
+  .logos .wall { margin-top: 0; }
+  .nums__grid { grid-template-columns: auto minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); }
+  .nums__big { font-size: clamp(5.5rem, 2rem + 10vw, 12rem); padding-right: 0.08em; }
+  @media (max-width: 860px) { .nums__grid { grid-template-columns: minmax(0, 1fr); } }
+  .lgs { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .lg img { display: block; width: clamp(3rem, 4.6vw, 4.4rem); height: auto; aspect-ratio: 1; border-radius: 3px; border: 1px solid var(--sc-hairline); box-shadow: 0 8px 14px rgba(3,10,22,0.22); }
+  .lgs__more { display: block; margin-top: 0.5rem; font-size: 0.92em; }
 </style>
 <div class="intro" aria-hidden="true">
   <svg class="intro__logo" viewBox="0 0 393 186"><path class="p1" d="M0 186h10L114 9l-5-9z"/><path class="p2" d="M109 0h12l84 186h-25z"/><path class="p3" d="M221 0h23v186h-23z"/><path class="p4" d="M244 177h149v9H244z"/></svg>
@@ -945,6 +955,15 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
     </div>
   </section>
 
+  <!-- 0b CLIENT LOGOS -->
+  <section class="g-light alt logos" data-ground="light" data-chapter="">
+    <div class="wall z" id="wall" data-sc-in>
+      <p class="caps wrap">Selected clients</p>
+      <div class="strip" data-dir="1"><ul></ul></div>
+      <div class="strip" data-dir="-1"><ul></ul></div>
+    </div>
+  </section>
+
   <!-- 1 ABOUT -->
   <section class="chapter g-light" data-ground="light" data-chapter="About" id="about">
     <div class="wrap z about__grid">
@@ -968,11 +987,11 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
           <div><dt>Production</dt><dd>Upscale production services with top-notch equipment that bring your brand to life and boost engagement. <b>130 reels and counting.</b></dd></div>
           <div><dt>Videography</dt><dd>Reels, explainers, events and CGI.</dd></div>
           <div><dt>Public Relations</dt><dd>Expert content management, relationship building, and creative PR strategies across traditional and digital channels.</dd></div>
+          <div><dt>Talent Management</dt><dd>Pairing the right celebrities and influencers with campaigns to drive authentic brand growth.</dd></div>
+          <div><dt>Ad Campaign Management</dt><dd>We manage Meta and Google ads to reach the right audience and boost ROI, while improving SEO to drive more traffic and sales.</dd></div>
           <div><dt>IT &amp; Development</dt><dd>Cutting-edge IT solutions from apps and websites to system integration, helping your business thrive digitally.</dd></div>
           <div><dt>Websites</dt><dd>Bilingual websites, designed and maintained.</dd></div>
           <div><dt>Cyber Security</dt><dd>Protection for your sites, accounts and data.</dd></div>
-          <div><dt>Talent Management</dt><dd>Pairing the right celebrities and influencers with campaigns to drive authentic brand growth.</dd></div>
-          <div><dt>Ad Campaign Management</dt><dd>We manage Meta and Google ads to reach the right audience and boost ROI, while improving SEO to drive more traffic and sales.</dd></div>
         </dl>
         <p class="formats" data-sc-in><b>8</b><span class="small">formats we produce: expert explainers, presenter reels, CGI and AI visuals, campaign design, corporate films, scripted skits, motion graphics, events and on-site coverage.</span></p>
       </div>
@@ -1002,13 +1021,13 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
       <table class="sectors" data-m>
         <thead><tr><th class="caps" scope="col">Sector</th><th class="caps" scope="col">Selected clients</th></tr></thead>
         <tbody>
-          <tr><td>Healthcare</td><td>ProZone, Saudi Hospital, Dr. Bashar Jarrar, Euphoria, Opal</td></tr>
-          <tr><td>Contracting and construction</td><td>fischer, IDEX</td></tr>
-          <tr><td>Education and academies</td><td>Royal Academy, Billi, 10X AI Academy</td></tr>
-          <tr><td>Tourism</td><td>Cuba Travel, Bushra Hajj and Umrah</td></tr>
-          <tr><td>Retail and beauty</td><td>JO Mobile, Mobile Lab, Blue Moon, Bridal House</td></tr>
-          <tr><td>Service providers</td><td>The Housekeepers, Clean Forces, Jabal, Plus</td></tr>
-          <tr><td>Food and beverage</td><td>My Recipe, Grill Shack, Rawaq, Quill Pen</td></tr>
+          <tr><td>Healthcare</td><td><span class="lgs"><span class="lg" data-logo="0"></span><span class="lg" data-logo="1"></span><span class="lg" data-logo="2"></span></span><span class="lgs__more">Euphoria, Opal</span></td></tr>
+          <tr><td>Contracting and construction</td><td><span class="lgs"><span class="lg" data-logo="3"></span><span class="lg" data-logo="4"></span></span></td></tr>
+          <tr><td>Education and academies</td><td><span class="lgs"><span class="lg" data-logo="6"></span><span class="lg" data-logo="5"></span></span><span class="lgs__more">Royal Academy</span></td></tr>
+          <tr><td>Tourism</td><td><span class="lgs"><span class="lg" data-logo="7"></span><span class="lg" data-logo="8"></span></span></td></tr>
+          <tr><td>Retail and beauty</td><td><span class="lgs"><span class="lg" data-logo="9"></span><span class="lg" data-logo="10"></span><span class="lg" data-logo="11"></span><span class="lg" data-logo="12"></span></span></td></tr>
+          <tr><td>Service providers</td><td><span class="lgs"><span class="lg" data-logo="18"></span><span class="lg" data-logo="19"></span><span class="lg" data-logo="20"></span><span class="lg" data-logo="21"></span></span></td></tr>
+          <tr><td>Food and beverage</td><td><span class="lgs"><span class="lg" data-logo="14"></span><span class="lg" data-logo="15"></span><span class="lg" data-logo="16"></span><span class="lg" data-logo="17"></span></span></td></tr>
         </tbody>
       </table>
 
@@ -1016,9 +1035,9 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
         <div class="case__copy" data-sc-in data-sc-stagger="60">
           <p class="caps">Healthcare</p>
           <h3 data-rise class="serif h-lg">Doctor-led video and <em>offer campaigns.</em></h3>
-          <p class="body">Expert-led reels for doctors and clinics, and a full offer campaign for ProZone Medical Center.</p>
+          <p class="body">Expert-led reels for doctors and clinics, and full offer campaigns for medical centers.</p>
           </div>
-        <div data-sc-in><p class="case__num">18.6K</p><p class="small"><strong>ProZone followers</strong></p></div>
+        <div data-sc-in><p class="case__num">18.6K+</p><p class="small"><strong>followers gained for our healthcare clients</strong></p></div>
       </div>
 
     </div>
@@ -1040,11 +1059,6 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
       </div>
       <p class="note" style="margin-top:1.4rem">Figures as published on alagency.site, November 2026.</p>
 
-    </div>
-    <div class="wall z" id="wall" data-sc-in>
-      <p class="caps wrap">Selected clients</p>
-      <div class="strip" data-dir="1"><ul></ul></div>
-      <div class="strip" data-dir="-1"><ul></ul></div>
     </div>
     <div>
     </div>
@@ -2365,6 +2379,7 @@ var LOGO = function (i) { return WALL[i]; };
       h += '<li' + (rep ? ' aria-hidden="true"' : '') + '><img width="200" height="200" src="' + LOGO(i) + '" alt="' + (rep ? '' : names[i]) + '"></li>'; }
     s.firstElementChild.innerHTML = h;
   });
+  [].forEach.call(document.querySelectorAll('.lg[data-logo]'), function (e) { var i = +e.getAttribute('data-logo'); e.innerHTML = '<img width="200" height="200" loading="lazy" src="' + LOGO(i) + '" alt="' + names[i] + '" title="' + names[i] + '">'; });
 })();
 
 ScrollCraft.mount(document.body);
