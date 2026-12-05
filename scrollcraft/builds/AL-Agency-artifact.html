@@ -869,30 +869,31 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
     .strip { -webkit-mask: none; mask: none; } .strip ul { flex-wrap: wrap; width: auto; padding-inline: var(--sc-gutter); } .strip li[aria-hidden] { display: none; }
   }
 
-  /* intro v3: peak lines draw, the logo assembles, a counter runs, then a small window opens onto the hero and grows to fill the screen */
+  /* intro v4: peak lines draw, the logo is drawn as an outline and fills up with the counter, then a circle opens on the hero and grows to fill the screen */
   .intro { position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; }
-  .intro__frame { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-50%, -50%); border-radius: 22px; box-shadow: 0 0 0 200vmax #0D1F37;
-    animation: introOpen 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 2s forwards, introGrow 1s cubic-bezier(0.76, 0, 0.24, 1) 2.8s forwards; }
-  .intro__frame::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid #FF5A26; opacity: 0; animation: introRing 1.5s ease 2s forwards; }
-  .intro__navy { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; animation: introLayerOut 0.4s ease 1.92s forwards; }
+  .intro__frame { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 200vmax #0D1F37;
+    animation: introOpen 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 2.05s forwards, introGrow 1.05s cubic-bezier(0.76, 0, 0.24, 1) 2.75s forwards; }
+  .intro__frame::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid #FF5A26; opacity: 0; animation: introRing 1.5s ease 2.05s forwards; }
+  .intro__frame::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(221,213,203,0.5); opacity: 0; animation: introRing 1.2s ease 2.15s forwards; }
+  .intro__navy { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; animation: introLayerOut 0.4s ease 1.95s forwards; }
   .intro__lines { position: absolute; left: 50%; bottom: 0; width: max(120vw, 150vh); height: 100%; transform: translateX(-50%); }
   .intro__lines path { fill: none; stroke: #92A6C6; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: introDraw 1.5s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
   .intro__lines path:nth-child(1) { stroke-opacity: 0.32; animation-delay: 0.05s; } .intro__lines path:nth-child(2) { stroke-opacity: 0.25; animation-delay: 0.16s; }
   .intro__lines path:nth-child(3) { stroke-opacity: 0.19; animation-delay: 0.27s; } .intro__lines path:nth-child(4) { stroke-opacity: 0.14; animation-delay: 0.38s; }
   .intro__lines path:nth-child(5) { stroke-opacity: 0.1; animation-delay: 0.49s; } .intro__lines path:nth-child(6) { stroke-opacity: 0.07; animation-delay: 0.6s; }
-  .intro__mark { position: relative; display: grid; justify-items: center; gap: clamp(18px, 3vh, 34px); animation: introMarkOut 0.5s cubic-bezier(0.6, 0, 0.3, 1) 1.78s forwards; }
-  .intro__logo { width: min(52vw, 440px); height: auto; fill: #DDD5CB; overflow: hidden; display: block; filter: drop-shadow(0 18px 26px rgba(3,10,22,0.55)); }
-  .intro__logo path { animation: introIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .intro__logo .p1 { --ix: 0px; --iy: 190px; animation-delay: 0.25s; }
-  .intro__logo .p2 { --ix: 0px; --iy: -190px; animation-delay: 0.4s; }
-  .intro__logo .p3 { --ix: 0px; --iy: 190px; animation-delay: 0.58s; }
-  .intro__logo .p4 { --ix: 160px; --iy: 0px; animation: introIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.82s both, introBar 1.1s ease 0.82s both; }
+  .intro__mark { position: relative; display: grid; justify-items: center; gap: clamp(18px, 3vh, 34px); animation: introMarkOut 0.5s cubic-bezier(0.6, 0, 0.3, 1) 1.82s forwards; }
+  .intro__logobox { position: relative; width: min(52vw, 440px); }
+  .intro__logo { width: 100%; height: auto; display: block; overflow: visible; }
+  .intro__logo--line path { fill: none; stroke: #DDD5CB; stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: introDraw 1s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+  .intro__logo--line .p1 { animation-delay: 0.15s; } .intro__logo--line .p2 { animation-delay: 0.3s; } .intro__logo--line .p3 { animation-delay: 0.45s; } .intro__logo--line .p4 { animation-delay: 0.6s; }
+  .intro__logo--fill { position: absolute; inset: 0; fill: #DDD5CB; clip-path: inset(100% 0 0 0); filter: drop-shadow(0 18px 26px rgba(3,10,22,0.55)); animation: introFill 1.5s cubic-bezier(0.5, 0, 0.15, 1) 0.45s forwards; }
+  .intro__logo--fill .p4 { animation: introBar 1.2s ease 0.9s both; }
   .intro__name { margin: 0; font-size: clamp(11px, 1.3vw, 16px); font-weight: 500; letter-spacing: 0.55em; text-indent: 0.55em; text-transform: uppercase; color: #AEB7C6; animation: introName 0.8s ease 1.2s both; }
   .intro__foot { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(20px, 5vh, 48px); display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 28px); animation: introFootOut 0.35s ease 1.8s forwards; }
   .intro__count { font: 200 clamp(2.2rem, 1.4rem + 3.4vw, 4.6rem)/0.9 var(--sc-font-display, Montserrat, sans-serif); letter-spacing: -0.04em; color: #DDD5CB; font-variant-numeric: tabular-nums lining-nums; min-width: 2.1ch; }
   .intro__bar { flex: 1; height: 2px; margin-bottom: 0.5em; background: rgba(146,166,198,0.25); overflow: hidden; }
   .intro__bar i { display: block; height: 100%; background: #FF5A26; transform-origin: 0 50%; animation: introLoad 1.85s cubic-bezier(0.5, 0, 0.15, 1) 0.1s both; }
-  @keyframes introIn { from { transform: translate(var(--ix), var(--iy)); } }
+  @keyframes introFill { to { clip-path: inset(0 0 0 0); } }
   @keyframes introBar { 0%, 45% { fill: #FF5A26; } 100% { fill: #DDD5CB; } }
   @keyframes introName { from { opacity: 0; letter-spacing: 0.95em; } }
   @keyframes introDraw { to { stroke-dashoffset: 0; } }
@@ -900,10 +901,9 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   @keyframes introFootOut { to { opacity: 0; transform: translateY(14px); } }
   @keyframes introMarkOut { to { opacity: 0; transform: scale(0.72); filter: blur(5px); } }
   @keyframes introLayerOut { to { opacity: 0; visibility: hidden; } }
-  @keyframes introOpen { to { width: min(46vw, 560px); height: min(27vw, 330px); } }
-  @keyframes introGrow { from { width: min(46vw, 560px); height: min(27vw, 330px); border-radius: 22px; } to { width: 102vw; height: 102vh; border-radius: 0; } }
+  @keyframes introOpen { to { width: 20vmin; height: 20vmin; } }
+  @keyframes introGrow { from { width: 20vmin; height: 20vmin; } to { width: 150vmax; height: 150vmax; } }
   @keyframes introRing { 0% { opacity: 0; } 25%, 60% { opacity: 1; } 100% { opacity: 0; } }
-  @media (max-width: 700px) { @keyframes introOpen { to { width: 62vw; height: 40vw; } } @keyframes introGrow { from { width: 62vw; height: 40vw; border-radius: 22px; } to { width: 102vw; height: 102vh; border-radius: 0; } } }
   /* the hero holds its own entrance until the curtain starts to lift */
   :root.has-intro .title .enter, :root.has-intro h1.pop .pop__big .l { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
@@ -927,23 +927,31 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .nums__grid { align-items: center; }
   #numbers > .wrap { padding-bottom: clamp(2.5rem, 9vw, 9rem); }
 </style>
+<script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+var r=document.documentElement,user=false,t0=performance.now(),until=t0+15000;
+var up=function(){if(user)return;var s=r.style.scrollBehavior;r.style.scrollBehavior='auto';if((window.pageYOffset||r.scrollTop||0)!==0){window.scrollTo(0,0);r.scrollTop=0;if(document.body)document.body.scrollTop=0;}r.style.scrollBehavior=s;};
+['wheel','touchstart','keydown','mousedown'].forEach(function(n){addEventListener(n,function(){user=true;},{passive:true,capture:true});});
+up();addEventListener('DOMContentLoaded',up);addEventListener('load',up);addEventListener('pageshow',up);
+addEventListener('scroll',function(){if(!user&&performance.now()<until)up();},{passive:true});
+(function hold(){up();if(!user&&performance.now()<until)requestAnimationFrame(hold);})();
+window.__alTop=up;window.__alTopDone=function(ms){up();until=Math.min(until,performance.now()+(ms||900));};})();</script>
 <div class="intro" aria-hidden="true">
   <div class="intro__frame"></div>
   <div class="intro__navy">
     <svg class="intro__lines" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice"><path pathLength="1" d="M60 700 L560 40 L960 700"/><path pathLength="1" d="M110 700 L560 110 L920 700"/><path pathLength="1" d="M160 700 L560 180 L880 700"/><path pathLength="1" d="M210 700 L560 250 L840 700"/><path pathLength="1" d="M260 700 L560 320 L800 700"/><path pathLength="1" d="M310 700 L560 390 L760 700"/></svg>
     <div class="intro__mark">
-      <svg class="intro__logo" viewBox="0 0 393 186"><path class="p1" d="M0 186h10L114 9l-5-9z"/><path class="p2" d="M109 0h12l84 186h-25z"/><path class="p3" d="M221 0h23v186h-23z"/><path class="p4" d="M244 177h149v9H244z"/></svg>
+      <div class="intro__logobox"><svg class="intro__logo intro__logo--line" viewBox="0 0 393 186"><path class="p1" pathLength="1" d="M0 186h10L114 9l-5-9z"/><path class="p2" pathLength="1" d="M109 0h12l84 186h-25z"/><path class="p3" pathLength="1" d="M221 0h23v186h-23z"/><path class="p4" pathLength="1" d="M244 177h149v9H244z"/></svg><svg class="intro__logo intro__logo--fill" viewBox="0 0 393 186"><path class="p1" d="M0 186h10L114 9l-5-9z"/><path class="p2" d="M109 0h12l84 186h-25z"/><path class="p3" d="M221 0h23v186h-23z"/><path class="p4" d="M244 177h149v9H244z"/></svg></div>
       <p class="intro__name">Marketing Agency</p>
     </div>
     <div class="intro__foot"><span class="intro__count">0</span><span class="intro__bar"><i></i></span></div>
   </div>
 </div>
 <script>(function(){var r=document.documentElement,i=document.querySelector('.intro');if(!i)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();return;}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();if(window.__alTopDone)window.__alTopDone(1500);return;}
 r.classList.add('has-intro');var go=function(){r.classList.remove('has-intro');};
 i.addEventListener('animationstart',function(e){if(e.animationName==='introOpen')go();});
-i.addEventListener('animationend',function(e){if(e.animationName==='introGrow'){go();i.remove();}});
-setTimeout(function(){go();if(i.parentNode)i.remove();},6000);
+i.addEventListener('animationend',function(e){if(e.animationName==='introGrow'){go();i.remove();if(window.__alTopDone)window.__alTopDone(900);}});
+setTimeout(function(){go();if(i.parentNode)i.remove();if(window.__alTopDone)window.__alTopDone(900);},7000);
 var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!i.parentNode)return;if(t0===null)t0=n;var k=Math.min(1,(n-t0-100)/D);if(k<0)k=0;k=1-Math.pow(1-k,3);c.textContent=Math.round(k*100);if(k<1)requestAnimationFrame(tick);})(performance.now());})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
