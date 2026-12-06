@@ -44,6 +44,18 @@ Source: Instagram reel DggL9gwqxbW by @kopp, "7 hero sections that don't feel li
 
 "Tested" here means run in headless Chromium at desktop and phone sizes with no errors. None was tested on a real phone or in Safari.
 
+## C. Prompt libraries and starters
+
+| Name | What it is | Cost | Status here |
+|---|---|---|---|
+| Getlayers (getlayers.ai), by Textura | A library of website templates, sections, 3D scenes, video backgrounds and gradients, each written as a long prompt to paste into a coding model. Layers seen in the reels include Relay, Lumen and AI Studio. | A curated set is free with the full prompt and a commercial licence. Paid plans, as listed on 6 Dec 2026: Unlimited $139, Unlimited Plus $199, Full Stack $249 (shown as reduced from $499), each a one-time lifetime price. Source code and their MCP server are Full Stack only. Nothing bought. | Five free full-site prompts are linked in `claude-skills-research.md` (dantora, forma, lumea, stackside, stride). None built here. |
+| AI Design Vault, by Textura | A free project harness: conventions, skills, subagents and slash commands for building animation-heavy sites in any framework. | Free, public domain | Saved as `kits/textura-ai-design-vault.zip`. Not active here because it adds hooks to Claude settings. Not tested. |
+| next16-claude-starter, by Textura | The same harness tied to Next.js 16. | Free, public domain | Not saved; clone github.com/textura-agency/next16-claude-starter when a Next.js project needs it. |
+
+## D. Principles worth keeping
+
+- **Recompose for the phone, do not shrink.** (Textura, reel DfK9uklOWJ_.) A 3D or cinematic hero designed on a wide screen and scaled down ends up with a tiny object and the headline on top of it. For the phone, direct the scene again: move the camera closer, shift the object to fill the tall frame, give the text its own zone, and switch the interaction from cursor to touch or tilt. The AL site follows a simpler form of this: on phones it drops the liquid shader and repositions the 3D logo.
+
 ## Related
 
 - Site menus: the `navigation-patterns` skill (ten menus, each with a tested build).

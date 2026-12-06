@@ -51,6 +51,7 @@ Do not consult it for file searches, small edits, formatting, running tests, rou
 | `skill-zips/`, `tools/build-skill-zips.py` | One upload zip per skill for claude.ai (Customize, Skills), rebuilt by the script | Uploading is done by the owner; rebuild after changing a skill |
 | `global/cloud-setup.sh` | Short standing instructions written to `~/.claude/CLAUDE.md` by the cloud environment's setup script | Saved on the "Claude tradovate" environment and confirmed in a fresh session; not on "Default" |
 | `.mcp.json` | Shared MCP servers for sessions on this repo | Each session asks before enabling them |
+| `kits/` | Project starters kept as zips, not active here (currently Textura's AI Design Vault) | Scanned, not tested. See `kits/README.md` |
 | `trading-bot/` | A third-party stock bot, recorded as a bare git link with no `.gitmodules` | Its contents are not in a fresh clone. Re-clone `renee-jia/trading-bot` if needed |
 
 The published dashboard for all of this is a private artifact, "Estithmar AI Stack". Update it in place when the setup changes; do not create a second one.
