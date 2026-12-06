@@ -108,11 +108,20 @@ else
   skip "design plugins" "needs the claude command and the cloned repo"
 fi
 
+echo "Claude skills (copied into ~/.claude/skills so every Claude Code session on this Mac has them)"
+if [ -n "$REPO_ROOT" ] && [ -d "$REPO_ROOT/.claude/skills" ]; then
+  step "copy repo skills to ~/.claude/skills" bash -c "mkdir -p '$HOME/.claude/skills' && cp -R '$REPO_ROOT/.claude/skills/.' '$HOME/.claude/skills/'"
+  step "motion skill: node dependency" bash -c "cd '$HOME/.claude/skills/motion' && npm install --no-audit --no-fund"
+else
+  skip "Claude skills" "needs the cloned repo"
+fi
+
 echo "Automation, video and slides"
 step "n8n" bash -c "command -v n8n >/dev/null || npm install -g n8n"
 MEDIA="$STACK/media-venv"
 step "media python env" bash -c "[ -x '$MEDIA/bin/python' ] || '$PY' -m venv '$MEDIA'"
 step "manim + python-pptx" "$MEDIA/bin/pip" install --quiet manim python-pptx
+step "motion skill: python packages" "$MEDIA/bin/pip" install --quiet numpy Pillow opencv-python-headless
 
 echo
 echo "Done: ${#OK[@]} ok, ${#FAILED[@]} failed, ${#SKIPPED[@]} skipped. Full log: $LOG"
