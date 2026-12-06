@@ -943,6 +943,40 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .cform__wa { font-weight: 700; }
   .cform__note { margin: 0; min-height: 1.4em; font-weight: 600; }
   @media (max-width: 860px) { .cform { grid-template-columns: minmax(0, 1fr); } }
+
+  /* v29: phone layout, directed for a tall narrow screen */
+  @media (max-width: 860px) {
+    /* top bar: a solid band so page text never shows through the logo and menu */
+    .folio::before { inset: 0 0 -1.1rem 0; background: linear-gradient(#0D1F37 72%, rgba(13,31,55,0)); }
+    :root[data-ground="light"] .folio::before { background: linear-gradient(#F1F3F6 72%, rgba(241,243,246,0)); }
+    :root[data-ground="pop"] .folio::before { background: linear-gradient(#FF5A26 72%, rgba(255,90,38,0)); }
+    .island__where { font-size: 12px !important; }
+    /* hero: no dead space under the buttons */
+    .title { min-height: 0; padding-bottom: clamp(5.5rem, 16vh, 8rem); }
+    /* services: every line readable, the centred one still lights up */
+    .services .rows > div { transform: none; padding-block: 1rem; }
+    .services .rows dt { opacity: 0.82; font-size: clamp(1.45rem, 1rem + 2.4vw, 2rem); }
+    .services .rows dd { opacity: 0.78; }
+    .services .rows > div.act dt { transform: none; }
+    /* process: five steps stacked, no sideways travel */
+    #process { height: auto !important; min-height: 0 !important; padding-block: clamp(4.5rem, 12vh, 7rem); }
+    #process [data-sc-stage] { position: static !important; height: auto !important; overflow: visible !important; }
+    #process .rail { flex-direction: column; align-items: stretch; width: auto; height: auto; gap: 1.1rem; transform: none !important; }
+    #process .rail > * { width: auto; padding-right: 0; }
+    #process .rail__lead { padding: 0 0 1.4rem; }
+    #process .rail > .step { opacity: 1; transform: none !important; padding: 3.2rem 1.4rem 1.5rem; height: auto !important; min-height: 0 !important; align-content: start; }
+    #process .step h3 { transform: none; font-size: 1.9rem; }
+    #process .step::before { transform: scaleX(1); } #process .step::after { transform: scale(1); }
+    #process .rail__end { padding-top: 1.6rem; display: grid; gap: 1.1rem; justify-items: start; }
+    /* sectors and numbers */
+    .lgs { gap: 0.8rem 1.3rem; } .lg { font-size: 0.86rem; }
+    .nums__list li { padding-block: 0.8rem; }
+    /* contact: links big enough for a thumb */
+    .contacts > div { align-items: center; padding-block: 0.35rem; }
+    .contacts a { display: inline-block; padding-block: 0.7rem; }
+    .title__acts .link, .cform__wa { display: inline-block; padding-block: 0.75rem; }
+    .colophon { padding-block: 5.5rem 2.5rem; }
+  }
 </style>
 <script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
 var r=document.documentElement,user=false,t0=performance.now(),until=t0+15000;
