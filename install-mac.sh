@@ -127,6 +127,16 @@ MEDIA="$STACK/media-venv"
 step "media python env" bash -c "[ -x '$MEDIA/bin/python' ] || '$PY' -m venv '$MEDIA'"
 step "manim + python-pptx" "$MEDIA/bin/pip" install --quiet manim python-pptx
 step "motion skill: python packages" "$MEDIA/bin/pip" install --quiet numpy Pillow opencv-python-headless
+step "yt-dlp (video downloader)" "$MEDIA/bin/pip" install --quiet yt-dlp
+step "whisper (speech to text; large download)" "$MEDIA/bin/pip" install --quiet openai-whisper
+# The "Motion Video Director" skill has no licence, so it is not stored in this repository.
+# It is copied straight from its own downloaded repository onto this Mac only, unchanged.
+MVD="$STACK/video-repos/mattypark_Motion-graphics-skill/skills/motion-video-director"
+if [ -d "$MVD" ]; then
+  step "motion-video-director skill (this Mac only)" bash -c "mkdir -p '$HOME/.claude/skills' && rm -rf '$HOME/.claude/skills/motion-video-director' && cp -R '$MVD' '$HOME/.claude/skills/motion-video-director'"
+else
+  skip "motion-video-director skill" "its repository was not downloaded"
+fi
 
 echo
 echo "Done: ${#OK[@]} ok, ${#FAILED[@]} failed, ${#SKIPPED[@]} skipped. Full log: $LOG"

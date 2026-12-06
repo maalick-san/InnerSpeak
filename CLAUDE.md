@@ -43,7 +43,7 @@ Do not consult it for file searches, small edits, formatting, running tests, rou
 
 | Path | What it is | State |
 |---|---|---|
-| `.claude/skills/` | 24 skills. Hallmark and Unslop were added here as plain skills on 6 Dec 2026 (copied from their upload zips; licences MIT and CC-BY-4.0), because the three plugins declared in `.claude/settings.json` (Hallmark, Unslop, MotionSites) do NOT load in a fresh cloud session: confirmed on 2 Dec 2026. MotionSites still works only where it is installed as a plugin | Each skill ends with a line saying what has been tested |
+| `.claude/skills/` | 33 skills. Nine were added on 6 Dec 2026 from a list of video repositories, as grouped packs so the skill list stays short: `ffmpeg-skill`, `ffmpeg-usage`, `ghost-editor`, `shorts`, `threejs-r186` (13 guides), `threejs-r160-pack` (24 guides), `video-explainers` (6 guides), `hyperframes` (9 guides), `iart-motion-skills` (a directory). Do not split the packs into separate skills: the session skill list is already over budget and the Estithmar skills must keep triggering. Hallmark and Unslop were added here as plain skills on 6 Dec 2026 (copied from their upload zips; licences MIT and CC-BY-4.0), because the three plugins declared in `.claude/settings.json` (Hallmark, Unslop, MotionSites) do NOT load in a fresh cloud session: confirmed on 2 Dec 2026. MotionSites still works only where it is installed as a plugin | Each skill ends with a line saying what has been tested |
 | `claude-skills-research.md` | Record of every saved reel and link: what it named, what was installed, what was left out and why, and skill test results | Keep it current when new links are processed |
 | `install-mac.sh` | One script that installs the whole setup on a Mac into `~/ai-stack` | Syntax-checked. `~/ai-stack` exists on the owner's Mac, so it has been run at least in part; results unconfirmed |
 | `nq-pb-bot/` | NQ futures bot for the PB Trading (Patrick and Blake) sweep, inverted fair value gap, retest model; prop-evaluation simulator; backtester | Backtest only, no live execution. 11 trades in 60 days, 27% winners, -2.1R |
@@ -90,6 +90,12 @@ Several skills trigger on "build a website". Pick deliberately and say which one
 | Video upscale or aspect-ratio change | `ltx-video` (needs `LTX_API_KEY`, paid) |
 | App Store listing | `app-store-assets` (untested) |
 | UI components from 21st.dev | the `21st-*` skills (need `21st login`) |
+| Cutting, joining, captioning, reframing or exporting an existing video or audio file | `ffmpeg-skill` (one real cut tested); `ffmpeg-usage` for plain ffmpeg recipes |
+| Turning a raw talking-head phone recording into a vertical reel | `ghost-editor` (not run) |
+| Cutting a long video into vertical short clips | `shorts` (not run; wants a GPU) |
+| An explainer video, b-roll over a talking head, or sound effects | `video-explainers` (not run) |
+| A video rendered from HTML with HeyGen HyperFrames | `hyperframes` (command-line tool responds; no render run) |
+| three.js or React Three Fiber code | `threejs-r186`, then `threejs-r160-pack`. The AL site runs r128: check the API first |
 | A short motion graphic, logo animation or promo made in code | `motion` (example render tested at 1080p; instructions are in Chinese) |
 | Reviewing animation timing, easing, hit areas and other interface details against written rules | `userinterface-wiki` |
 | Study how a shipped site, app or game is built, or rebuild your own | `craft-anything` (needs its command-line tool; setup check only) |
