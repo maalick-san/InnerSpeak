@@ -117,6 +117,11 @@ else
 fi
 
 echo "Automation, video and slides"
+if [ -n "$REPO_ROOT" ] && [ -f "$REPO_ROOT/tools/download-video-repos.sh" ]; then
+  step "video repos (15, download only, about 720 MB)" bash "$REPO_ROOT/tools/download-video-repos.sh" "$STACK/video-repos"
+else
+  skip "video repos" "needs the cloned repo"
+fi
 step "n8n" bash -c "command -v n8n >/dev/null || npm install -g n8n"
 MEDIA="$STACK/media-venv"
 step "media python env" bash -c "[ -x '$MEDIA/bin/python' ] || '$PY' -m venv '$MEDIA'"
