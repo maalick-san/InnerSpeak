@@ -43,7 +43,7 @@ Do not consult it for file searches, small edits, formatting, running tests, rou
 
 | Path | What it is | State |
 |---|---|---|
-| `.claude/skills/` | 22 skills. Three plugins (Hallmark, Unslop, MotionSites) are declared in `.claude/settings.json`, but a fresh cloud session does NOT load them: confirmed on 2 Dec 2026. Hallmark and Unslop are packaged as account skills in `skill-zips/`; MotionSites works only where it is installed as a plugin | Each skill ends with a line saying what has been tested |
+| `.claude/skills/` | 24 skills. Hallmark and Unslop were added here as plain skills on 6 Dec 2026 (copied from their upload zips; licences MIT and CC-BY-4.0), because the three plugins declared in `.claude/settings.json` (Hallmark, Unslop, MotionSites) do NOT load in a fresh cloud session: confirmed on 2 Dec 2026. MotionSites still works only where it is installed as a plugin | Each skill ends with a line saying what has been tested |
 | `claude-skills-research.md` | Record of every saved reel and link: what it named, what was installed, what was left out and why, and skill test results | Keep it current when new links are processed |
 | `install-mac.sh` | One script that installs the whole setup on a Mac into `~/ai-stack` | Syntax-checked. `~/ai-stack` exists on the owner's Mac, so it has been run at least in part; results unconfirmed |
 | `nq-pb-bot/` | NQ futures bot for the PB Trading (Patrick and Blake) sweep, inverted fair value gap, retest model; prop-evaluation simulator; backtester | Backtest only, no live execution. 11 trades in 60 days, 27% winners, -2.1R |
