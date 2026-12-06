@@ -85,6 +85,7 @@ Several skills trigger on "build a website". Pick deliberately and say which one
 | A site menu | `navigation-patterns` |
 | A brand book, or a self-serve brand asset tool | `brand-guidelines-system`, `brand-tool-builder` |
 | Naming a visual style or adding an effect library | `design-vocabulary` |
+| Picking a whole-page idea or an opening animation from the saved references | `design-vocabulary` (its `site-patterns.md` library: ten showcase pages, seven opening sequences) |
 | Video upscale or aspect-ratio change | `ltx-video` (needs `LTX_API_KEY`, paid) |
 | App Store listing | `app-store-assets` (untested) |
 | UI components from 21st.dev | the `21st-*` skills (need `21st login`) |

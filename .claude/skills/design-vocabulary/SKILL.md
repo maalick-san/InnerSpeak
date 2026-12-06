@@ -61,4 +61,8 @@ Pick two or three references, then say exactly what is liked in each (type, paci
 3. Compress every asset and report the before and after sizes.
 4. Judge the result like a designer: does it feel like the brand, is the motion considered. Give specific corrections.
 
+## Website design library
+
+When the user asks for a whole-page idea, an opening animation, or "a website like the ones I saved", read `site-patterns.md` in this skill folder first. It lists ten single-file showcase pages and seven opening sequences, with how each is built and which have been built and tested here.
+
 Names and lists compiled from public posts by @anthonyalxnder, @cindie.zhu, @itsmariahbrunner, @jackwatsondesigns, @textura.us, @nomadatoast and @marina_uiux.
