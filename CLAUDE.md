@@ -43,7 +43,7 @@ Do not consult it for file searches, small edits, formatting, running tests, rou
 
 | Path | What it is | State |
 |---|---|---|
-| `.claude/skills/` | 20 skills. Three plugins (Hallmark, Unslop, MotionSites) are declared in `.claude/settings.json`, but a fresh cloud session does NOT load them: confirmed on 2 Dec 2026. Hallmark and Unslop are packaged as account skills in `skill-zips/`; MotionSites works only where it is installed as a plugin | Each skill ends with a line saying what has been tested |
+| `.claude/skills/` | 22 skills. Three plugins (Hallmark, Unslop, MotionSites) are declared in `.claude/settings.json`, but a fresh cloud session does NOT load them: confirmed on 2 Dec 2026. Hallmark and Unslop are packaged as account skills in `skill-zips/`; MotionSites works only where it is installed as a plugin | Each skill ends with a line saying what has been tested |
 | `claude-skills-research.md` | Record of every saved reel and link: what it named, what was installed, what was left out and why, and skill test results | Keep it current when new links are processed |
 | `install-mac.sh` | One script that installs the whole setup on a Mac into `~/ai-stack` | Syntax-checked. `~/ai-stack` exists on the owner's Mac, so it has been run at least in part; results unconfirmed |
 | `nq-pb-bot/` | NQ futures bot for the PB Trading (Patrick and Blake) sweep, inverted fair value gap, retest model; prop-evaluation simulator; backtester | Backtest only, no live execution. 11 trades in 60 days, 27% winners, -2.1R |
@@ -89,6 +89,8 @@ Several skills trigger on "build a website". Pick deliberately and say which one
 | Video upscale or aspect-ratio change | `ltx-video` (needs `LTX_API_KEY`, paid) |
 | App Store listing | `app-store-assets` (untested) |
 | UI components from 21st.dev | the `21st-*` skills (need `21st login`) |
+| A short motion graphic, logo animation or promo made in code | `motion` (example render tested at 1080p; instructions are in Chinese) |
+| Reviewing animation timing, easing, hit areas and other interface details against written rules | `userinterface-wiki` |
 | Study how a shipped site, app or game is built, or rebuild your own | `craft-anything` (needs its command-line tool; setup check only) |
 
 ## Processing saved reels and links
