@@ -145,6 +145,7 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | image of 10 repos, 7 Dec 2026 | unknown ("You need these 10 repos") | ponytail, hallmark, last30days-skill, humanizer, impeccable, rea, graphify, taste-skill, Scrapling, diagram-design | see "Fourth batch" below |
 | YouTube short EvAFN-d-6eg | Andrew Bishop | Four prompting habits attributed to Karpathy | saved as `prompts/karpathy-four-prompting-tips.md`; nothing to install |
 | Dgo1wY4h8W9 | nick_saraev | "20 GitHub repos to turn Claude Code into a full design studio" | four of the five named were added; the full list is DM-only (comment "DESIGN") |
+| Dgk_TC4S8-g | nick_saraev | Unlimited SVG: Baidu model that redraws an image as an editable, layered SVG | Verified, not installed. Code github.com/baidu/Unlimited-SVG (MIT), model huggingface.co/baidu/Unlimited-SVG (MIT, one 6.7 GB file). Its scripts need an NVIDIA GPU (they call CUDA), so they do not run as written on a Mac or in this cloud session. A free browser demo exists as a Hugging Face Space (akhaliq/Unlimited-SVG): public service, so no Estithmar or client-confidential images. "Tiny, runs on your own computer" and "works on floor plans and CAD" are the creator's and Baidu's claims; not reproduced here. The link was readable from the video frames, so the "comment SVG" DM was not needed. |
 
 ## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
 
