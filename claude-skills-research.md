@@ -142,3 +142,32 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | DgZZmoWBEUT | nick_saraev | LTX Reframe | ltx-video |
 | DgWycI5PJTO | nick_saraev | LTX Upscale | ltx-video |
 | DgVLHffPwPU | nick_saraev | Stanford agents course | reference |
+| image of 10 repos, 7 Dec 2026 | unknown ("You need these 10 repos") | ponytail, hallmark, last30days-skill, humanizer, impeccable, rea, graphify, taste-skill, Scrapling, diagram-design | see "Fourth batch" below |
+| YouTube short EvAFN-d-6eg | Andrew Bishop | Four prompting habits attributed to Karpathy | saved as `prompts/karpathy-four-prompting-tips.md`; nothing to install |
+| Dgo1wY4h8W9 | nick_saraev | "20 GitHub repos to turn Claude Code into a full design studio" | four of the five named were added; the full list is DM-only (comment "DESIGN") |
+
+## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
+
+Every repository was cloned and its skill folder scanned for installers, settings changes, tracking and credential reads before copying. Only skill folders were copied. No hooks, plugins or installers were run.
+
+| Repository | Licence | Outcome |
+|---|---|---|
+| DietrichGebert/ponytail | MIT | Installed as `ponytail`, with its five companion skills as guides. Hooks and status line left out. Savings figures in its README are the author's. |
+| nutlope/hallmark | MIT | Already installed. The repository copy (v2.0.0) differs only by two header lines. |
+| mvanhorn/last30days-skill | MIT | Installed as `last30days` without media samples. It can read browser cookies and the Keychain with consent, and several sources need paid keys. Cautions are written into the skill. |
+| blader/humanizer | MIT | Not added: the claude.ai account already has a `humanizer` skill. |
+| pbakaus/impeccable | Apache 2.0 | Installed as `impeccable` (v4.13.1) from `plugin/skills/impeccable`. Its `hooks on` command edits Claude settings and was not run. |
+| morluto/rea (listed as "norluto/rea") | MIT | Installed as `reverse-engineer-anything` (skill folder only; the full repository is about 200 MB). Overlaps with `craft-anything`. |
+| Graphify-Labs/graphify | Apache 2.0 | Installed as `graphify` (skill folder only). Hooks left out. The Mac already had a graphify skill, which the installer now backs up before copying. |
+| senlindesign/taste-skill | none | Not stored here because it has no licence and this repository is public. `install-mac.sh` downloads it onto the Mac only. |
+| D4Vinci/Scrapling | BSD-3 | Installed as `scrapling-official`. Library not installed. |
+| cathrynlavery/diagram-design | MIT | Installed as `diagram-design`. |
+| anthropics/skills (frontend-design) | Apache 2.0 | Installed as `frontend-design`. |
+| nextlevelbuilder/ui-ux-pro-max-skill | MIT | Installed as `ui-ux-pro-max` (main skill only; six sibling skills left out). One style search run successfully. The "152K stars" in the reel is the creator's figure. |
+| google-labs-code/stitch-skills | Apache 2.0 | Installed as one pack, `stitch-skills`, 16 guides. Needs the Stitch MCP server. |
+| vercel-labs/agent-browser | Apache 2.0 | Installed as `agent-browser` (one file). Tool not installed. |
+| Astryx | | Already installed. |
+
+Not recovered from the reel: the unnamed repositories for cloning a site's design, UI components and cursor animations. They are sent by DM only.
+
+Test status: files copied and every skill header parsed. Only the `ui-ux-pro-max` search script was run. Nothing else in this batch has been used on real work.

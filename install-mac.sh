@@ -110,6 +110,9 @@ fi
 
 echo "Claude skills (copied into ~/.claude/skills so every Claude Code session on this Mac has them)"
 if [ -n "$REPO_ROOT" ] && [ -d "$REPO_ROOT/.claude/skills" ]; then
+  # Keep a dated copy of whatever skills are already on this Mac before anything is copied over them.
+  SKILLS_BACKUP="$HOME/.claude/skills-backup-$(date +%Y%m%d-%H%M%S)"
+  step "back up existing skills to $SKILLS_BACKUP" bash -c "if [ -d '$HOME/.claude/skills' ]; then cp -R '$HOME/.claude/skills' '$SKILLS_BACKUP'; fi"
   step "copy repo skills to ~/.claude/skills" bash -c "mkdir -p '$HOME/.claude/skills' && cp -R '$REPO_ROOT/.claude/skills/.' '$HOME/.claude/skills/'"
   step "motion skill: node dependency" bash -c "cd '$HOME/.claude/skills/motion' && npm install --no-audit --no-fund"
 else
@@ -136,6 +139,15 @@ if [ -d "$MVD" ]; then
   step "motion-video-director skill (this Mac only)" bash -c "mkdir -p '$HOME/.claude/skills' && rm -rf '$HOME/.claude/skills/motion-video-director' && cp -R '$MVD' '$HOME/.claude/skills/motion-video-director'"
 else
   skip "motion-video-director skill" "its repository was not downloaded"
+fi
+# The "taste" skill (senlindesign/taste-skill) has no licence either, so it is also not stored in this
+# repository. It is downloaded from its own repository onto this Mac only, unchanged.
+TASTE="$STACK/design-repos/senlindesign_taste-skill"
+step "taste skill: download" bash -c "mkdir -p '$STACK/design-repos' && { [ -d '$TASTE/.git' ] && git -C '$TASTE' pull -q --ff-only || git clone -q --depth 1 https://github.com/senlindesign/taste-skill '$TASTE'; }"
+if [ -f "$TASTE/SKILL.md" ]; then
+  step "taste skill (this Mac only)" bash -c "rm -rf '$HOME/.claude/skills/taste' && mkdir -p '$HOME/.claude/skills/taste' && cp -R '$TASTE/SKILL.md' '$TASTE/references' '$HOME/.claude/skills/taste/'"
+else
+  skip "taste skill" "its repository was not downloaded"
 fi
 
 echo
