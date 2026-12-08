@@ -25,3 +25,17 @@ The story improved but the transitions were too fast for 15 seconds:
 - Point the model at the real website so it learns the brand before writing.
 - Judge the first cut on story before polish.
 - Let the length grow a little rather than rushing transitions.
+
+## A shorter brief (added 8 Dec 2026)
+
+Source: Instagram reel DgqbSwStOOW by @therenderatelier. The creator's method, not tested here.
+
+Tell the model, in plain words:
+1. Exactly what the video says, word for word.
+2. How long it runs.
+3. The colours.
+4. How each word comes in, and how fast.
+
+Before any animation, ask for a mood board and two directions to choose from.
+
+Which tool: HyperFrames uses plain web code and is quicker to start (the `hyperframes` skill here). Remotion uses React and suits templates and 3D; it is not installed here and needs a paid company licence above a small team size. To copy the feel of a motion you like, give the reference video to the `reanimate` skill.
