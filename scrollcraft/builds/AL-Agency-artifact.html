@@ -538,7 +538,8 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .about__lead { grid-column: 1 / span 9; display: grid; gap: var(--sc-5); }
   #about.chapter { padding-block: clamp(6rem, 22vh, 13rem); }
   .about__mv { grid-column: 1 / span 6; display: grid; gap: var(--sc-6, 2rem); align-content: start; }
-  .about__mv div { border-left: 1px solid var(--sc-accent); padding-left: 1.4rem; display: grid; gap: 0.7rem; }
+  .about__mv div { display: grid; gap: 0.7rem; }
+  .about__mv { gap: clamp(2.2rem, 5vh, 3.4rem); }
   .values { grid-column: 8 / span 5; list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
   .values li { padding-block: 1.1rem; border-top: 1px solid var(--sc-hairline-strong); display: grid; gap: 0.25rem; }
   .values li:last-child { border-bottom: 1px solid var(--sc-hairline-strong); }
@@ -664,7 +665,8 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   @keyframes islandpop { 0% { scale: 1; } 38% { scale: 1.035; } 100% { scale: 1; } }
   .island__pill { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: var(--pw); height: var(--ph); margin: 0 auto; padding: 0 0.95rem 0 0.9rem; background: none; border: 0; color: inherit; cursor: pointer; font: 500 0.66rem/1 var(--sc-font-text); letter-spacing: 0.3em; text-transform: uppercase; border-radius: 1.33rem; }
   .island__pill:focus-visible { outline: 2px solid var(--pop); outline-offset: -4px; }
-  .island__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pop); box-shadow: 0 0 0 0 rgba(255,90,38,0.6); animation: beat 2.6s ease-out infinite; flex: none; }
+  .island__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pop); box-shadow: 0 0 0 0 rgba(255,90,38,0.6); flex: none; }
+  :root.menu-open .island__dot { animation: beat 900ms ease-out 1; }
   @keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(255,90,38,0.55); } 70%, 100% { box-shadow: 0 0 0 0.5rem rgba(255,90,38,0); } }
   .island__where { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: -0.3em; }
   .island__burger { position: relative; width: 1.05rem; height: 0.6rem; flex: none; }
@@ -769,8 +771,8 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .services .rows > div.act dt { opacity: 1; transform: translateX(clamp(0.6rem, 1.6vw, 1.6rem)); color: var(--sc-accent); font-weight: 400; }
   .services .rows > div.act dd { opacity: 1; transform: none; color: var(--sc-ink); }
   .services .rows > div.act::after { transform: scaleX(1); }
-  .formats { margin: clamp(2.5rem, 7vh, 4.5rem) 0 0; display: grid; grid-template-columns: auto minmax(0, 46ch); gap: 1.2rem; align-items: baseline; }
-  .formats b { font: 200 3.4rem/1 var(--sc-font-display); color: var(--sc-accent); }
+  .formats { margin: clamp(2.5rem, 7vh, 4.5rem) 0 0; max-width: 52ch; }
+  .formats b { font-weight: 600; color: inherit; }
   @media (max-width: 860px) {
     .services .rows > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
     .services .rows dd { opacity: 0.4; transform: none; }
@@ -821,7 +823,7 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
   .rows > div::after, .contacts > div::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--sc-accent); transform: scaleX(0); transform-origin: left; transition: transform 520ms var(--sc-ease-out); }
   .rows dt, .contacts dt, .sectors td:first-child { transition: transform 280ms var(--sc-ease-out), color 280ms var(--sc-ease-out); }
   .rows dd { transition: color 280ms var(--sc-ease-out); }
-  .sectors td { opacity: 0; transform: translateY(14px); transition: opacity 600ms var(--sc-ease-out), transform 700ms var(--sc-ease-out), color 240ms var(--sc-ease-out); }
+  .sectors td { transition: transform 700ms var(--sc-ease-out), color 240ms var(--sc-ease-out); }
   .sectors.is-in td { opacity: 1; transform: none; }
   .sectors tr:nth-child(1) td { transition-delay: 40ms; } .sectors tr:nth-child(2) td { transition-delay: 100ms; } .sectors tr:nth-child(3) td { transition-delay: 160ms; } .sectors tr:nth-child(4) td { transition-delay: 220ms; } .sectors tr:nth-child(5) td { transition-delay: 280ms; } .sectors tr:nth-child(6) td { transition-delay: 340ms; } .sectors tr:nth-child(7) td { transition-delay: 400ms; }
 
@@ -1083,8 +1085,8 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
   <section class="chapter g-dark services" data-sc-act="flow" data-ground="dark" data-chapter="Services" id="services">
     <div class="wrap z services__grid">
       <div>
-        <h2 data-rise class="serif h-xl" data-sc-in>Eleven services, <em>in-house.</em></h2>
-        <p class="body services__intro" data-sc-in>We craft innovative advertising and media strategies designed to amplify your brand's presence and connect with your audience effectively.</p>
+        <h2 data-rise class="serif h-xl" data-sc-in>Eleven services, in-house.</h2>
+        <p class="body services__intro">We craft innovative advertising and media strategies designed to amplify your brand's presence and connect with your audience effectively.</p>
         <dl class="rows">
           <div><dt>Digital Marketing &amp; Strategy</dt><dd>Comprehensive plans to achieve business goals using online channels, focusing on audience reach and brand visibility.</dd></div>
           <div><dt>Design &amp; Branding</dt><dd>Creating the perfect brand identity from logo design to comprehensive guidelines that achieve your long-term goals.</dd></div>
@@ -1098,7 +1100,7 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
           <div><dt>Websites</dt><dd>Bilingual websites, designed and maintained.</dd></div>
           <div><dt>Cyber Security</dt><dd>Protection for your sites, accounts and data.</dd></div>
         </dl>
-        <p class="formats" data-sc-in><b>8</b><span class="small">formats we produce: expert explainers, presenter reels, CGI and AI visuals, campaign design, corporate films, scripted skits, motion graphics, events and on-site coverage.</span></p>
+        <p class="formats"><span class="small"><b>Formats we produce:</b> expert explainers, presenter reels, CGI and AI visuals, campaign design, corporate films, scripted skits, motion graphics, events and on-site coverage.</span></p>
       </div>
 
     </div>
@@ -1108,7 +1110,7 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
   <section class="g-dark alt" data-sc-act="pan" data-sc-span="4.4" data-ground="dark" data-chapter="Process" id="process">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04">
-        <div class="rail__lead"><h2 data-rise class="serif h-xl">How a project <em>runs.</em></h2></div>
+        <div class="rail__lead"><h2 data-rise class="serif h-xl">How a project runs.</h2></div>
         <article class="step"><h3>Listen</h3><p class="body">Goals, audience and deadline, in one call.</p></article>
         <article class="step"><h3>Plan</h3><p class="body">Channels, KPIs and budget, agreed upfront.</p></article>
         <article class="step"><h3>Create</h3><p class="body">Shoots, design and copy, made in-house.</p></article>
@@ -1143,11 +1145,11 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
   <section class="chapter g-light alt" data-ground="light" data-chapter="Numbers" id="numbers">
     <div class="wrap z">
       <div class="nums__grid">
-        <div data-sc-in>
+        <div>
           <p class="nums__big"><span data-sc-count="0 128" data-sc-count-ms="1500">128</span>+</p>
           <p class="serif h-md" style="margin-top:1.2rem">brands built</p>
         </div>
-        <ul class="nums__list" data-sc-in data-sc-stagger="50">
+        <ul class="nums__list">
           <li><b><span data-sc-count="0 60">60</span>+</b><span>clients served</span></li>
         </ul>
       </div>
@@ -1165,7 +1167,7 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
         <h2 class="pop" data-m aria-label="Let's make it loud and clear."><span class="pop__a" aria-hidden="true">Let's make it</span><span class="pop__big" aria-hidden="true"><span class="l" style="--i:0">l</span><span class="l" style="--i:1">o</span><span class="l" style="--i:2">u</span><span class="l" style="--i:3">d</span></span><span class="pop__b" aria-hidden="true">and clear.</span></h2>
         <a class="btn" href="https://wa.me/962793312210" target="_blank" rel="noopener" data-sc-magnet="0.22"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat on WhatsApp</a>
       </div>
-      <dl class="contacts" data-sc-in>
+      <dl class="contacts">
         <div><dt class="caps">WhatsApp</dt><dd><a href="https://wa.me/962793312210" target="_blank" rel="noopener">wa.me/962793312210</a></dd></div>
         <div><dt class="caps">Phone</dt><dd><a href="tel:+962793312210">+962 79 331 2210</a></dd></div>
         <div><dt class="caps">Email</dt><dd><a href="mailto:Al.agencyys@gmail.com">Al.agencyys@gmail.com</a></dd></div>
@@ -1173,7 +1175,7 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
         <div><dt class="caps">Instagram</dt><dd><a href="https://www.instagram.com/alagencyy/" target="_blank" rel="noopener">@alagencyy</a></dd></div>
       </dl>
     </div>
-    <div class="wrap z cform-wrap" data-sc-in>
+    <div class="wrap z cform-wrap">
       <form class="cform" id="cform" novalidate>
         <div class="cform__head"><p class="caps">Write to us</p><h3 class="serif h-md">Tell us about your brand.</h3></div>
         <label class="cform__f"><span class="caps">Your name</span><input type="text" name="name" autocomplete="name" required></label>
