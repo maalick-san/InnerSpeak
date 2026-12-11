@@ -56,6 +56,36 @@ Source: Instagram reel DggL9gwqxbW by @kopp, "7 hero sections that don't feel li
 
 - **Recompose for the phone, do not shrink.** (Textura, reel DfK9uklOWJ_.) A 3D or cinematic hero designed on a wide screen and scaled down ends up with a tiny object and the headline on top of it. For the phone, direct the scene again: move the camera closer, shift the object to fill the tall frame, give the text its own zone, and switch the interaction from cursor to touch or tilt. The AL site follows a simpler form of this: on phones it drops the liquid shader and repositions the 3D logo.
 
+## E. Liquid glass components (twelve)
+
+Source: Instagram reel DgzF2HQTq4C by @muhammadalim_s, "Liquid Glass Components", 11 Dec 2026. Small interface parts where the glass bends the background like a real lens instead of blurring it. The creator says they use WebGL refraction (Snell's law), no framework, 16 KB, 60 frames a second; those figures are the creator's and were not measured. The reel shows 12 and the caption offers 16. The code is sent only by DM after following and commenting "CRYSTAL", so it is not in this repository. Notes below were read from the video frames. None has been rebuilt or tested here.
+
+| # | Name | What the visitor sees | Good for |
+|---|---|---|---|
+| 1 | Optical Loupe ("Pure Refraction") | A round lens follows the pointer and bends the text and background under it, clear in the centre with a thick bright rim. | A hero headline, a single showpiece |
+| 2 | Live Switch | A glass card with an on/off toggle; the knob springs across and light wraps the rim. | Settings, status cards |
+| 3 | AirDrop Beam | A pill button launches a glass orb upward with pulse rings, then reads "Delivered". | Send, share, submit |
+| 4 | Vault Tumbler | An "Unlock" pill splits into three pieces, a dial turns in steps, and it closes as unlocked. | Sign-in, reveal, gated content |
+| 5 | Magnetic Dock Nav | A glass bar (Home, Work, Labs, Info) with a second lens that slides inside it to the chosen item. | A site menu |
+| 6 | Liquid Select | A drop-down whose menu grows out of the trigger. | Choosing a plan, model or option |
+| 7 | Liquid Compass | A dial you drag; the needle swings with weight and a heading readout updates. | Direction, a playful control |
+| 8 | Range Scrubber | A slider that lifts a small glass readout with the value as you drag. | Volume, price range, timeline |
+| 9 | Cloud Drop | An "Upload" pill that fills with a rising wave of colour while syncing. | File upload, progress |
+| 10 | Rolling Stepper | Minus and plus glass buttons with a number that rolls between values. | Quantity, counters |
+| 11 | Glass Spotlight | A command bar you can type in, with a results list that opens below. | Site search, quick actions |
+| 12 | Card Stack | Three notification cards that fan apart from one. | Activity feeds, alerts |
+| 13 | Radial Orbit | One orb that bursts into four floating round controls. | A compact action menu |
+
+(The transcript counts the stepper and command bar among the twelve and calls the last two "not buttons"; thirteen names appear on screen.)
+
+How it is built, as shown in the reel's code panels: each part is a custom element wrapping normal HTML (`<liquid-glass backdrop="..." sheen="0.84">`), loaded from one script module. A shader refracts a backdrop image through a front and a rear surface with an index of refraction of 1.54, and motion uses spring-style easing. Properties such as dome height, frost and tint are set as CSS variables.
+
+Before using the idea:
+- The glass refracts a known backdrop image, so it suits a section with a fixed background more than a page of scrolling text.
+- Plan a plain fallback for devices where WebGL does not start, and a reduced-motion version.
+- Glass over a busy background hurts legibility. Check text contrast.
+- A free alternative that is already recorded here: see the liquid glass entries in the main file of this skill.
+
 ## Related
 
 - Site menus: the `navigation-patterns` skill (ten menus, each with a tested build).
