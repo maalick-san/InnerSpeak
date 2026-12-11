@@ -979,6 +979,16 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
     .title__acts .link, .cform__wa { display: inline-block; padding-block: 0.75rem; }
     .colophon { padding-block: 5.5rem 2.5rem; }
   }
+
+  /* v31: two code-rendered loops. Posters show until the clip is in view; no clip plays under reduced motion. */
+  .broll { display: block; width: 100%; height: 100%; object-fit: cover; background: #0D1F37; pointer-events: none; }
+  /* The band is cut to the same peak as every section edge: apex at 61%, above the moving background. */
+  .reelband { --pk: clamp(56px, 10vw, 168px); position: relative; height: clamp(15rem, 46vh, 32rem); background: transparent; }
+  main > section.reelband::before { display: none; }
+  .reelband .broll { position: absolute; left: 0; top: calc(-1 * var(--pk)); width: 100%; height: calc(100% + var(--pk)); z-index: 2; clip-path: polygon(0 var(--pk), 61% 0, 100% var(--pk), 100% 100%, 61% calc(100% - var(--pk)), 0 100%); }
+  .nums__reel { aspect-ratio: 4 / 5; width: clamp(13rem, 22vw, 21rem); justify-self: end; overflow: hidden; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  @media (min-width: 861px) { .nums__grid { grid-template-columns: auto minmax(0, 1fr) auto; } }
+  @media (max-width: 860px) { .nums__reel { width: min(46vw, 11rem); justify-self: start; margin-top: 0.5rem; } .reelband { height: clamp(12rem, 34vh, 18rem); } }
 </style>
 <script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
 var r=document.documentElement,user=false,t0=performance.now(),until=t0+15000;
@@ -1081,6 +1091,11 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
     </div>
   </section>
 
+  <!-- 2b LIGHT BAND -->
+  <section class="reelband" data-ground="dark" data-chapter="" aria-hidden="true">
+    <video class="broll broll--band" muted playsinline loop preload="none" poster="media/al-keylight.jpg" aria-hidden="true" tabindex="-1"><source src="media/al-keylight.webm" type="video/webm"><source src="media/al-keylight.mp4" type="video/mp4"></video>
+  </section>
+
   <!-- 3 SERVICES -->
   <section class="chapter g-dark services" data-sc-act="flow" data-ground="dark" data-chapter="Services" id="services">
     <div class="wrap z services__grid">
@@ -1152,6 +1167,7 @@ var c=i.querySelector('.intro__count'),t0=null,D=1850;(function tick(n){if(!c||!
         <ul class="nums__list">
           <li><b><span data-sc-count="0 60">60</span>+</b><span>clients served</span></li>
         </ul>
+        <div class="nums__reel" aria-hidden="true"><video class="broll broll--panel" muted playsinline loop preload="none" poster="media/al-silver.jpg" aria-hidden="true" tabindex="-1"><source src="media/al-silver.webm" type="video/webm"><source src="media/al-silver.mp4" type="video/mp4"></video></div>
       </div>
 
     </div>
@@ -2815,6 +2831,23 @@ ScrollCraft.mount(document.body);
     window.location.href = href; });
   wa.addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; }
     wa.href = 'https://wa.me/962793312210?text=' + encodeURIComponent(text()); note.textContent = 'WhatsApp should open with the message ready to send.'; });
+})();
+</script>
+
+<script>
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('video.broll'));
+  if (!vids.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: '120px 0px' });
+  vids.forEach(function (v) { v.muted = true; io.observe(v); });
 })();
 </script>
 
