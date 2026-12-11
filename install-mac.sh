@@ -158,6 +158,15 @@ if [ -f "$EXPECT/SKILL.md" ]; then
 else
   skip "expectation skill" "its repository was not downloaded"
 fi
+# Engineering repositories from the "four horsemen" reel. Download only: nothing here is installed
+# into Claude and none of their own installers are run. gstack is about 150 MB.
+ENG="$STACK/engineering-repos"
+step "engineering repos folder" mkdir -p "$ENG"
+for r in garrytan/gstack cursor/plugins mattpocock/skills; do
+  d="$ENG/$(echo "$r" | tr '/' '_')"
+  step "download $r" bash -c "[ -d '$d/.git' ] && git -C '$d' pull -q --ff-only || git clone -q --depth 1 https://github.com/$r '$d'"
+done
+step "download Karpathy LLM Wiki note" bash -c "curl -fsSL -o '$ENG/karpathy-llm-wiki.md' https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw"
 
 echo
 echo "Done: ${#OK[@]} ok, ${#FAILED[@]} failed, ${#SKIPPED[@]} skipped. Full log: $LOG"

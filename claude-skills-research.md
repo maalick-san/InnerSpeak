@@ -152,6 +152,8 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | DgzF2HQTq4C | muhammadalim_s | Twelve "liquid glass" interface components with real WebGL refraction | Added to the website design library as section E of `.claude/skills/design-vocabulary/site-patterns.md` (names, behaviour and build notes read from the frames). The code is DM-only (follow and comment "CRYSTAL") and was not recovered. "16 KB, 60 fps, zero frameworks" are the creator's figures. Nothing built or tested. |
 | DgJsZRpztOv | muhammadalim_s | "20 AI tells" on a website and six steps to an editorial hero | Added to the website design library as section F of `.claude/skills/design-vocabulary/site-patterns.md`: 19 of the 20 signs recovered from the narration and frames, plus the six steps. The full checklist and prompts are DM-only (comment "PREMIUM"). The "$10,000 hero" figure is the creator's. Nothing built or tested. |
 | Dgx96-qtZ6I | edouardtheginger | "Seven rules" for running AI agents, attributed to Garry Tan of Y Combinator | See the table "Seven rules reel" below. `eval-loop` installed; four other items recorded and left out. |
+| Dgvvi5Txj8U | jens.heitmann | "Four horsemen" of coding with agents: gstack, pstack, Matt Pocock's skills, Karpathy's LLM Wiki | See "Four horsemen reel" below. Two installed as packs, two saved for the Mac. |
+| Dglm5uwC1U7 | biswash.ai | A weekly "improve system" command that reads past Claude Code sessions and proposes skills, from the BuildPartner.ai plugin | Not installed. See "Four horsemen reel" below, last row. |
 
 ## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
 
@@ -192,4 +194,16 @@ Repository names were read from the browser bars in the frames. The attribution 
 | 5 Orchestration | github.com/awslabs/cli-agent-orchestrator (Apache 2.0, about 119 MB) | Not installed: a supervisor that runs several command-line agents in terminal panes. Claude Code here already has subagents and workflows. Fetch it if needed. |
 | 6 Multiple subscriptions | github.com/router-for-me/CLIProxyAPI | Not installed and not recommended: it pools several paid subscriptions behind a proxy. The reel itself shows an issue titled "claude code subscription banned". It risks the owner's Claude account and routes prompts through a third-party gateway, which hard rule 5 forbids. |
 | 7 "Paxel" | A site that reads uploaded Claude, Codex and Cursor sessions and suggests improvements | Not used: it means uploading whole session transcripts to an outside service. Sessions here contain Estithmar and client material. |
+
+## Four horsemen reel (Dgvvi5Txj8U) and the BuildPartner reel (Dglm5uwC1U7), 11 Dec 2026
+
+"Close to a million stars between them" and "what the top engineers use" are the creator's claims. All four are tools for software engineering, not for decks, films or sites.
+
+| Item | Source and licence | Outcome |
+|---|---|---|
+| gstack (Garry Tan) | github.com/garrytan/gstack, MIT, about 148 MB, 75 skills plus its own browser tooling | Not installed here: too large for this repository and it would add 75 entries to a skill list that is already over budget. `install-mac.sh` downloads it to `~/ai-stack/engineering-repos` without running its installer. Its README says telemetry is off unless you opt in, but an update check and second-model reviews are on by default. |
+| pstack (Lauren Tan, Cursor) | github.com/cursor/plugins, folder `pstack`, MIT | Installed as one pack, `pstack`, 60 guides. Written for Cursor. Not run. |
+| Matt Pocock's skills | github.com/mattpocock/skills, MIT | Installed as one pack, `mattpocock-skills`, 31 guides (the `in-progress` and `deprecated` folders left out). Not run. |
+| Karpathy's LLM Wiki | gist.github.com/karpathy/442a6bf555914893e9891c11519de94f, no licence stated | An idea document, not a repository (the reel calls it "AStack"). Not stored here because it has no licence; `install-mac.sh` downloads it onto the Mac. A summary in this workspace's own words is in `prompts/llm-wiki-pattern.md`. |
+| BuildPartner.ai plugin | github.com/austinmarchese/buildpartner-plugin, no licence file | Not installed. It installs hooks that run at session boundaries, sends usage to buildpartner.ai, links the machine to an account there, updates itself, and its improve command edits `CLAUDE.md` and `.claude/settings.json`. Sessions here hold Estithmar and client material. The useful idea (review past sessions weekly, list repeated corrections, turn them into skills) can be done locally without it. |
 
