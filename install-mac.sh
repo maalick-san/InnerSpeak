@@ -149,6 +149,15 @@ if [ -f "$TASTE/SKILL.md" ]; then
 else
   skip "taste skill" "its repository was not downloaded"
 fi
+# The "expectation" skill (edouard38000/expectation) has no licence, so it is not stored in this
+# repository. It is downloaded from its own repository onto this Mac only, unchanged.
+EXPECT="$STACK/design-repos/edouard38000_expectation"
+step "expectation skill: download" bash -c "mkdir -p '$STACK/design-repos' && { [ -d '$EXPECT/.git' ] && git -C '$EXPECT' pull -q --ff-only || git clone -q --depth 1 https://github.com/edouard38000/expectation '$EXPECT'; }"
+if [ -f "$EXPECT/SKILL.md" ]; then
+  step "expectation skill (this Mac only)" bash -c "rm -rf '$HOME/.claude/skills/expectation' && mkdir -p '$HOME/.claude/skills/expectation' && cp '$EXPECT/SKILL.md' '$HOME/.claude/skills/expectation/'"
+else
+  skip "expectation skill" "its repository was not downloaded"
+fi
 
 echo
 echo "Done: ${#OK[@]} ok, ${#FAILED[@]} failed, ${#SKIPPED[@]} skipped. Full log: $LOG"

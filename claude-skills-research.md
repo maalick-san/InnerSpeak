@@ -151,6 +151,7 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | Dep0wuhvizo | riverisbuilding | OpenFilm: a free, MIT-licensed tool that lets a coding agent make and edit videos, with a timeline editor | `openfilm` skill installed (github.com/openfilm/openfilm; one skill file that runs `npx -y openfilm@latest`). The command responds here; no film made. A desktop app for macOS and Windows is at openfilm.dev: not downloaded. "It made this video" is the creator's claim, not reproduced. |
 | DgzF2HQTq4C | muhammadalim_s | Twelve "liquid glass" interface components with real WebGL refraction | Added to the website design library as section E of `.claude/skills/design-vocabulary/site-patterns.md` (names, behaviour and build notes read from the frames). The code is DM-only (follow and comment "CRYSTAL") and was not recovered. "16 KB, 60 fps, zero frameworks" are the creator's figures. Nothing built or tested. |
 | DgJsZRpztOv | muhammadalim_s | "20 AI tells" on a website and six steps to an editorial hero | Added to the website design library as section F of `.claude/skills/design-vocabulary/site-patterns.md`: 19 of the 20 signs recovered from the narration and frames, plus the six steps. The full checklist and prompts are DM-only (comment "PREMIUM"). The "$10,000 hero" figure is the creator's. Nothing built or tested. |
+| Dgx96-qtZ6I | edouardtheginger | "Seven rules" for running AI agents, attributed to Garry Tan of Y Combinator | See the table "Seven rules reel" below. `eval-loop` installed; four other items recorded and left out. |
 
 ## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
 
@@ -177,3 +178,18 @@ Every repository was cloned and its skill folder scanned for installers, setting
 Not recovered from the reel: the unnamed repositories for cloning a site's design, UI components and cursor animations. They are sent by DM only.
 
 Test status: files copied and every skill header parsed. Only the `ui-ux-pro-max` search script was run. Nothing else in this batch has been used on real work.
+
+## Seven rules reel (Dgx96-qtZ6I, 11 Dec 2026)
+
+Repository names were read from the browser bars in the frames. The attribution of the seven rules to Garry Tan, "it's how YC decides who gets funded" and "doubles your chance of an interview" are the creator's claims and were not checked. The "full setup" is DM-only (comment "ginger").
+
+| Rule | What the reel names | Outcome |
+|---|---|---|
+| 1 Prompting | github.com/edouard38000/expectation, a skill based on Felix Rieseberg's "depth" prompt | No licence, so not stored in this public repository. `install-mac.sh` downloads it onto the Mac only. The idea is saved in `prompts/expert-depth-questions.md`. |
+| 2 Skills | github.com/garrytan/gbrain, `skills/skillify` (MIT) | Not installed: it is written for the gbrain system (43 references to it in 661 lines) and does not stand alone. The account already has `skill-creator`. |
+| 3 Eval loops | github.com/edouard38000/eval-loop (MIT) | Installed as `eval-loop`. Not run. |
+| 4 Taste and agency | Paul Graham's book "Hackers & Painters"; the article "High Agency in 30 Minutes" (highagency.com) | Reading, nothing to install. |
+| 5 Orchestration | github.com/awslabs/cli-agent-orchestrator (Apache 2.0, about 119 MB) | Not installed: a supervisor that runs several command-line agents in terminal panes. Claude Code here already has subagents and workflows. Fetch it if needed. |
+| 6 Multiple subscriptions | github.com/router-for-me/CLIProxyAPI | Not installed and not recommended: it pools several paid subscriptions behind a proxy. The reel itself shows an issue titled "claude code subscription banned". It risks the owner's Claude account and routes prompts through a third-party gateway, which hard rule 5 forbids. |
+| 7 "Paxel" | A site that reads uploaded Claude, Codex and Cursor sessions and suggests improvements | Not used: it means uploading whole session transcripts to an outside service. Sessions here contain Estithmar and client material. |
+
