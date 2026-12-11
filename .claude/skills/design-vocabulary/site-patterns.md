@@ -86,6 +86,45 @@ Before using the idea:
 - Glass over a busy background hurts legibility. Check text contrast.
 - A free alternative that is already recorded here: see the liquid glass entries in the main file of this skill.
 
+## F. Signs a page was machine-made, and six steps to an editorial hero
+
+Source: Instagram reel DgJsZRpztOv by @muhammadalim_s, 25 Nov 2026. The creator's opinion, shown on a made-up headphone brand. The "full 20-tell checklist" and the six-step prompts are sent only by DM (comment "PREMIUM"). The list below was read from the narration and the frames: 19 of the 20 were recovered. Not tested here.
+
+His point: one of these is fine; five together give the page away. Removing all of them only gets a page to "clean", which is still forgettable.
+
+| # | Sign | Note from the reel |
+|---|---|---|
+| 1 | An arrow on every button | |
+| 2 | Little dots between words (interpuncts) | |
+| 3 | A small label above every heading (eyebrows), overused | |
+| 4 | Cream or warm beige backgrounds | often #F4F1EA |
+| 5 | One italic word in the headline | |
+| 6 | Sparkle icons | |
+| 7 | Everything in a bordered card | |
+| 8 | The word "quiet" | |
+| 9 | Numbered sections (01, 02, 03) | |
+| 10 | Pulsing green "live" dots | |
+| 11 | Blurry glows behind the hero | |
+| 12 | Instrument Serif as the display face | |
+| 13 | Coloured left borders on boxes | |
+| 14 | Three icon cards in a row | he calls it the biggest one |
+| 15 | A badge pill above the headline | "New" or "v2.4" |
+| 16 | The word "real" doing no work | |
+| 17 | Two-word sentences | "Pure sound. Every moment." |
+| 18 | Every section fading in on scroll | |
+| 19 | Dithered photos | |
+
+The six steps he then applies to the same page:
+
+1. **One bold typeface, edge to edge.** The product name set very large across the full width (his code shows `font-size: clamp(6rem, 18vw, 12rem)`).
+2. **Float the product dead centre, overlapping the headline.** A clean cut-out image layered above the type gives depth.
+3. **One directional key light and a grounded shadow** on the product, like a studio shot.
+4. **Pin real specifications to the corners** and leave about 60% of the frame empty.
+5. **One frosted glass control bar,** nothing else competing.
+6. **Save motion for one moment:** a slow float on the product and a light sweep across it.
+
+How to use it here: the `unslop` skill already removes most of the nineteen signs. The six steps are one specific look (dark, product-centred) and not a rule; they need a good cut-out image of the product. Several items in the list are matters of taste: a brand may keep eyebrows or numbered sections on purpose.
+
 ## Related
 
 - Site menus: the `navigation-patterns` skill (ten menus, each with a tested build).
