@@ -125,6 +125,23 @@ The six steps he then applies to the same page:
 
 How to use it here: the `unslop` skill already removes most of the nineteen signs. The six steps are one specific look (dark, product-centred) and not a rule; they need a good cut-out image of the product. Several items in the list are matters of taste: a brand may keep eyebrows or numbered sections on purpose.
 
+## G. App sidebar that expands from a pill ("Sidebar V11")
+
+Source: Instagram reel Dg2XkzAzVqL by @code.xr, 12 Dec 2026, six seconds, no narration. The creator says it is built with React, CSS and HTML. The source code is sent only by DM (comment "Code") and is not in this repository. The notes were read from the video frames. Not rebuilt or tested here.
+
+What the visitor sees:
+- **Closed:** a tall, narrow glass pill at the side of an app, holding only round icons: workspace mark, search, eight sections, a plan-usage ring and the user's avatar. The current section is a white circle, with a small dot beside it. Icons swell slightly under the pointer.
+- **Open:** the pill widens into a full panel with labels (Home, Measure, Analyze, Reduce, Report, Team, Calendar, Inbox), a search field with a keyboard hint, count badges, an "upgrade" row and the user's name.
+- **The distinctive part:** a white rail runs down the right edge, and the selected row is white and joined to that rail with rounded inner corners, so the selection reads as one continuous white shape that slides from row to row. The rail carries the current section's name written vertically and a few quick-action icons that change with the section.
+- A row with children (Analyze) opens in place to show sub-items (Overview, Trends, Benchmarks) on a thin guide line.
+- Colour: deep burgundy to near-black, white for the selection, small amber badges.
+
+How to build the joined selection: one absolutely positioned white element that moves to the active row's position, with the two inward curves made from pseudo-elements using a radial gradient or a large box-shadow in the panel's colour. Animate its top position and height, not each row.
+
+Good for: dashboards and internal tools with five to ten sections. Not a website menu; for those use the `navigation-patterns` skill. For reviewing the finished screen use `ui-review-fixes`.
+
+Before using it: the narrow closed state needs tooltips or labels for accessibility; the white-on-burgundy contrast must be checked with the client's colours; on a phone it should become a bottom bar or a drawer.
+
 ## Related
 
 - Site menus: the `navigation-patterns` skill (ten menus, each with a tested build).

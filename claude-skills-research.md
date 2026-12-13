@@ -154,6 +154,7 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | Dgx96-qtZ6I | edouardtheginger | "Seven rules" for running AI agents, attributed to Garry Tan of Y Combinator | See the table "Seven rules reel" below. `eval-loop` installed; four other items recorded and left out. |
 | Dgvvi5Txj8U | jens.heitmann | "Four horsemen" of coding with agents: gstack, pstack, Matt Pocock's skills, Karpathy's LLM Wiki | See "Four horsemen reel" below. Two installed as packs, two saved for the Mac. |
 | Dglm5uwC1U7 | biswash.ai | A weekly "improve system" command that reads past Claude Code sessions and proposes skills, from the BuildPartner.ai plugin | Not installed. See "Four horsemen reel" below, last row. |
+| Dg2XkzAzVqL | code.xr | "Sidebar V11": an app sidebar that expands from an icon pill, with the selected row joined to a white rail | Added to the design library as section G of `.claude/skills/design-vocabulary/site-patterns.md`, described from the frames. The code is DM-only (comment "Code") and was not recovered. Nothing built or tested. |
 
 ## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
 
