@@ -155,6 +155,7 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | Dgvvi5Txj8U | jens.heitmann | "Four horsemen" of coding with agents: gstack, pstack, Matt Pocock's skills, Karpathy's LLM Wiki | See "Four horsemen reel" below. Two installed as packs, two saved for the Mac. |
 | Dglm5uwC1U7 | biswash.ai | A weekly "improve system" command that reads past Claude Code sessions and proposes skills, from the BuildPartner.ai plugin | Not installed. See "Four horsemen reel" below, last row. |
 | Dg2XkzAzVqL | code.xr | "Sidebar V11": an app sidebar that expands from an icon pill, with the selected row joined to a white rail | Added to the design library as section G of `.claude/skills/design-vocabulary/site-patterns.md`, described from the frames. The code is DM-only (comment "Code") and was not recovered. Nothing built or tested. |
+| DfhuN7yAX8P | rpn | "Eight free skills that make Claude Code design like a senior designer" | See "Eight design skills reel" below. Four installed, one already here, two set to download on the Mac, one left out. All links were in the caption. |
 
 ## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
 
@@ -207,4 +208,19 @@ Repository names were read from the browser bars in the frames. The attribution 
 | Matt Pocock's skills | github.com/mattpocock/skills, MIT | Installed as one pack, `mattpocock-skills`, 31 guides (the `in-progress` and `deprecated` folders left out). Not run. |
 | Karpathy's LLM Wiki | gist.github.com/karpathy/442a6bf555914893e9891c11519de94f, no licence stated | An idea document, not a repository (the reel calls it "AStack"). Not stored here because it has no licence; `install-mac.sh` downloads it onto the Mac. A summary in this workspace's own words is in `prompts/llm-wiki-pattern.md`. |
 | BuildPartner.ai plugin | github.com/austinmarchese/buildpartner-plugin, no licence file | Not installed. It installs hooks that run at session boundaries, sends usage to buildpartner.ai, links the machine to an account there, updates itself, and its improve command edits `CLAUDE.md` and `.claude/settings.json`. Sessions here hold Estithmar and client material. The useful idea (review past sessions weekly, list repeated corrections, turn them into skills) can be done locally without it. |
+
+## Eight design skills reel (DfhuN7yAX8P, 13 Dec 2026)
+
+"Created by world class designers" and "design like a senior level designer" are the creator's words. Nothing below has been run on real work.
+
+| # | Item | Source and licence | Outcome |
+|---|---|---|---|
+| 1 | Stageshow (Benji Taylor): animated product demos and bento grids | github.com/benjitaylor/skills, folder `stageshow`; no licence file | Not stored here because it has no licence. `install-mac.sh` downloads it onto the Mac only. |
+| 2 | Impeccable | github.com/pbakaus/impeccable, Apache 2.0 | Already installed on 7 Dec 2026. |
+| 3 | Dimensional Drawing | github.com/enesozturk/dimensional-drawing, MIT | Installed as `dimensional-drawing`, with its motion variant as a guide. |
+| 4 | Oil UI | github.com/oil-oil/oil-ui, MIT | Installed as `oil-ui`. Its body is in Chinese. Its optional update check contacts ui.oiloil.org and is not to be run here. |
+| 5 | Emil Kowalski's skills | github.com/emilkowalski/skills, MIT | Installed as one pack, `emil-kowalski-skills`, 22 guides. |
+| 6 | Taste Skill | github.com/Leonxlnx/taste-skill, MIT, version 2.5.1, skill folder about 40 MB | Not installed here: the claude.ai account already has `design-taste-frontend` from the same author (an earlier version), and the new folder is too large for this repository. `install-mac.sh` downloads it. To update the account copy, upload the newer skill on claude.ai. |
+| 7 | Brand Identity | github.com/fatihaydost/brand-identity-skill, MIT | Installed as `brand-identity`. Scoped away from Estithmar. |
+| 8 | Awwwards MCP | github.com/INSANE0777/Awwwards-mcp, MIT, about 335 MB | Not installed. Beyond pulling references, its own description says it measures a site and "recreates the page section by section" as a runnable project. Using references is fine; rebuilding someone else's site is not something to do for client work. It can be added later for reference search only. |
 

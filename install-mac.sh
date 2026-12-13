@@ -166,6 +166,17 @@ for r in garrytan/gstack cursor/plugins mattpocock/skills; do
   d="$ENG/$(echo "$r" | tr '/' '_')"
   step "download $r" bash -c "[ -d '$d/.git' ] && git -C '$d' pull -q --ff-only || git clone -q --depth 1 https://github.com/$r '$d'"
 done
+# The "stageshow" skill (benjitaylor/skills) has no licence, so it is not stored in this repository.
+# It is downloaded onto this Mac only, unchanged. The newer taste-skill is large (about 40 MB), so it
+# is downloaded here too and not kept in the repository.
+BENJI="$STACK/design-repos/benjitaylor_skills"
+step "stageshow skill: download" bash -c "mkdir -p '$STACK/design-repos' && { [ -d '$BENJI/.git' ] && git -C '$BENJI' pull -q --ff-only || git clone -q --depth 1 https://github.com/benjitaylor/skills '$BENJI'; }"
+if [ -f "$BENJI/stageshow/SKILL.md" ]; then
+  step "stageshow skill (this Mac only)" bash -c "rm -rf '$HOME/.claude/skills/stageshow' && cp -R '$BENJI/stageshow' '$HOME/.claude/skills/stageshow'"
+else
+  skip "stageshow skill" "its repository was not downloaded"
+fi
+step "download Leonxlnx/taste-skill (not installed)" bash -c "d='$STACK/design-repos/Leonxlnx_taste-skill'; [ -d \"\$d/.git\" ] && git -C \"\$d\" pull -q --ff-only || git clone -q --depth 1 https://github.com/Leonxlnx/taste-skill \"\$d\""
 step "download Karpathy LLM Wiki note" bash -c "curl -fsSL -o '$ENG/karpathy-llm-wiki.md' https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw"
 
 echo
