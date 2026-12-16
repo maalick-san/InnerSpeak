@@ -177,6 +177,15 @@ else
   skip "stageshow skill" "its repository was not downloaded"
 fi
 step "download Leonxlnx/taste-skill (not installed)" bash -c "d='$STACK/design-repos/Leonxlnx_taste-skill'; [ -d \"\$d/.git\" ] && git -C \"\$d\" pull -q --ff-only || git clone -q --depth 1 https://github.com/Leonxlnx/taste-skill \"\$d\""
+# Scrolltide AI Studio: the skill is MIT and is in this repository, but its nine library builds may not
+# be redistributed, so the full skill is downloaded from Scrolltide's own repository onto this Mac only.
+SCROLL="$STACK/design-repos/scrolltide_ai-studio-skill"
+step "scrolltide ai studio: download" bash -c "mkdir -p '$STACK/design-repos' && { [ -d '$SCROLL/.git' ] && git -C '$SCROLL' pull -q --ff-only || git clone -q --depth 1 https://github.com/scrolltide/ai-studio-skill '$SCROLL'; }"
+if [ -d "$SCROLL/skills/scrolltide-ai-studio/library" ]; then
+  step "scrolltide library builds (this Mac only)" bash -c "mkdir -p '$HOME/.claude/skills/scrolltide-ai-studio/library' && cp -R '$SCROLL/skills/scrolltide-ai-studio/library/.' '$HOME/.claude/skills/scrolltide-ai-studio/library/'"
+else
+  skip "scrolltide library builds" "its repository was not downloaded"
+fi
 step "download Karpathy LLM Wiki note" bash -c "curl -fsSL -o '$ENG/karpathy-llm-wiki.md' https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw"
 
 echo

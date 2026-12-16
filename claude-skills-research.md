@@ -156,6 +156,7 @@ Each skill was used on a real build for a made-up brand (Kestrel) and checked in
 | Dglm5uwC1U7 | biswash.ai | A weekly "improve system" command that reads past Claude Code sessions and proposes skills, from the BuildPartner.ai plugin | Not installed. See "Four horsemen reel" below, last row. |
 | Dg2XkzAzVqL | code.xr | "Sidebar V11": an app sidebar that expands from an icon pill, with the selected row joined to a white rail | Added to the design library as section G of `.claude/skills/design-vocabulary/site-patterns.md`, described from the frames. The code is DM-only (comment "Code") and was not recovered. Nothing built or tested. |
 | DfhuN7yAX8P | rpn | "Eight free skills that make Claude Code design like a senior designer" | See "Eight design skills reel" below. Four installed, one already here, two set to download on the Mac, one left out. All links were in the caption. |
+| Dg7kVGohINU | nocode.joshua | "Five new Claude skills": Antialgorithm, AI Studio by Scrolltide, Visualize, Claude Shorts, Sprite Stacking | See "Five new skills reel" below. All five installed, two of them in part. |
 
 ## Fourth batch: ten repos, one short, one reel (7 Dec 2026)
 
@@ -223,4 +224,16 @@ Repository names were read from the browser bars in the frames. The attribution 
 | 6 | Taste Skill | github.com/Leonxlnx/taste-skill, MIT, version 2.5.1, skill folder about 40 MB | Not installed here: the claude.ai account already has `design-taste-frontend` from the same author (an earlier version), and the new folder is too large for this repository. `install-mac.sh` downloads it. To update the account copy, upload the newer skill on claude.ai. |
 | 7 | Brand Identity | github.com/fatihaydost/brand-identity-skill, MIT | Installed as `brand-identity`. Scoped away from Estithmar. |
 | 8 | Awwwards MCP | github.com/INSANE0777/Awwwards-mcp, MIT, about 335 MB | Not installed. Beyond pulling references, its own description says it measures a site and "recreates the page section by section" as a runnable project. Using references is fine; rebuilding someone else's site is not something to do for client work. It can be added later for reference search only. |
+
+## Five new skills reel (Dg7kVGohINU, 16 Dec 2026)
+
+Repository names were read from the frames and each one cloned successfully. Star counts shown in the reel are the creator's figures. Nothing below has been run.
+
+| # | Item | Source and licence | Outcome |
+|---|---|---|---|
+| 1 | Antialgorithm | github.com/mankidev/antialgorithm, MIT | Installed as `antialgorithm` (images and docs left out). |
+| 2 | AI Studio by Scrolltide | github.com/scrolltide/ai-studio-skill; the skill is MIT, the nine library builds are all rights reserved (use allowed for own and client sites, redistribution not allowed) | Installed as `scrolltide-ai-studio` without the nine library builds, because this repository is public. `install-mac.sh` downloads the full skill onto the Mac. |
+| 3 | Visualize | github.com/Aaryan1524/Visualize, MIT, about 139 MB | Installed as `visualize` (skill, references, scripts, runtime source; examples and gallery left out). Narration uses the free Kokoro voice model on the local machine. |
+| 4 | Claude Shorts | github.com/fahniazz/claude-shorts-skills, MIT, four skills | Installed as `cartoon-3d-short`, with `captions` as a guide. The two Minecraft skills were left out (Indonesian, and built on Mojang's look and assets). Uses Remotion (paid company licence above a small team) and has an ElevenLabs voice script (paid). |
+| 5 | Sprite Stacking | github.com/danielwh2/sprite-stacking, MIT | Installed as `sprite-stacking`. |
 
