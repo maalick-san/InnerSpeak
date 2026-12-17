@@ -39,3 +39,11 @@ Tell the model, in plain words:
 Before any animation, ask for a mood board and two directions to choose from.
 
 Which tool: HyperFrames uses plain web code and is quicker to start (the `hyperframes` skill here). Remotion uses React and suits templates and 3D; it is not installed here and needs a paid company licence above a small team size. To copy the feel of a motion you like, give the reference video to the `reanimate` skill.
+
+## A brand motion prompt seen in a Synthesia reel (added 17 Dec 2026)
+
+Source: Instagram reel Dg2Sg5xRMAW by @janm_ux, used in Synthesia's "Syren" tool. Only part of the prompt is visible on screen; the full text is DM-only. The gaps are marked. Not tested here.
+
+> make a dynamic 15-second motion graphics video that shows what an incredible motion designer you [...] your showreel [...] a résumé. go all out. in this video feature this brand with its features and tokens: [website link]
+
+The same brief works with the code-based tools here (`motion`, `hyperframes`), which are free: give the website link, the length, and ask it to use the site's own colours and type.
