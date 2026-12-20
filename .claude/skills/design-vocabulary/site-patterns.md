@@ -87,6 +87,7 @@ Before using the idea:
 - Plan a plain fallback for devices where WebGL does not start, and a reduced-motion version.
 - Glass over a busy background hurts legibility. Check text contrast.
 - A free alternative that is already recorded here: see the liquid glass entries in the main file of this skill.
+- A full open-source set of the same kind is installed here as the `liquid-glass` skill (Liquid Glass UI by bilalgursen, MIT): about twenty React components with WebGL2 refraction, including a button, tabs, a slider, a switch, a select, a search input, a dialog and a slide-to-confirm. It needs React 19 and Tailwind v4.
 
 ## F. Signs a page was machine-made, and six steps to an editorial hero
 

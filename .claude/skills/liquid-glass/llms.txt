@@ -1,0 +1,50 @@
+# Liquid Glass UI
+
+> Glass React components drawn in WebGL2, with behaviour from UI SDK (`@ui-sdk/core`, `@ui-sdk/react`) where a component needs it, one verb each: press (GlassButton), merge (GlassActionButton), travel (GlassTabs), flow (GlassBadge), drag (GlassSlideToConfirm), hold (GlassCard), slide (RangeSlider), flip (Switch), tick (Checkbox; these three need `three`), stretch (GlassSelect; needs `@ui-sdk/core` and `@ui-sdk/react`). Copy-paste components (shadcn registry), MIT.
+
+## Rules for AI agents
+
+1. Install with the shadcn CLI command shown on each page (`shadcn@4.24.1`, never `@latest`), or copy the files from https://github.com/bilalgursen/liquid-glass/tree/main/src/components/liquid-glass verbatim. Never re-implement, port or "simplify" the engine or shader: the look depends on its exact constants.
+2. Customise only through the documented props and class names (`className`, `bg-*`, `text-*`, `--glass-tint`).
+3. The components, one verb each: GlassButton (press), GlassActionButton (merge), GlassTabs (travel), GlassBadge (flow), GlassSlideToConfirm (drag), GlassCard (hold), GlassButtonGroup (share), RangeSlider (slide), Switch (flip), Checkbox (tick), GlassSelect (stretch), GlassDropdownMenu (open), GlassPopover (unfold), GlassMenu (grow), GlassSearch (find), GlassInput (type), GlassDialog (rise), GlassAccordion (part), GlassToaster (arrive), sweepPage (turn: a function, from `glass-sweep`, that turns a whole page behind a band of colour). Pick by the verb; they never overlap. GlassButton, GlassTabs, GlassSelect, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch, GlassInput, GlassDialog, GlassToaster, RangeSlider, Switch and Checkbox take their behaviour from UI SDK and need `@ui-sdk/core` and `@ui-sdk/react`; RangeSlider, Switch and Checkbox (imported from `controls/`) also need `three`; GlassSelect, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch, GlassInput, GlassDialog and GlassToaster (with `toast()`) are imported from `glass-select`, `glass-dropdown-menu`, `glass-popover`, `glass-menu`, `glass-search`, `glass-input`, `glass-dialog` and `glass-toast`. The rest have zero npm dependencies. They all wrap your own DOM. GlassActionButton's arrow is a gooey droplet that floats apart and melts into the body when pressed; GlassSelect's list stretches out of its button on a gooey neck, and GlassPopup (ships with it) puts that on your own menu or popover; GlassSearch's layers bud off the empty field as gooey droplets (give it `layers`, each with `items` or an async `search`). For your own tabs markup (Radix Tabs), GlassLens ships with GlassTabs; for a router link, use `<GlassButton asChild>`.
+4. Requirements: React 19, Tailwind CSS v4, an `@/` alias to the source folder.
+5. From an example, copy how a component is called (imports, props, composition). Its headings, labels, sample data and links are placeholders: write the user's own, and never carry an example's URL into their app.
+6. Building a whole screen (an editor, a dashboard), not one control: read https://liquidglass.onemorethink.dev/docs/layout.md first. Panels are plain elements, glass is for the controls; a row of controls is 40 or 48 px and everything in it takes the `size` that gives that height; use icons (the kit ships none: install one, the examples use Hugeicons: `@hugeicons/react` with `@hugeicons/core-free-icons`) with an `aria-label` on an icon alone; keep one scale of gaps and separate glass buttons 8 px or more apart; `GlassBadge` holds one short word.
+
+## Get started
+
+- [Introduction](https://liquidglass.onemorethink.dev/docs/introduction.md): Glass components for React. Copy a file, get exactly what the demo shows.
+- [Installation](https://liquidglass.onemorethink.dev/docs/installation.md): Add components with the shadcn CLI, or copy the folder by hand.
+- [Building a screen](https://liquidglass.onemorethink.dev/docs/layout.md): The rules for a whole screen of glass: where it goes, one height per row, icons, gaps, and a list to check before you finish.
+- [For AI agents](https://liquidglass.onemorethink.dev/docs/ai.md): Machine-readable docs and a skill, so assistants install the real components instead of re-inventing them.
+
+## Components
+
+- [GlassButton](https://liquidglass.onemorethink.dev/docs/button.md): A button made of glass. Clear glass bends the page behind it; tinted glass takes your background colour.
+- [GlassActionButton](https://liquidglass.onemorethink.dev/docs/action-button.md): A button for one async action. Its arrow floats apart as a glass droplet; press it and the droplet melts into the body, and stays.
+- [GlassTabs](https://liquidglass.onemorethink.dev/docs/tabs.md): A segmented control whose selection travels as a glass lens.
+- [GlassBadge](https://liquidglass.onemorethink.dev/docs/badge.md): A small glass badge with its text flowing through the lens.
+- [GlassSlideToConfirm](https://liquidglass.onemorethink.dev/docs/slide-to-confirm.md): A slide-to-confirm track. Drag its glass thumb to the end to run one deliberate action; let go early and it springs back.
+- [GlassCard](https://liquidglass.onemorethink.dev/docs/card.md): A card made of frosted glass. Your content sits on it; its face blurs and tints whatever lies behind so the text stays readable, and its rim pulls it towards the centre.
+- [RangeSlider](https://liquidglass.onemorethink.dev/docs/slider.md): A range slider with a glass thumb: a small pill at rest that opens into a wide lens while you hold it.
+- [Switch](https://liquidglass.onemorethink.dev/docs/switch.md): An on/off toggle whose knob swells into a clear lens while it crosses the track.
+- [Checkbox](https://liquidglass.onemorethink.dev/docs/checkbox.md): A checkbox under a cap of clear glass: the box and its mark are always seen through the lens.
+- [GlassSelect](https://liquidglass.onemorethink.dev/docs/select.md): A select whose list swells out of its button as one body of glass, holds on by a neck that stretches and snaps, and closes by the same motion played backwards.
+- [GlassButtonGroup](https://liquidglass.onemorethink.dev/docs/button-group.md): Related actions in one body of glass. The buttons share a single lens: point at any of them and the whole body swells.
+- [GlassDropdownMenu](https://liquidglass.onemorethink.dev/docs/dropdown-menu.md): A menu of actions that swells out of the control that opens it as one body of glass: a button of its own, or a whole Button Group.
+- [GlassPopover](https://liquidglass.onemorethink.dev/docs/popover.md): A small surface its button unfolds into, right where the button is: the button lets go of its label, its glass grows over it into the popover and settles, and closing folds it back.
+- [GlassMenu](https://liquidglass.onemorethink.dev/docs/menu.md): A menu its button grows into: the button's own glass is thrown towards where the menu lies, below, above or beside it, swells into it and settles, and shrinks back into the button to close. With submenus, checkbox and radio items, groups and shortcuts.
+- [GlassSearch](https://liquidglass.onemorethink.dev/docs/search.md): A search field that looks in several layers at once. Left empty, it lets its layers bud off its end as droplets; typed in, they melt back and the field grows down into its results.
+- [GlassInput](https://liquidglass.onemorethink.dev/docs/input.md): A text field of frosted glass. Type in it and its clear button pinches off its end as a droplet; clear it and the droplet melts back in. A value that fails its check shakes the field, and its message rises in under it.
+- [GlassDialog](https://liquidglass.onemorethink.dev/docs/dialog.md): A pane of glass that rises over the whole page: the page dims and waits, the pane comes up in the middle of the screen in Card's frosted glass, a little past its size, then settled, and keeps the focus until it is closed.
+- [GlassAccordion](https://liquidglass.onemorethink.dev/docs/accordion.md): A list of glass pills that each open into a card: the pill grows in width and height into a card with its content while the others make room, and up and down buttons step from card to card. A block of tiles that part is its other form.
+- [GlassToaster](https://liquidglass.onemorethink.dev/docs/toast.md): News that arrives on the page: the page leans in towards the place where a toast is about to stand, the toast comes up out of it, and a ripple runs out as the page lets go. Toasts pile up behind the newest one; press the pile and it opens into a list under a header of glass buttons that shows less or clears it. Each toast is swiped away.
+- [GlassDateReel](https://liquidglass.onemorethink.dev/docs/date-reel.md): A date and time picker of wheels that turn like a drum. Flick one and it glides on and lands on an entry; drag one past its end and it stretches and comes back. Every wheel is a segment of UI SDK's Date Input, so the keyboard, typing and the form work as in any date field.
+- [sweepPage](https://liquidglass.onemorethink.dev/docs/sweep.md): A page that turns behind a wave of colour: when the work is done the page is drawn a little towards where the wave will leave from, the wave crosses the screen, bending and blurring the page as it passes and leaving its colour on the edges, and the next page is there behind it. You choose where it comes from and what it is coloured with.
+
+## Optional
+
+- [Full documentation in one file](https://liquidglass.onemorethink.dev/llms-full.txt)
+- [Changelog](https://liquidglass.onemorethink.dev/changelog.md)
+- [Türkçe dokümantasyon](https://liquidglass.onemorethink.dev/tr/docs/introduction.md)
+- [Source code](https://github.com/bilalgursen/liquid-glass)
